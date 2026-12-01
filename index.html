@@ -2791,11 +2791,16 @@ body.has-nav.no-booths:not(.ah-mode) #bottomNav [data-v="photos"] { flex: 2 1 0%
 .nx-mn > b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx-mn > span { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx-mn.wrap > b { white-space: normal; }
+.nx-mn.full > b, .nx-mn.full > span { white-space: normal; }   /* venue and hotel card: whole name and address (v254) */
 .nx-go { width: 13px; height: 13px; color: var(--muted); }
 .nx-em { font-size: 12.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
 .nx-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 7px; background: var(--bg); color: var(--text-2); white-space: nowrap; flex-shrink: 0; border: 0; font-family: var(--ft); text-decoration: none; }
 .nx-chip .nx-i { width: 11px; height: 11px; stroke-width: 2.6; }
 .nx-chip.line { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-soft); }
+/* Free text in a chip (a stop's location and notes) wraps (v254). A chip
+   never shrinks by default, so a long note ran off the right side of the
+   screen and the whole page scrolled sideways. */
+.nx-chip.wraps { white-space: pre-line; flex-shrink: 1; min-width: 0; overflow-wrap: anywhere; }
 .nx-chip.ok { background: var(--nx-ok-l); color: var(--nx-ok); }
 .nx-chip.vid { background: var(--blue-light); color: var(--blue-dark); }
 .nx-chip.warn { background: var(--nx-warn-l); color: var(--nx-warn); }
@@ -3202,7 +3207,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v253</div>
+      <div class="pf-ver">NCM Events Guide · v254</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -9294,7 +9299,7 @@ function nxInfo(code, day) {
   const wear = (iso && ev.attire && ev.attire[iso]) || "", hrs = (iso && ev.hours && ev.hours[iso]) || "";
   const v = day === 1 ? ev.venue : null, ho = day === 1 ? ev.hotel : null;
   const place = (x, lbl) => x ? `<a class="nx-row" href="${esc(mapsUrl(x.name + ", " + x.address))}" target="_blank" rel="noopener">
-      <span class="nx-ic g">${nxi("pin")}</span><div class="nx-mn"><b>${esc(x.name)}</b><span>${lbl ? lbl + " · " : ""}${esc(x.address)}</span></div><span class="nx-em">Map</span></a>` : "";
+      <span class="nx-ic g">${nxi("pin")}</span><div class="nx-mn full"><b>${esc(x.name)}</b><span>${lbl ? lbl + " · " : ""}${esc(x.address)}</span></div><span class="nx-em">Map</span></a>` : "";
   return ((hrs || wear) ? `<div class="nx-info">${hrs ? `<span>${nxi("clock")}${esc(hrs)}</span>` : ""}${wear ? `<span>${nxi("shirt")}${esc(wear)}</span>` : ""}</div>` : "")
     + ((v || ho) ? `<div class="nx-card list" style="margin-top:12px">${place(v, "")}${place(ho, "Hotel")}</div>` : "");
 }
@@ -9667,7 +9672,7 @@ function nxRenderStop(state) {
     const acct = canSeeAccounts() && !c.x
       ? (a ? `<span class="nx-chip ${mineA ? "vid" : "line"}">${esc(nxAcctWords(c, false))}</span>` : `<span class="nx-chip ok">Open</span>`) : "";
     const meta = `<div class="nx-shmeta">${nxFloorBtn(c, "nx-chip line", nxi("pin") + esc(boothLbl(c.b))) || `<span class="nx-chip line">${nxi("pin")}${esc(boothLbl(c.b))}</span>`}
-      ${acct}${ovo ? `<span class="nx-chip warn">${esc(nxOverlapText(ovo))}</span>` : ""}
+      ${acct}${ovo ? `<span class="nx-chip warn wraps">${esc(nxOverlapText(ovo))}</span>` : ""}
       ${!sales && s.visited ? `<span class="nx-chip ok">${nxi("check")}Visited${s.vts ? " " + esc(nxClock(s.vts)) : ""}</span>` : ""}
       ${myVideoDone[c.b] ? `<span class="nx-chip ok">Video done</span>` : ""}${c.x ? `<span class="nx-chip warn">No longer listed</span>` : ""}
       ${floorOf(code) && !c.x ? `<button class="nx-lnk" type="button" data-floor="${esc(c.b)}">Floor plan${nxi("chevr")}</button>` : ""}</div>`;
@@ -9711,7 +9716,7 @@ function nxRenderStop(state) {
     const ik = (meal ? "meal:" : "offsite:") + x.id;
     body = `<div class="nx-shtop"><span class="nx-k">${esc(nxWhen(code, +x.day, x.time))}</span></div>
       <div class="nx-shname">${esc(title)}</div>
-      <div class="nx-shmeta">${bits.filter(Boolean).map(b => `<span class="nx-chip line" style="white-space:normal">${esc(b)}</span>`).join("") || `<span class="nx-chip line">${meal ? "Meal" : "Off-site meeting"}</span>`}</div>
+      <div class="nx-shmeta">${bits.filter(Boolean).map(b => `<span class="nx-chip line wraps">${esc(String(b).trim())}</span>`).join("") || `<span class="nx-chip line">${meal ? "Meal" : "Off-site meeting"}</span>`}</div>
       <div class="nx-nb"><label for="nxItemNotes">My notes</label>
         <textarea class="nf item-nf" id="nxItemNotes" data-ik="${esc(ik)}" rows="1" placeholder="What was discussed, follow-ups, impressions">${esc(x.mynotes || "")}</textarea>
         ${sales && !String(x.mynotes || "").trim() ? `<button class="nx-btn pri lg" type="button" data-nx-take>${nxi("note")}Take notes</button>` : ""}</div>
@@ -9724,7 +9729,7 @@ function nxRenderStop(state) {
     const x = mySessions().find(y => y.id === nxStop.id) || {};
     body = `<div class="nx-shtop"><span class="nx-k">${esc(nxWhen(code, +x.day, x.time))}${x.end ? " to " + esc(nxT(x.end).txt) : ""}</span></div>
       <div class="nx-shname">${esc(x.title || "Education session")}</div>
-      <div class="nx-shmeta"><span class="nx-chip line">${nxi("cap")}Education session</span>${x.room ? `<span class="nx-chip line">${esc(x.room)}</span>` : ""}</div>
+      <div class="nx-shmeta"><span class="nx-chip line">${nxi("cap")}Education session</span>${x.room ? `<span class="nx-chip line wraps">${esc(x.room)}</span>` : ""}</div>
       ${x.speakers ? `<div class="nx-hsub" style="margin:-4px 0 12px">${esc(x.speakers)}</div>` : ""}
       <div class="nx-nb"><label for="nxSessNotes">My notes</label>
         <textarea class="nf sess-nf" id="nxSessNotes" data-sid="${esc(x.id)}" rows="1" placeholder="Takeaways, quotes, follow-ups">${esc(x.notes || "")}</textarea></div>
