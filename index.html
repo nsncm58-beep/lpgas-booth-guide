@@ -3202,7 +3202,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v252</div>
+      <div class="pf-ver">NCM Events Guide · v253</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -5555,6 +5555,9 @@ const EVENTS = {
     // Logowear per day (Nate, Nov. 30, 2026).
     attire: { "2026-12-02": "Maroon shirts", "2026-12-03": "Black shirts",
               "2026-12-04": "Travel day, no logowear needed" },
+    // Upload alerts for this show go to Nate (the roster entry "Test") and
+    // Sydney only, not the rest of the roster (Nate, Dec. 1, 2026).
+    alertsTo: ["Test", "Sydney"],
     going: ["nstoltman", "hgooch", "mjoyce"] },
   // NPGA Southeastern & International Propane Expo, Music City Center,
   // Nashville (the app's first show). Every show keeps its booth list loaded
@@ -6657,7 +6660,7 @@ function setNotifyQ(q) { try { q.length ? localStorage.setItem(NOTIFY_Q_KEY, JSO
 // changes who gets them; an empty list turns them off. They never go to the
 // rest of the roster, in test mode or out of it.
 const PROBLEMS_TO = ["Test"];
-function notifyTargets(skipMember, isVideo, admin, only) {
+function notifyTargets(skipMember, isVideo, admin, only, to) {
   // `only`: one roster name and nobody else (an admin's test upload goes to "Test", v249).
   if (only) return Object.entries(notifyCfg.emails || {}).filter(([name, email]) => email && name === only);
   if (admin) {
@@ -6665,10 +6668,13 @@ function notifyTargets(skipMember, isVideo, admin, only) {
     return Object.entries(notifyCfg.emails || {}).filter(([name, email]) => email && to.some(m => name === m));
   }
   const skip = name => !!skipMember && sameMember(name, skipMember);
-  return notifyCfg.testMode
+  const all = notifyCfg.testMode
     ? Object.entries(notifyCfg.emails).filter(([name, email]) => email && (name === "Test"
         || (isVideo && TEST_VIDEO_TO.some(m => sameMember(name, m)) && !skip(name))))
     : Object.entries(notifyCfg.emails).filter(([name, email]) => email && !skip(name));
+  // `to`: a show's own list of roster names (EVENTS[code].alertsTo, v253).
+  // Nobody else on the roster gets that show's upload alerts.
+  return Array.isArray(to) && to.length ? all.filter(([name]) => to.some(m => sameMember(name, m))) : all;
 }
 async function flushNotifyQ() {
   clearTimeout(_notifyTimer); _notifyTimer = null;
@@ -6679,7 +6685,7 @@ async function flushNotifyQ() {
   try {
     for (const a of notifyQ()) {
       if (Date.now() - a.at >= day) continue;
-      for (const [, email] of notifyTargets(a.skip, a.video, a.admin, a.only)) {
+      for (const [, email] of notifyTargets(a.skip, a.video, a.admin, a.only, a.to)) {
         if ((a.sent || []).includes(email)) continue;
         let done = false;
         try {
@@ -6699,17 +6705,22 @@ async function flushNotifyQ() {
     }
     // Done = every current recipient crossed off (or a day old).
     setNotifyQ(notifyQ().filter(a => Date.now() - a.at < day
-      && notifyTargets(a.skip, a.video, a.admin, a.only).some(([, email]) => !(a.sent || []).includes(email))));
+      && notifyTargets(a.skip, a.video, a.admin, a.only, a.to).some(([, email]) => !(a.sent || []).includes(email))));
   } finally { _notifyBusy = false; }
   if (notifyQ().length) _notifyTimer = setTimeout(flushNotifyQ, 30000);
 }
 window.addEventListener("online", () => flushNotifyQ());
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") flushNotifyQ(); });
-function notifyHome(text, skipMember, isVideo, admin, only) {
+function notifyHome(text, skipMember, isVideo, admin, only, code) {
   const q = notifyQ();
-  q.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, skip: skipMember || "", video: !!isVideo, admin: !!admin, only: only || "", at: Date.now(), sent: [] });
+  // A show can name who gets its upload alerts (alertsTo, v253). The list is
+  // saved with the alert, so it holds even if the alert goes out later.
+  // Upload-problem alerts and test uploads keep their own recipients.
+  const ev = EVENTS[code || currentEventCode()];
+  const to = (!admin && !only && ev && Array.isArray(ev.alertsTo) && ev.alertsTo.length) ? ev.alertsTo : null;
+  q.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, skip: skipMember || "", video: !!isVideo, admin: !!admin, only: only || "", to, at: Date.now(), sent: [] });
   setNotifyQ(q.slice(-50));
-  if (window.__ncmTestNotify) window.__ncmTestNotify({ text, admin: !!admin, targets: notifyTargets(skipMember, isVideo, admin, only).map(t => t[0]) });
+  if (window.__ncmTestNotify) window.__ncmTestNotify({ text, admin: !!admin, targets: notifyTargets(skipMember, isVideo, admin, only, to).map(t => t[0]) });
   flushNotifyQ();
 }
 const APP_LINK = 'https://nsncm58-beep.github.io/lpgas-booth-guide/';
@@ -7509,7 +7520,7 @@ async function startVideoUploads(i, files) {
     const who = (currentUser && currentUser.name) || "A rep";
     notifyHome(esc(showLabelOf(code)) + ": footage uploaded: <strong>" + esc(c.n) + "</strong> (Booth " + esc(c.b) +
       ") by " + esc(who) + ": " + ok + " video" + (ok === 1 ? "" : "s") +
-      (last && last.webUrl ? '. <a href="' + esc(last.webUrl) + '">Watch the latest</a>' : ""), null, true);
+      (last && last.webUrl ? '. <a href="' + esc(last.webUrl) + '">Watch the latest</a>' : ""), null, true, false, "", code);
   }
 }
 async function startVideoUpload(i, file, batch) {
@@ -12046,7 +12057,7 @@ function notifyPhotosUploaded(batch) {
   const folder = msUploadFolderUrl();
   notifyHome(esc(showLabelOf(code)) + ": " + what + " uploaded by " + esc(who) + ": " + list +
     (folder ? '. <a href="' + esc(folder) + '">Open the show folder</a>' : ".") +
-    (myNotesAutoShare() ? ' · <a href="' + APP_LINK + '">See them in the bullpen</a>' : ""), null, nVid > 0);
+    (myNotesAutoShare() ? ' · <a href="' + APP_LINK + '">See them in the bullpen</a>' : ""), null, nVid > 0, false, "", code);
 }
 // Queue previews are small JPEGs made one photo at a time (v198). Showing
 // each picked photo itself (a full 12-megapixel decode per 56-px square)
