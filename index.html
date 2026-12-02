@@ -2389,12 +2389,20 @@ body.has-nav.hdr-fix:not(.kb-open) { padding-top: var(--hdr-h, 0px); }
      (z-index -1: under the body's own background, so it only ever shows
      above the top edge of the page). It exists only on screens that open
      with a band; a stop's page still pulls down plain.
-   The band's words and buttons are held in place by nxPullTo (script). */
+   The band's words and buttons hold still during the pull (v259): while the
+   page is past its top, a copy of them sits in #bandPin, a fixed layer at
+   the band's resting spot, and the real ones (riding down with the page)
+   are hidden. Fixed layers do not move during the bounce, so the copy is
+   held by the phone itself. v258 moved the real words back up from script
+   on every scroll event, a frame behind the finger: jumpy (Nate). */
 body.has-nav.hdr-fix #content > .nx:first-child > .nx-band:first-child {
   box-shadow: 0 calc(var(--hdr-h, 0px) / -2) 0 calc(var(--hdr-h, 0px) / 2) var(--blue); }
 body.has-nav.hdr-fix #content > .nx:first-child > .nx-band:first-child::after {
   content: ""; position: fixed; top: 0; left: 0; right: 0; height: 75vh; background: var(--blue); z-index: -1; pointer-events: none; }
-body.has-nav.hdr-fix #content > .nx:first-child > .nx-band:first-child > * { will-change: transform; }
+#bandPin { display: none; position: fixed; left: 0; right: 0; z-index: 150; pointer-events: none; }
+#bandPin.on { display: block; }
+#bandPin .nx-band { background: none; box-shadow: none; padding-bottom: 0; }
+body.has-nav.hdr-fix #content .nx-band.pulled > * { visibility: hidden; }
 
 /* Views: when the SCREEN changes (bottom-nav tab, day tab, filter pill, a
    stop opening, home tab/brand), what changed fades in. render() calls on
@@ -3259,7 +3267,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v258</div>
+      <div class="pf-ver">NCM Events Guide · v259</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -14005,20 +14013,51 @@ function hdrFixOn() {
   if (typeof ResizeObserver === "function") new ResizeObserver(set).observe(hdr);
   else window.addEventListener("resize", set);
 })();
-// Pulling the page down past its top (v258, same test accounts): the red
-// band's words and buttons stay where they are while the page, and the
-// band's color with it, slides down under the finger. iOS reports a pull as
-// a negative scroll position; the band's children are moved back up by the
-// same amount. Nothing runs unless the page is past its top, and one last
-// call puts them back when it returns.
-let _pullY = 0;
+// Pulling the page down past its top (v259, same test accounts): the red
+// band's words and buttons hold still while the page, and the band's color
+// with it, slides down under the finger. iOS reports a pull as a negative
+// scroll position. On the first such report a copy of the band's words goes
+// into #bandPin, a fixed layer at the band's resting spot, and the real ones
+// are hidden; when the page is back, the copy goes and the real ones show.
+// Script runs only at those two moments. In between the copy is a fixed
+// layer, which the phone keeps still by itself (v258 repositioned the real
+// words on every scroll event, a frame late: jumpy).
+let _pulled = false;
+function nxPullEnd() {
+  _pulled = false;
+  const pin = document.getElementById("bandPin");
+  if (pin) { pin.classList.remove("on"); pin.replaceChildren(); }
+  document.querySelectorAll("#content .nx-band.pulled").forEach(b => b.classList.remove("pulled"));
+}
 function nxPullTo(p) {
-  if (p === _pullY) return;
-  _pullY = p;
+  if (!p) { if (_pulled) nxPullEnd(); return; }
   if (!document.body.classList.contains("hdr-fix")) return;
   const band = document.querySelector("#content > .nx:first-child > .nx-band:first-child");
-  if (!band) return;
-  for (const el of band.children) el.style.transform = p ? "translateY(" + (-p) + "px)" : "";
+  if (!band) { if (_pulled) nxPullEnd(); return; }
+  if (_pulled && band.classList.contains("pulled")) return;   // held already: nothing to do while the finger moves
+  let pin = document.getElementById("bandPin");
+  if (!pin) {
+    pin = document.createElement("div");
+    pin.id = "bandPin"; pin.className = "nx"; pin.setAttribute("aria-hidden", "true");
+    document.body.appendChild(pin);
+  }
+  const copy = band.cloneNode(true);
+  copy.classList.remove("pulled");
+  copy.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  pin.replaceChildren(copy);
+  let top = 0;                                   // the band's place on the page, whatever the scroll position
+  for (let el = band; el; el = el.offsetParent) top += el.offsetTop;
+  pin.style.top = top + "px";
+  // The real words have already slid p pixels by the time this runs. The
+  // copy starts there and eases back to rest, so there is no jump.
+  pin.style.transition = "none";
+  pin.style.transform = "translateY(" + p + "px)";
+  pin.classList.add("on");
+  band.classList.add("pulled");
+  void pin.offsetWidth;
+  pin.style.transition = "transform 0.14s ease-out";
+  pin.style.transform = "";
+  _pulled = true;
 }
 window.addEventListener("scroll", () => { nxPullTo(window.scrollY < 0 ? -window.scrollY : 0); }, { passive: true });
 // ── INSTALL PROMPT ───────────────────────────────────────────────────────
