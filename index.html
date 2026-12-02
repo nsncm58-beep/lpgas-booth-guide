@@ -2389,20 +2389,25 @@ body.has-nav.hdr-fix:not(.kb-open) { padding-top: var(--hdr-h, 0px); }
      (z-index -1: under the body's own background, so it only ever shows
      above the top edge of the page). It exists only on screens that open
      with a band; a stop's page still pulls down plain.
-   The band's words and buttons hold still during the pull (v259): while the
-   page is past its top, a copy of them sits in #bandPin, a fixed layer at
-   the band's resting spot, and the real ones (riding down with the page)
-   are hidden. Fixed layers do not move during the bounce, so the copy is
-   held by the phone itself. v258 moved the real words back up from script
-   on every scroll event, a frame behind the finger: jumpy (Nate). */
+   The band's words and buttons are not in the page at all here (v260):
+   they sit in the top bar itself, in #hdrBand, so they are pinned exactly
+   like the logo. See nxSyncHdrBand. */
 body.has-nav.hdr-fix #content > .nx:first-child > .nx-band:first-child {
   box-shadow: 0 calc(var(--hdr-h, 0px) / -2) 0 calc(var(--hdr-h, 0px) / 2) var(--blue); }
 body.has-nav.hdr-fix #content > .nx:first-child > .nx-band:first-child::after {
   content: ""; position: fixed; top: 0; left: 0; right: 0; height: 75vh; background: var(--blue); z-index: -1; pointer-events: none; }
-#bandPin { display: none; position: fixed; left: 0; right: 0; z-index: 150; pointer-events: none; }
-#bandPin.on { display: block; }
-#bandPin .nx-band { background: none; box-shadow: none; padding-bottom: 0; }
-body.has-nav.hdr-fix #content .nx-band.pulled > * { visibility: hidden; }
+/* The band's title row inside the top bar (v260). The page's band keeps only
+   what is left of it: nothing for a plain band, and for Today's tall one the
+   46px of color the up-next card overlaps (the other 14px of its 60 moved up
+   with the words, as the row's bottom padding), so every gap is unchanged. */
+#hdrBand { display: none; }
+body.has-nav.hdr-fix #hdrBand:not(:empty) { display: block; padding: 0 16px 14px; color: #fff; }
+/* The 1px of padding (taken back by the margin, so it adds no height) keeps
+   an emptied band from being a zero-height box: margins collapse through
+   those, which let the next block's top margin slide above the band and
+   moved the band, and the color it paints upward, 12px down the page. */
+body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.inhdr { padding: 1px 0 0; margin-top: -1px; }
+body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-bottom: 46px; }
 
 /* Views: when the SCREEN changes (bottom-nav tab, day tab, filter pill, a
    stop opening, home tab/brand), what changed fades in. render() calls on
@@ -3163,6 +3168,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="f-pill f-open"     data-f="open">Open</button>
   </div>
   <div class="progress-strip"><div class="bar" id="progBar"></div></div>
+  <div class="nx" id="hdrBand"></div>
 </header>
 
 <div id="content"></div>
@@ -3267,7 +3273,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v259</div>
+      <div class="pf-ver">NCM Events Guide · v260</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -10246,6 +10252,11 @@ document.getElementById("nxNoteDismiss").addEventListener("click", nxDismissNote
 document.addEventListener("keydown", e => { if (e.key === "Escape" && nxNoteUp()) nxDismissNote(); });
 
 // ── Header and bottom-bar touches that follow the screen ──
+function nxSetSchedView(team) {          // Schedule's Mine / Team switch
+  schedAllView = !!team; viewedScheduleUid = null;
+  schedSearchQ = ""; mealFormOpen = false; offFormOpen = false; sessPickOpen = false; schedAddBooth = false;
+  render(); scrollAppTo(0);
+}
 function nxSyncChrome() {
   nxSyncNote();
   const ava = document.getElementById("nxAva");
@@ -10289,12 +10300,7 @@ document.getElementById("content").addEventListener("click", e => {
   if (t.closest("[data-nx-test-clear]")) { nxTestClear(); return; }
   if (t.closest("[data-nx-back]")) { nxCloseStop(); return; }
   const sv = t.closest("[data-nx-sv]");
-  if (sv) {
-    schedAllView = sv.dataset.nxSv === "team"; viewedScheduleUid = null;
-    schedSearchQ = ""; mealFormOpen = false; offFormOpen = false; sessPickOpen = false; schedAddBooth = false;
-    render(); scrollAppTo(0);
-    return;
-  }
+  if (sv) { nxSetSchedView(sv.dataset.nxSv === "team"); return; }
   const go = t.closest("[data-nx-go]");
   if (go) { nxGo(go.dataset.nxGo); return; }
   if (t.closest("[data-nx-take]")) { nxFocusNotes(); return; }
@@ -13991,6 +13997,7 @@ function showSignedIn(profile) {
   nav.style.display = isHome() ? "none" : "flex";
   document.body.classList.toggle("has-nav", !isHome());
   document.body.classList.toggle("hdr-fix", hdrFixOn());
+  nxSyncHdrBand();
   authEls.submit.disabled = false;
   authEls.pass.value = "";
 }
@@ -14013,53 +14020,31 @@ function hdrFixOn() {
   if (typeof ResizeObserver === "function") new ResizeObserver(set).observe(hdr);
   else window.addEventListener("resize", set);
 })();
-// Pulling the page down past its top (v259, same test accounts): the red
-// band's words and buttons hold still while the page, and the band's color
-// with it, slides down under the finger. iOS reports a pull as a negative
-// scroll position. On the first such report a copy of the band's words goes
-// into #bandPin, a fixed layer at the band's resting spot, and the real ones
-// are hidden; when the page is back, the copy goes and the real ones show.
-// Script runs only at those two moments. In between the copy is a fixed
-// layer, which the phone keeps still by itself (v258 repositioned the real
-// words on every scroll event, a frame late: jumpy).
-let _pulled = false;
-function nxPullEnd() {
-  _pulled = false;
-  const pin = document.getElementById("bandPin");
-  if (pin) { pin.classList.remove("on"); pin.replaceChildren(); }
-  document.querySelectorAll("#content .nx-band.pulled").forEach(b => b.classList.remove("pulled"));
+// The red band's words and buttons live in the top bar (v260, same test
+// accounts; Nate: "connect that text with the top text like the logo and
+// account"). Screens still build their band in the page as before; right
+// after a screen is drawn (before it is painted) the first band's contents
+// are moved into #hdrBand, the last row of the fixed bar. They are then
+// pinned by the phone exactly like the logo: nothing follows the finger.
+// (v258 and v259 held them from script, which looked jumpy.) A screen with
+// no band at its top, like a stop's page, empties the row.
+function nxSyncHdrBand() {
+  const slot = document.getElementById("hdrBand");
+  if (!slot) return;
+  const on = document.body.classList.contains("hdr-fix") && !isHome();
+  const band = on ? document.querySelector("#content > .nx:first-child > .nx-band:first-child") : null;
+  if (!band) { if (slot.firstChild) slot.replaceChildren(); return; }
+  if (band.classList.contains("inhdr")) return;      // this band's words are already up there
+  slot.replaceChildren(...band.childNodes);
+  band.classList.add("inhdr");
 }
-function nxPullTo(p) {
-  if (!p) { if (_pulled) nxPullEnd(); return; }
-  if (!document.body.classList.contains("hdr-fix")) return;
-  const band = document.querySelector("#content > .nx:first-child > .nx-band:first-child");
-  if (!band) { if (_pulled) nxPullEnd(); return; }
-  if (_pulled && band.classList.contains("pulled")) return;   // held already: nothing to do while the finger moves
-  let pin = document.getElementById("bandPin");
-  if (!pin) {
-    pin = document.createElement("div");
-    pin.id = "bandPin"; pin.className = "nx"; pin.setAttribute("aria-hidden", "true");
-    document.body.appendChild(pin);
-  }
-  const copy = band.cloneNode(true);
-  copy.classList.remove("pulled");
-  copy.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
-  pin.replaceChildren(copy);
-  let top = 0;                                   // the band's place on the page, whatever the scroll position
-  for (let el = band; el; el = el.offsetParent) top += el.offsetTop;
-  pin.style.top = top + "px";
-  // The real words have already slid p pixels by the time this runs. The
-  // copy starts there and eases back to rest, so there is no jump.
-  pin.style.transition = "none";
-  pin.style.transform = "translateY(" + p + "px)";
-  pin.classList.add("on");
-  band.classList.add("pulled");
-  void pin.offsetWidth;
-  pin.style.transition = "transform 0.14s ease-out";
-  pin.style.transform = "";
-  _pulled = true;
-}
-window.addEventListener("scroll", () => { nxPullTo(window.scrollY < 0 ? -window.scrollY : 0); }, { passive: true });
+new MutationObserver(nxSyncHdrBand).observe(document.getElementById("content"), { childList: true });
+// The Mine / Team switch rides up with the words; #content's own click
+// handler cannot hear it from the bar.
+document.getElementById("hdrBand").addEventListener("click", e => {
+  const sv = e.target.closest("[data-nx-sv]");
+  if (sv) nxSetSchedView(sv.dataset.nxSv === "team");
+});
 // ── INSTALL PROMPT ───────────────────────────────────────────────────────
 // Reps live in this app on a phone all show, so nudge them to install it.
 // Only on iPhone/Android browsers: desktop can't add to a home screen, and
