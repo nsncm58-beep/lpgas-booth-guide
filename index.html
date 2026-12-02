@@ -2366,6 +2366,19 @@ html { background: var(--bg); }
 }
 body:not(.has-nav) #bottomBleed, body.kb-open #bottomBleed, body.home-mode #bottomBleed { display: none; }
 
+/* The top bar, pinned with position:fixed (v257; on test for the accounts in
+   HDR_FIX, see hdrFixOn). iPhones can drop a position:sticky bar while the
+   page bounces past its end (WebKit bugs 298709 on iOS 26 and 330140 on
+   iOS 27): the bar vanished for the length of the bounce. Fixed bars are
+   not affected. The body is padded by the bar's height (--hdr-h, kept
+   current by a ResizeObserver), which is exactly the room the sticky bar
+   took in the page, so nothing moves. With the keyboard up the bar goes
+   back to sticky, the same spot on screen: fixed bars have their own iOS
+   trouble around the keyboard. This is NOT the v133 app shell: the page
+   still scrolls as one document. */
+body.has-nav.hdr-fix:not(.kb-open) .app-header { position: fixed; left: 0; right: 0; }
+body.has-nav.hdr-fix:not(.kb-open) { padding-top: var(--hdr-h, 0px); }
+
 /* Views: when the SCREEN changes (bottom-nav tab, day tab, filter pill, a
    stop opening, home tab/brand), what changed fades in. render() calls on
    the same screen — visit taps, note syncs, search keystrokes — never
@@ -3229,7 +3242,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v256</div>
+      <div class="pf-ver">NCM Events Guide · v257</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -13952,9 +13965,29 @@ function showSignedIn(profile) {
   const nav = document.getElementById("bottomNav");
   nav.style.display = isHome() ? "none" : "flex";
   document.body.classList.toggle("has-nav", !isHome());
+  document.body.classList.toggle("hdr-fix", hdrFixOn());
   authEls.submit.disabled = false;
   authEls.pass.value = "";
 }
+// The fixed top bar (v257, see .hdr-fix in the CSS) is on test: only the
+// accounts listed here get it, so a problem on an iPhone reaches nobody else
+// at a show. Once Nate confirms it on his phone, make hdrFixOn() return
+// !isHome() and it is on for every rep.
+const HDR_FIX = ["nstoltman"];
+function hdrFixOn() {
+  const who = currentUser ? String(currentUser.email || "").toLowerCase().split("@")[0] : "";
+  return !!who && !isHome() && HDR_FIX.includes(who);
+}
+// --hdr-h always holds the top bar's height (it changes with the notch, the
+// Booths search row and the brand). Harmless when the fix is off.
+(() => {
+  const hdr = document.querySelector(".app-header");
+  if (!hdr) return;
+  const set = () => document.documentElement.style.setProperty("--hdr-h", hdr.getBoundingClientRect().height + "px");
+  set();
+  if (typeof ResizeObserver === "function") new ResizeObserver(set).observe(hdr);
+  else window.addEventListener("resize", set);
+})();
 // ── INSTALL PROMPT ───────────────────────────────────────────────────────
 // Reps live in this app on a phone all show, so nudge them to install it.
 // Only on iPhone/Android browsers: desktop can't add to a home screen, and
