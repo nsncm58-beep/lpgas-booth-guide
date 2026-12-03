@@ -3273,7 +3273,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v261</div>
+      <div class="pf-ver">NCM Events Guide · v262</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -9889,20 +9889,43 @@ function nxFlushNotes() {
 }
 
 // ── Uploads: what is owed, sending and sent, above the photo picker ──
+// The three tiles (v262). Before, "sent" counted only what was still in the
+// upload list, and that list is cleared 2.5 seconds after an upload ends, so
+// it fell back to 0; "to upload" counted booth videos only, which a show
+// with no booths never has. Nate: "those 3 numbers at the top do not seem to
+// ever change". Now: photos sent and videos sent come from the lasting
+// record (sentLoad) plus booth clips, and "to send" is everything picked,
+// sending or owed that is not in the folder yet.
+function nxUploadCounts() {
+  const edit = !nxSales(), rec = sentLoad().list;
+  let clips = 0, owed = 0;
+  if (edit) {
+    const state = load();
+    CO.forEach((c, i) => {
+      const st = state[key(i)], n = nxClips(st);
+      clips += n;
+      if (upProg[i] != null || (st && st.video && !n)) owed++;
+    });
+  }
+  return { ph: rec.filter(r => !r.v).length, vid: rec.filter(r => r.v).length + clips,
+           wait: owed + photoQueue.filter(q => q.state !== "done").length };
+}
+function nxTilesHtml() {
+  const k = nxUploadCounts();
+  return `<div class="nx-tiles"><div class="nx-tile"><b>${k.ph}</b><span>photo${k.ph === 1 ? "" : "s"} sent</span></div><div class="nx-tile"><b>${k.vid}</b><span>video${k.vid === 1 ? "" : "s"} sent</span></div><div class="nx-tile${k.wait ? " hot" : ""}"><b>${k.wait}</b><span>to send</span></div></div>`;
+}
 function nxUploadsHead() {
   const state = load(), edit = !nxSales();
   const band = `<div class="nx">${nxBand("Uploads", "<small>Straight to the shared folder</small>")}`;
-  if (!edit) return band + `</div>`;
+  if (!edit) return band + `<div class="nx-body">${nxTilesHtml()}</div></div>`;
   const all = CO.map((c, i) => ({ c, i, s: state[key(i)] || {} })).filter(x => x.s.video || nxClips(x.s));
   const sending = all.filter(x => upProg[x.i] != null);
   const toUp = all.filter(x => x.s.video && !nxClips(x.s) && upProg[x.i] == null);
   const sent = all.filter(x => nxClips(x.s) && upProg[x.i] == null).sort((a, b) => (b.s.vupAt || 0) - (a.s.vupAt || 0));
   const open = sent.filter(x => !x.s.vall), closed = sent.filter(x => x.s.vall);
-  const nSent = all.reduce((n, x) => n + nxClips(x.s), 0) + photoQueue.filter(p => p.state === "done").length;
-  const nSend = sending.length + photoQueue.filter(p => p.state === "up").length;
   const sec = (title, rows) => rows.length ? `<div class="nx-sech"><b>${title}</b></div><div class="nx-card list">${rows.join("")}</div>` : "";
   return band + `<div class="nx-body">
-    <div class="nx-tiles"><div class="nx-tile${toUp.length ? " hot" : ""}"><b>${toUp.length}</b><span>to upload</span></div><div class="nx-tile"><b>${nSend}</b><span>sending</span></div><div class="nx-tile"><b>${nSent}</b><span>sent</span></div></div>
+    ${nxTilesHtml()}
     ${sec("To upload", toUp.map(x => `<div class="nx-row" data-nx-stop="b:${x.i}"><span class="nx-ic">${nxi("vid")}</span>
       <div class="nx-mn"><b>${esc(x.c.n)}</b><span>${esc(boothLbl(x.c.b))}${x.s.scheduled ? " · " + esc(nxWhenShort(currentEventCode(), x.s.scheduled)) : ""}</span></div>${nxUpBtn({ ...x.c, i: x.i }, x.s)}</div>`))}
     ${sec("Sending", sending.map(x => `<div class="nx-row" data-nx-stop="b:${x.i}"><span class="nx-ic">${nxi("up")}</span>
@@ -9911,8 +9934,8 @@ function nxUploadsHead() {
       <div class="nx-mn"><b>${esc(x.c.n)}</b><span>${nxClips(x.s)} clip${nxClips(x.s) === 1 ? "" : "s"}${x.s.vupAt ? " · last at " + esc(nxClock(x.s.vupAt)) : ""}</span></div>${nxUpBtn({ ...x.c, i: x.i }, x.s)}</div>`))}
     ${sec("All footage in", closed.map(x => `<button class="nx-row" type="button" data-nx-stop="b:${x.i}"><span class="nx-ic ok">${nxi("check")}</span>
       <div class="nx-mn"><b>${esc(x.c.n)}</b><span>${nxClips(x.s)} clip${nxClips(x.s) === 1 ? "" : "s"}${x.s.vupAt ? " · " + esc(nxClock(x.s.vupAt)) : ""}</span></div>${nxi("chevr", "nx-go")}</button>`))}
-    ${!all.length ? `<div class="nx-note" style="background:var(--surface)">Booths you switch Video on for show up here until their clip is in.</div>` : ""}
-    <div class="nx-sech"><b>Other photos and video</b></div>
+    ${!all.length && !(resolveEvent(currentEventCode()) || {}).noBooths ? `<div class="nx-note" style="background:var(--surface)">Booths you switch Video on for show up here until their clip is in.</div>` : ""}
+    <div class="nx-sech"><b>${(resolveEvent(currentEventCode()) || {}).noBooths ? "Photos and video" : "Other photos and video"}</b></div>
   </div></div>`;
 }
 
@@ -12002,6 +12025,8 @@ function refreshPhotos() {
   const onScreen = [...document.querySelectorAll("[data-ph-row]")].map(r => r.dataset.phRow);
   const same = onScreen.length && onScreen.length === photoQueue.length && photoQueue.every((p, i) => p.id === onScreen[i]);
   if (!same) { render(); return; }
+  const tiles = document.querySelector("#content .nx-tiles");
+  if (tiles) tiles.outerHTML = nxTilesHtml();     // the counts move as each upload lands (v262)
   photoQueue.forEach(p => {
     const row = document.querySelector('[data-ph-row="' + p.id + '"]');
     if (!row) return;
@@ -12085,7 +12110,8 @@ function renderPhotosView() {
     ${queue}
     ${edit ? `<div class="ph-note"><strong>Booth videos</strong> still have their own button: on any booth you've flagged for video, tap Upload on the booth's card and the clip is named, filed and linked for the bullpen. Use this page for every other video, like daily recaps, B-roll and interviews.</div>` : ""}
     ${edit && m.folder ? `<button class="ph-link" type="button" data-ph-folder>Browse the shared folder</button>` : ""}
-  </div>`;
+  </div>` + nxSentHtml();
+  sentBackfill();
   // Long captions keep their full height after a redraw.
   el.querySelectorAll(".ph-cap").forEach(t => { if (t.value) fitCaption(t); });
 }
@@ -12131,6 +12157,7 @@ async function sendPhotos() {
       }, segs, isVid ? currentEventCode() + "|file|" + p.file.name + "|" + p.file.size : "");   // videos resume like booth clips (v216)
       p.state = "done";
       p.webUrl = (item && item.webUrl) || ""; p.upName = (item && item.name) || "";
+      sentAdd(p);                    // the lasting record on this phone (v262)
       batch.push(p);
       recordPhoto(p);                // bullpen Photos view (Editorial/Digital + Events)
     } catch (e) {
@@ -12157,6 +12184,69 @@ async function sendPhotos() {
     photoQueue = photoQueue.filter(p => p.state !== "done");
     refreshPhotos();
   }, 2500);
+}
+// ── What you have sent from this page (v262) ─────────────────────────────
+// Finished uploads used to leave the page with no trace (Nate, Dec. 3, 2026:
+// "they should not just disappear with no record of them being there").
+// Each one is now written to a small list kept on the phone, per person and
+// per show: when, the caption or file name, photo or video, and the link.
+// No pictures are stored, so it stays tiny (400 entries at most). The tiles
+// count from it and the Sent list under the picker shows it.
+function sentKey(code) { return "ncm_sent__" + ((currentUser && currentUser.uid) || "") + "__" + (code || currentEventCode()); }
+function sentLoad(code) {
+  try { const x = JSON.parse(localStorage.getItem(sentKey(code)) || "null"); if (x && Array.isArray(x.list)) return x; } catch (e) {}
+  return { list: [], filled: false };
+}
+function sentSave(code, x) {
+  try { x.list = x.list.slice(-400); localStorage.setItem(sentKey(code), JSON.stringify(x)); } catch (e) {}
+}
+function sentAdd(q) {
+  try {
+    const code = currentEventCode(), x = sentLoad(code);
+    x.list.push({ t: Date.now(), n: String(q.caption || "").trim().slice(0, 120) || q.upName || (q.file && q.file.name) || "",
+      f: q.upName || "", v: /^video\//.test((q.file && q.file.type) || "") ? 1 : 0, u: q.webUrl || "" });
+    sentSave(code, x);
+  } catch (e) {}
+}
+// Uploads from before v262, and from this person's other devices: Editorial
+// and Events photos each have a record in the cloud (recordPhoto, below), so
+// the first time the page opens for a show those are read once and merged
+// in. Sales photos have no cloud record; their list starts with v262.
+const _sentFilling = {};
+function sentBackfill() {
+  if (!fbReady || !currentUser || isHome() || !myNotesAutoShare() || !navigator.onLine) return;
+  const code = currentEventCode(), uid = currentUser.uid;
+  if (_sentFilling[code] || sentLoad(code).filled) return;
+  _sentFilling[code] = true;
+  fbDb.collection("photos").where("uid", "==", uid).where("eventCode", "==", code).get().then(snap => {
+    if (!currentUser || currentUser.uid !== uid) return;
+    if (snap.metadata && snap.metadata.fromCache) return;   // no signal: this is only the phone's own copy, so ask again later
+    const x = sentLoad(code), have = new Set(x.list.map(r => r.u || r.f));
+    snap.forEach(d => {
+      const r = d.data() || {}, k = r.webUrl || r.fileName;
+      if (!k || have.has(k)) return;
+      have.add(k);
+      x.list.push({ t: +r.ts || 0, n: String(r.caption || "").trim().slice(0, 120) || r.fileName || "", f: r.fileName || "", v: r.video ? 1 : 0, u: r.webUrl || "" });
+    });
+    x.list.sort((a, b) => a.t - b.t);
+    x.filled = true;
+    sentSave(code, x);
+    if (activeView === "photos" && currentEventCode() === code && !photoUploading) render();
+  }).catch(() => {}).then(() => { delete _sentFilling[code]; });
+}
+let sentShowAll = false;
+function nxSentHtml() {
+  const list = sentLoad().list.slice().sort((a, b) => b.t - a.t);
+  if (!list.length) return "";
+  const today = new Date().toDateString();
+  const when = t => { const d = new Date(t); return (d.toDateString() === today ? "" : NX_WD[d.getDay()] + " ") + nxClock(t); };
+  const row = r => {
+    const inner = `<span class="nx-ic ok">${nxi(r.v ? "vid" : "check")}</span><div class="nx-mn"><b>${esc(r.n || (r.v ? "Video" : "Photo"))}</b><span>${r.v ? "Video" : "Photo"}${r.t ? " · " + esc(when(r.t)) : ""}</span></div>`;
+    return r.u ? `<a class="nx-row" href="${esc(r.u)}" target="_blank" rel="noopener">${inner}<span class="nx-em">Open</span></a>` : `<div class="nx-row plain">${inner}</div>`;
+  };
+  return `<div class="nx"><div class="nx-body">
+    <div class="nx-sech"><b>Sent<i>${list.length}</i></b>${list.length > 6 ? `<button type="button" data-sent-all>${sentShowAll ? "Show fewer" : "Show all"}</button>` : ""}</div>
+    <div class="nx-card list">${(sentShowAll ? list : list.slice(0, 6)).map(row).join("")}</div></div></div>`;
 }
 // Editorial/Digital and Events photos also land in the bullpen's Photos view:
 // one Firestore record per photo with the caption exactly as typed (the file
@@ -12258,6 +12348,7 @@ document.getElementById("content").addEventListener("click", e => {
   if (e.target.closest("[data-ph-pick]")) { pickPhotos(); return; }
   if (e.target.closest("[data-ph-connect]")) { msSignIn().catch(() => toast("Couldn't reach Microsoft sign-in. Try again in a minute")); return; }
   if (e.target.closest("[data-ph-send]")) { sendPhotos(); return; }
+  if (e.target.closest("[data-sent-all]")) { sentShowAll = !sentShowAll; render(); return; }
   const del = e.target.closest("[data-ph-del]");
   if (del) {
     const p = photoQueue.find(x => x.id === del.dataset.phDel);
