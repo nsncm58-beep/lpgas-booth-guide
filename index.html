@@ -3277,7 +3277,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v263</div>
+      <div class="pf-ver">NCM Events Guide · v264</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -5651,8 +5651,9 @@ const EVENTS = {
   "LPGAS-2026": { brand:"lpgas", show:"Southeastern Propane Expo", short:"SE Propane Expo", booths: LPGAS_BOOTHS, dates: ["2026-04-19","2026-04-20","2026-04-21"] },
 
   // ── 2027 (v210) ── From the 2027 NCM Event Schedule (Nate, Oct. 28, 2026),
-  // checked against each show's own announcement. Summits, the P&Q
-  // Roundtable and staff meetings stay out of the app; a Hall of Fame is
+  // checked against each show's own announcement. Staff meetings stay out
+  // of the app (summits and the P&Q Roundtable did too until v263, and are
+  // now in as uploads-only shows, below); a Hall of Fame is
   // Day 1 of the show that follows it, as PestWorld 2026 did. Show hours are
   // still TBD except where noted.
   // GCSAA: the sheet's Jan. 15-21 includes the GCSAA Golf Championships in
@@ -5694,14 +5695,18 @@ const EVENTS = {
   // from NCM's master event calendar (NCM Event Schedule.xlsx, Rachel Rosen,
   // Oct. 28, 2026): all at Reunion Resort, Orlando. Until v262 summits were
   // left out of the app on purpose (see the 2027 note above).
-  "PMP-SUMMIT-2026": { brand:"pmp", show:"PMP Growth Summit", short:"PMP Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
-    dates: ["2026-03-10","2026-03-11","2026-03-12"] },
-  "LPGAS-SUMMIT-2026": { brand:"lpgas", show:"LP Gas Growth Summit", short:"LP Gas Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
-    dates: ["2026-09-01","2026-09-02","2026-09-03"] },
+  // v264 (Nate, Dec. 6, 2026): events already over are not listed, so the
+  // 2026 PMP (March) and LP Gas (Sept.) summits and the 2026 Roundtable are
+  // out; the P&Q Roundtable is in from 2027, the same way as the summits.
   "LM-SUMMIT-2026": { brand:"lm", show:"LM Growth Summit", short:"LM Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
     dates: ["2026-12-07","2026-12-08","2026-12-09"] },
   "GOLFDOM-SUMMIT-2026": { brand:"golfdom", show:"Golfdom Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
     dates: ["2026-12-09","2026-12-10","2026-12-11"] },
+  // P&Q Roundtable and Conference, Feb. 1-3, 2027, Biltmore Miami, Coral
+  // Gables, Fla. (same calendar). The short name has no "&" because it is
+  // the first part of every uploaded file's name.
+  "PQ-ROUNDTABLE-2027": { brand:"pq", show:"P&Q Roundtable and Conference", short:"PQ Roundtable", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2027-02-01","2027-02-02","2027-02-03"] },
   "PMP-SUMMIT-2027": { brand:"pmp", show:"PMP Growth Summit", short:"PMP Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
     dates: ["2027-03-09","2027-03-10","2027-03-11"] },
   "LPGAS-SUMMIT-2027": { brand:"lpgas", show:"LP Gas Growth Summit", short:"LP Gas Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
