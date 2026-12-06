@@ -2792,6 +2792,10 @@ body.ah-mode #bottomNav [data-v="today"], body.ah-mode #bnAdd, body:not(.ah-mode
    two tabs on one side of the add button and one on the other, so the button
    sat off center. The lone tab takes both slots on its side instead. */
 body.has-nav.no-booths:not(.ah-mode) #bottomNav [data-v="photos"] { flex: 2 1 0%; padding-left: 4px; padding-right: 4px; }   /* twice a tab's side padding, so the two sides come out exactly equal */
+/* An uploads-only show (NCM's own summits, v263): nothing to plan, so the
+   bar is the Uploads tab alone. Profile stays behind the initials up top. */
+body.uploads-only:not(.ah-mode) #bottomNav [data-v="today"], body.uploads-only:not(.ah-mode) #bottomNav [data-v="schedule"],
+body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:not(.ah-mode) #bnAdd { display: none !important; }
 
 /* shared pieces */
 .nx { font-family: var(--ft); color: var(--text); font-size: 14px; line-height: 1.35; }
@@ -3273,7 +3277,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v262</div>
+      <div class="pf-ver">NCM Events Guide · v263</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -5486,10 +5490,20 @@ function notGoing(code) {
   if (!g || !currentUser || isMaster()) return false;
   return !g.includes(String(currentUser.email || "").toLowerCase().split("@")[0]);
 }
+// An uploads-only show (NCM's own summits, v263) is where someone lands only
+// around its dates: from the day before it starts, through it, and for the
+// week after. The rest of the year it would sit in front of the brand's next
+// trade show (the PMP summit is in March, PestWorld in October) with nothing
+// on it to plan. It can always be picked by hand from the show list.
+function offSeason(code) {
+  if (!(EVENTS[code] || {}).uploadsOnly) return false;
+  const st = showStatus(code);
+  return !(st.k === "live" || (st.k === "upcoming" && st.daysUntil <= 1) || inLandGrace(code));
+}
 function defaultShowFor(brands, home) {
   let best = null, bestKey = Infinity;
   (brands || []).forEach(b => showsForBrand(b).forEach(code => {
-    if (notGoing(code)) return;
+    if (notGoing(code) || offSeason(code)) return;
     const key = showRank(code) * 2 + (b === home ? 0 : 1);
     if (key < bestKey) { best = code; bestKey = key; }
   }));
@@ -5671,6 +5685,31 @@ const EVENTS = {
   "LM-ELEVATE-2027": { brand:"lm", show:"NALP Elevate", short:"Elevate", booths: ELEVATE_2027_BOOTHS, tz: "America/Los_Angeles",
     dates: ["2027-11-07","2027-11-08","2027-11-09","2027-11-10"],
     venue: { name: "Anaheim Convention Center", address: "800 W. Katella Ave., Anaheim, CA 92802" } },
+
+  // ── NCM's own summits (v263) ── Uploads only (Nate, Dec. 6, 2026: "only
+  // thing it needs is uploads no schedules"): `uploadsOnly` hides Today,
+  // Schedule, Booths and the add button, so the show is the Uploads page and
+  // Profile. Each summit has its own app for the program; this is just the
+  // way photos and video reach the shared folder and the Bullpen. Dates are
+  // from NCM's master event calendar (NCM Event Schedule.xlsx, Rachel Rosen,
+  // Oct. 28, 2026): all at Reunion Resort, Orlando. Until v262 summits were
+  // left out of the app on purpose (see the 2027 note above).
+  "PMP-SUMMIT-2026": { brand:"pmp", show:"PMP Growth Summit", short:"PMP Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2026-03-10","2026-03-11","2026-03-12"] },
+  "LPGAS-SUMMIT-2026": { brand:"lpgas", show:"LP Gas Growth Summit", short:"LP Gas Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2026-09-01","2026-09-02","2026-09-03"] },
+  "LM-SUMMIT-2026": { brand:"lm", show:"LM Growth Summit", short:"LM Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2026-12-07","2026-12-08","2026-12-09"] },
+  "GOLFDOM-SUMMIT-2026": { brand:"golfdom", show:"Golfdom Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2026-12-09","2026-12-10","2026-12-11"] },
+  "PMP-SUMMIT-2027": { brand:"pmp", show:"PMP Growth Summit", short:"PMP Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2027-03-09","2027-03-10","2027-03-11"] },
+  "LPGAS-SUMMIT-2027": { brand:"lpgas", show:"LP Gas Growth Summit", short:"LP Gas Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2027-09-14","2027-09-15","2027-09-16"] },
+  "LM-SUMMIT-2027": { brand:"lm", show:"LM Growth Summit", short:"LM Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2027-12-06","2027-12-07","2027-12-08"] },
+  "GOLFDOM-SUMMIT-2027": { brand:"golfdom", show:"Golfdom Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2027-12-08","2027-12-09","2027-12-10"] },
 };
 // Which show day is today? 1/2/3 during the show, else null.
 function showDayToday(code) {
@@ -5863,7 +5902,9 @@ function applyEvent(code) {
   const ev = resolveEvent(code);
   // A show with no exhibitors (a summit, v221) hides Booths and Add booth.
   document.body.classList.toggle("no-booths", !!ev.noBooths);
+  document.body.classList.toggle("uploads-only", !!ev.uploadsOnly);   // v263: a summit is the Uploads page and Profile
   if (ev.noBooths && activeView === "booths") setBottomTab("schedule");
+  if (ev.uploadsOnly && ["today", "schedule", "booths"].includes(activeView)) setBottomTab("photos");
   applyBrand(ev.brand);
   updateHeaderBrand(ev.brand, ev.show);
   CO = (ev.booths && ev.booths.length) ? ev.booths : [];
@@ -8022,8 +8063,9 @@ function vidsPendingFor(code) {
 function bullpenDefaultShow(brand) {
   const codes = showsForBrand(brand);
   const of = k => sortShows(codes.filter(c => showStatus(c).k === k));
-  return of("live")[0] || of("wrapped").find(vidsPendingFor) || of("upcoming")[0]
-    || of("tbd")[0] || of("wrapped")[0] || of("past")[0] || codes[0] || null;
+  // An uploads-only summit months away doesn't take the brand's tab (v263).
+  return of("live")[0] || of("wrapped").find(vidsPendingFor) || of("upcoming").find(c => !offSeason(c))
+    || of("tbd")[0] || of("wrapped")[0] || of("upcoming")[0] || of("past")[0] || codes[0] || null;
 }
 function homeEventCode() {
   if (!homeBrandFilter) return null;
@@ -9942,6 +9984,7 @@ function nxUploadsHead() {
 // ── The add sheet (the plus in the bottom bar) ──
 function nxOpenAdd() {
   if (!currentUser || isHome() || document.body.classList.contains("ah-mode")) return;
+  if ((resolveEvent(currentEventCode()) || {}).uploadsOnly) return;   // v263: nothing to schedule on a summit
   const code = currentEventCode();
   const d = activeView === "schedule" && !viewedScheduleUid && !schedAllView ? schedDay : (showDayToday(code) || schedDay);
   const sh = document.getElementById("nxAddSheet");
@@ -11756,6 +11799,7 @@ document.getElementById("bottomNav").addEventListener("click", e => {
 });
 function setBottomTab(v) {
   if (v === "booths" && (resolveEvent(currentEventCode()) || {}).noBooths) v = "schedule";   // v221
+  if ((v === "today" || v === "schedule" || v === "booths") && (resolveEvent(currentEventCode()) || {}).uploadsOnly) v = "photos";   // v263
   nxStop = null; nxTestOpen = false;
   activeView = v;
   document.querySelectorAll("#bottomNav [data-v]").forEach(t => t.classList.toggle("active", t.dataset.v === v));
@@ -12108,7 +12152,7 @@ function renderPhotosView() {
       ${main}
     </div>
     ${queue}
-    ${edit ? `<div class="ph-note"><strong>Booth videos</strong> still have their own button: on any booth you've flagged for video, tap Upload on the booth's card and the clip is named, filed and linked for the bullpen. Use this page for every other video, like daily recaps, B-roll and interviews.</div>` : ""}
+    ${edit && !(resolveEvent(currentEventCode()) || {}).noBooths ? `<div class="ph-note"><strong>Booth videos</strong> still have their own button: on any booth you've flagged for video, tap Upload on the booth's card and the clip is named, filed and linked for the bullpen. Use this page for every other video, like daily recaps, B-roll and interviews.</div>` : ""}
     ${edit && m.folder ? `<button class="ph-link" type="button" data-ph-folder>Browse the shared folder</button>` : ""}
   </div>` + nxSentHtml();
   sentBackfill();
