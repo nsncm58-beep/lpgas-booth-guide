@@ -3277,7 +3277,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v264</div>
+      <div class="pf-ver">NCM Events Guide · v265</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -14737,5 +14737,66 @@ if ("serviceWorker" in navigator) {
 render();
 
 </script>
+<!-- NCM:HAPTICS START -->
+<script>
+// Haptics (v265, Nate, Dec. 15, 2026: "add haptics to this app"): a light tick when something tappable is tapped.
+// The same method as the Summit apps and the P&Q Roundtable app, which Nate confirmed on his iPhone.
+// Android: the vibration motor. iPhone: web apps cannot vibrate, and since iOS 26.5 only a real finger tap on a
+// real switch control makes the phone tick. So an invisible switch is slid under the finger as it comes down on
+// something tappable. If the tap lands on the switch, iOS ticks and the tap is passed on to what was underneath.
+// If it does not, the tap works as normal with no tick.
+// Left alone on purpose (they work exactly as before, with no tick on iPhone): typing fields, dropdowns and
+// labels, and every button that opens the camera roll or the Microsoft sign-in. Those must get the finger's own
+// tap: iOS drops a file picker opened any other way (see pickPhotos), and uploads are what this app is for.
+// To switch it off: set window.NCM_HAPTICS = false below, or add ?haptics=0 to the address when troubleshooting.
+window.NCM_HAPTICS = true;
+(function(){
+  if (!window.NCM_HAPTICS || /[?&]haptics=0/.test(location.search)) return;
+  var SKIP = "input,textarea,select,label,[contenteditable],canvas,video,"
+    + "[data-ph-pick],[data-upv],[data-nx-test-pick],[data-ph-connect],#msSheetMain,#msPromptConnect";
+  function tappable(t){
+    if (!t || !t.closest || t.closest(SKIP)) return false;
+    if (t.closest("a,button,summary,[role=button]")) return true;
+    try { return getComputedStyle(t).cursor === "pointer"; } catch(e) { return false; }
+  }
+  // Android
+  document.addEventListener("click", function(e){
+    if (e.isTrusted && navigator.vibrate && e.target && e.target.id !== "ncm-hsw" && tappable(e.target)) { try { navigator.vibrate(10); } catch(_){} }
+  }, true);
+  // iPhone ("?haptics=test" lets the hand-off be checked on a computer)
+  var test = /[?&]haptics=test/.test(location.search);
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!test && (!ios || navigator.vibrate || !("switch" in HTMLInputElement.prototype))) return;
+  function start(){
+    var sw = document.createElement("input");
+    sw.type = "checkbox"; sw.id = "ncm-hsw"; sw.tabIndex = -1; sw.setAttribute("switch", ""); sw.setAttribute("aria-hidden", "true");
+    sw.style.cssText = "position:fixed;left:-300px;top:-300px;z-index:2147483647;margin:0;opacity:0;transform:scale(2.4);-webkit-tap-highlight-color:transparent;touch-action:manipulation";
+    document.body.appendChild(sw);
+    var orig = null, x = 0, y = 0, offT;
+    function park(){ sw.style.left = sw.style.top = "-300px"; orig = null; }
+    document.addEventListener("touchstart", function(e){
+      var t = e.target;
+      if (t === sw) return;
+      if (e.touches.length !== 1 || !tappable(t)) return park();
+      clearTimeout(offT); orig = t; x = e.touches[0].clientX; y = e.touches[0].clientY;
+      sw.style.left = (x - sw.offsetWidth / 2) + "px"; sw.style.top = (y - sw.offsetHeight / 2) + "px";
+    }, { passive: true, capture: true });
+    document.addEventListener("touchmove", function(e){
+      if (orig && e.touches[0] && (Math.abs(e.touches[0].clientX - x) > 8 || Math.abs(e.touches[0].clientY - y) > 8)) park();
+    }, { passive: true, capture: true });
+    document.addEventListener("touchend", function(){ clearTimeout(offT); offT = setTimeout(park, 700); }, { passive: true, capture: true });
+    document.addEventListener("touchcancel", park, { passive: true, capture: true });
+    sw.addEventListener("click", function(e){
+      e.stopPropagation();
+      var t = orig, px = x, py = y; clearTimeout(offT); park();
+      var el = t && t.isConnected ? t : document.elementFromPoint(px, py);
+      while (el && typeof el.click !== "function") el = el.parentElement;   // icons inside a button are not clickable themselves
+      if (el && el !== sw && tappable(el)) el.click();
+    });
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+<!-- NCM:HAPTICS END -->
 </body>
 </html>
