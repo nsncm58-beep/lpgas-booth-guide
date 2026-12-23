@@ -3277,7 +3277,7 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v265</div>
+      <div class="pf-ver">NCM Events Guide · v266</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -5664,12 +5664,16 @@ const EVENTS = {
   "GOLFDOM-2027": { brand:"golfdom", show:"GCSAA Conference and Trade Show", short:"GCSAA", booths: GCSAA_2027_BOOTHS, tz: "America/Chicago",
     dates: ["2027-01-18","2027-01-19","2027-01-20","2027-01-21"],
     venue: { name: "Ernest N. Morial Convention Center", address: "900 Convention Center Blvd., New Orleans, LA 70130" },
-    hours: { "2027-01-20": "Trade show 8:15 a.m.-5 p.m. (grand opening)", "2027-01-21": "Trade show (hours TBD)" } },
+    // Hours (v266): NCM Event Schedule, Dec. 23, 2026, same as the show's own
+    // trade show page.
+    hours: { "2027-01-20": "Trade show 8:30 a.m.-4:30 p.m.", "2027-01-21": "Trade show 8 a.m.-1 p.m." } },
   // AGG1 (with World of Asphalt), March 15-17; Day 1 is the P&Q Hall of
   // Fame, Sunday, March 14, at the New Orleans Marriott.
   "PQ-2027": { brand:"pq", show:"AGG1", booths: AGG1_2027_BOOTHS, tz: "America/Chicago",
     dates: ["2027-03-14","2027-03-15","2027-03-16","2027-03-17"],
-    venue: { name: "Ernest N. Morial Convention Center", address: "900 Convention Center Blvd., New Orleans, LA 70130" } },
+    venue: { name: "Ernest N. Morial Convention Center", address: "900 Convention Center Blvd., New Orleans, LA 70130" },
+    // Hours (v266): NCM Event Schedule, Dec. 23, 2026, same as agg1.org.
+    hours: { "2027-03-15": "Exhibit hall 9 a.m.-5 p.m.", "2027-03-16": "Exhibit hall 9 a.m.-5 p.m.", "2027-03-17": "Exhibit hall 9 a.m.-2 p.m." } },
   // NPGA Southeastern & International Propane Expo, April 4-6; Day 1 is the
   // LP Gas Hall of Fame, Saturday, April 3, at the Omni Nashville Hotel.
   "LPGAS-2027": { brand:"lpgas", show:"Southeastern Propane Expo", short:"SE Propane Expo", booths: SEPROPANE_2027_BOOTHS, tz: "America/Chicago",
@@ -5709,6 +5713,11 @@ const EVENTS = {
     dates: ["2027-02-01","2027-02-02","2027-02-03"] },
   "PMP-SUMMIT-2027": { brand:"pmp", show:"PMP Growth Summit", short:"PMP Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
     dates: ["2027-03-09","2027-03-10","2027-03-11"] },
+  // LM Tech+ Summit, Aug. 31-Sept. 1, 2027, Reunion Resort (v266; on the
+  // NCM Event Schedule Nate sent Dec. 23, 2026). No "+" in the short name:
+  // it is the first part of every uploaded file's name.
+  "LM-TECH-SUMMIT-2027": { brand:"lm", show:"LM Tech+ Summit", short:"LM Tech Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
+    dates: ["2027-08-31","2027-09-01"] },
   "LPGAS-SUMMIT-2027": { brand:"lpgas", show:"LP Gas Growth Summit", short:"LP Gas Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
     dates: ["2027-09-14","2027-09-15","2027-09-16"] },
   "LM-SUMMIT-2027": { brand:"lm", show:"LM Growth Summit", short:"LM Summit", booths: [], noBooths: true, uploadsOnly: true, tz: "America/New_York",
