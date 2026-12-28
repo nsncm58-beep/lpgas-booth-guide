@@ -2526,6 +2526,8 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
   --shadow:      0 1px 2px rgba(21,24,29,0.05), 0 8px 22px rgba(21,24,29,0.07);
   --shadow-sm:   0 1px 2px rgba(21,24,29,0.05);
   --rb-slate: #3D5A80; --rb-teal: #1F7A8C; --rb-plum: #6A4C93; --rb-blue: #1D6FB8; --rb-ochre: #8A5A00; --rb-green: #2D7140;
+  --rb-wrap: #A64800;   /* a show that just wrapped */
+  --bad: #B3261E;       /* errors and removals */
   --glass: rgba(255,255,255,0.62);
   --glass-blur: blur(20px) saturate(180%);
   --glass-blur-sm: blur(12px) saturate(125%);
@@ -2593,7 +2595,7 @@ body.home-mode .user-chip-out:hover { opacity: 1; }
 .hb-menu-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; border: 0; background: none; cursor: pointer; font-family: var(--ft); font-size: 0.84rem; font-weight: 600; color: var(--text); padding: 9px 11px; border-radius: 9px; }
 .hb-menu-item:hover { background: var(--bg); }
 .hb-menu-item.on { background: var(--blue-light); }
-.hb-menu-item.danger { color: #B3261E; }
+.hb-menu-item.danger { color: var(--bad); }
 .hb-menu-item .het-status { font-size: 0.72rem; font-weight: 600; }
 .hb-menu .home-ev-more { padding: 8px 11px; }
 .hb-tabs { display: flex; background: var(--bg); border-radius: 12px; padding: 4px; }
@@ -2607,7 +2609,7 @@ body.home-mode .user-chip-out:hover { opacity: 1; }
 .hb-btn svg.sm { width: 13px; height: 13px; }
 .hb-btn.pri { background: var(--blue); color: #fff; }
 .hb-btn.out { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-.hb-btn.out.danger { color: #B3261E; }
+.hb-btn.out.danger { color: var(--bad); }
 .hb-btn.sm { height: 34px; font-size: 0.78rem; border-radius: 10px; }
 .hb-btn:active { opacity: 0.85; }
 .hb-chip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--ft); font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 7px; background: var(--bg); color: var(--text-2); white-space: nowrap; }
@@ -2617,7 +2619,7 @@ body.home-mode .user-chip-out:hover { opacity: 1; }
 .hb-chip.warn { background: var(--hb-warn-l); color: var(--hb-warn); }
 /* Recently wrapped (the week after a show's last day): orange chip with a dot,
    and an orange dot on the brand's tab in the top bar. */
-.hb-chip.wrap { background: #FFE8D4; color: #A64800; }
+.hb-chip.wrap { background: #FFE8D4; color: var(--rb-wrap); }
 .hb-chip.wrap.long { white-space: normal; line-height: 1.3; }
 .hb-wdot { width: 7px; height: 7px; border-radius: 50%; background: #F08019; flex-shrink: 0; }
 .hb-dot.wrap { background: #FFA53D; }
@@ -2779,7 +2781,7 @@ body.home-mode .home-wrap.hb { padding-top: 22px; }
    band for booth and time, and every status as a square ribbon. Classes are
    still nx-* and every data-* hook is unchanged. Colors come from the same
    variables as the rest of the app, so every brand re-skins itself. */
-body.has-nav { --nx-ok: var(--rb-green); --nx-ok-l: #E4F2E9; --nx-warn: var(--rb-ochre); --nx-warn-l: #FCEFD6; --nx-bad: #B3261E;
+body.has-nav { --nx-ok: var(--rb-green); --nx-ok-l: #E4F2E9; --nx-warn: var(--rb-ochre); --nx-warn-l: #FCEFD6; --nx-bad: var(--bad);
   --nx-sh: 0 1px 2px rgba(21,24,29,0.05);
   padding-bottom: calc(var(--nav-clear) + env(safe-area-inset-bottom, 0)); }
 body.has-nav .app-header { box-shadow: none; }
@@ -2846,7 +2848,6 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-kline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 10px; }
 .nx-k { font-size: 13px; font-weight: 600; color: var(--text-2); }
 .nx-k.b { color: var(--blue); }
-.nx-pill { font-size: 12px; font-weight: 600; background: var(--blue-light); color: var(--blue-dark); padding: 4px 9px; white-space: nowrap; }
 .nx-hname { font-family: var(--fd); font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; overflow-wrap: anywhere; }
 .nx-hsub { font-size: 14px; color: var(--text-2); margin-top: 4px; }
 .nx-acts { display: flex; gap: 8px; margin-top: 14px; }
@@ -3094,7 +3095,7 @@ body.has-nav .ph-wrap { padding-top: 18px; }
 #nxNoteSheet .hb-note-foot .hb-btn { width: 100%; height: 48px; }
 /* admin home (Shows and Tools): the same band, cards and rows as the rest */
 .nx-bdot { display: inline-block; width: 10px; height: 10px; margin-right: 7px; }
-.nx-chip.wrapd { background: #A64800; color: #fff; }
+.nx-chip.wrapd { background: var(--rb-wrap); color: #fff; }
 .nx-hint { font-size: 13px; color: var(--muted); text-align: center; margin: 16px 12px 0; }
 /*NX-CSS-END*/
 /* ══ FORMS, TEAM VIEW AND PHOTO PICKER IN THE NEW LOOK (Nov. 2026) ══
@@ -3228,7 +3229,7 @@ body.has-nav .ph-link { height: 48px; border-radius: var(--r-btn); box-shadow: i
 .auth-foot, .auth-hint, .settings-dbx-note { font-size: 13px; color: var(--text-2); }
 .auth-foot a { font-weight: 600; }
 .auth-divider { font-size: 13px; color: var(--text-2); }
-.auth-error { font-size: 14px; color: #B3261E; }
+.auth-error { font-size: 14px; color: var(--bad); }
 .auth-field .abc-row { border-width: 1px; border-color: var(--line); border-radius: var(--r-btn); font-size: 14px; padding: 7px 12px; }
 
 .show-past-toggle .nx-i, .nt-chev .nx-i, .st-chev .nx-i { width: 12px; height: 12px; stroke-width: 2.6; vertical-align: -1px; }
@@ -3264,7 +3265,7 @@ body.home-mode .hb-nav { flex: 0 1 auto; gap: 2px; padding: 3px; margin: 0 auto 
 .hb-nav-btn:hover { background: rgba(255,255,255,0.14); }
 .hb-nav-btn.on, .hb-nav-btn.on:hover { background: #fff; color: var(--blue); }
 .hb-nav-btn.on .hb-dot { background: var(--rb-green); }
-.hb-nav-btn.on .hb-dot.wrap { background: #A64800; }
+.hb-nav-btn.on .hb-dot.wrap { background: var(--rb-wrap); }
 body.home-mode .user-chip-member { background: var(--glass-on-brand); box-shadow: var(--glass-on-brand-edge); border-radius: var(--r-btn); font-size: 0.84rem; font-weight: 600; }
 body.home-mode .user-chip-out { font-size: 0.84rem; font-weight: 600; opacity: 0.92; }
 .hb-showsel > summary { height: 40px; border-radius: var(--r-btn); border-color: var(--line); padding: 0 14px 0 16px; }
@@ -3286,7 +3287,7 @@ body.home-mode .user-chip-out { font-size: 0.84rem; font-weight: 600; opacity: 0
 .hb-chip.ok { background: var(--rb-green); }
 .hb-chip.vid { background: var(--rb-plum); }
 .hb-chip.warn { background: var(--rb-ochre); }
-.hb-chip.wrap { background: #A64800; }
+.hb-chip.wrap { background: var(--rb-wrap); }
 .hb-chip.wrap.long { height: auto; padding: 4px 10px; }
 .hb-chip.wrap .hb-wdot { display: none; }
 .hb-bn, .hb-none, .hb-q-none { color: var(--text-2); }
