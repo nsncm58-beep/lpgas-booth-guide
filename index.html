@@ -2903,6 +2903,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-ic { width: 32px; height: 32px; border-radius: 8px; background: var(--blue-light); color: var(--blue-dark); display: grid; place-items: center; flex-shrink: 0; }
 .nx-ic.g { background: var(--bg); color: var(--text-2); }
 .nx-ic.ok { background: var(--nx-ok-l); color: var(--nx-ok); }
+.nx-ic.ft { background: #E0EEF1; color: var(--rb-teal); }
 .nx-ic .nx-i { width: 15px; height: 15px; }
 .nx-tm { width: 66px; font-family: var(--fd); font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; flex-shrink: 0; white-space: nowrap; }
 .nx-mn { flex: 1; min-width: 0; }
@@ -3356,10 +3357,11 @@ html[data-btn="a"] body.has-nav .show-pick, html[data-btn="a"] body.has-nav .nx-
 html[data-btn="a"] body.home-mode .hb-nav, html[data-btn="a"] body.home-mode .user-chip-member { background: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-btn="a"] .nx-fc, html[data-btn="a"] .nx-seg3, html[data-btn="a"] .nx-seg3 button { border-radius: 8px; }
 html:not([data-btn="a"]) #bottomBleed { display: none; }
-/* Where the page meets the floating bar it fades into the ground, so no half
-   row is ever cut off above or below the bar. */
+/* Where the page meets the floating bar it fades toward the ground over the
+   last few points above the bar, so no half row is cut off at the bar's
+   edge and a ribbon keeps its full color until it gets there. */
 html:not([data-btn="a"]) body.has-nav:not(.kb-open)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 148; pointer-events: none;
-  height: calc(var(--nav-clear) + 28px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, rgba(237,234,230,0), var(--bg) 62%); }
+  height: calc(max(12px, env(safe-area-inset-bottom, 0px) - 8px) + 84px); background: linear-gradient(to bottom, rgba(237,234,230,0), rgba(237,234,230,0.82) 20px, rgba(237,234,230,0.94)); }
 html:not([data-btn="a"]) body.has-nav #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 /* button style C: the action buttons in glass as well */
 html[data-btn="c"] :is(.nx-btn.pri, .hb-btn.pri, .nx-upctl .upload-btn:not(.busy):not(.done), .nx-row .upload-btn:not(.busy), body.has-nav .ph-btn, body.has-nav .meal-btn-primary) {
@@ -8502,10 +8504,10 @@ const VID_STEPS = [
 ];
 function vidSteps(code, boothNum) { return homeFlags[fsId("steps__" + code + "__" + boothNum)] || {}; }
 function firstNameOf(n) { return String(n || "").trim().split(/\s+/)[0] || ""; }
-function vidStepButtons(code, boothNum, done, track) {
+function vidStepButtons(code, boothNum, done, track, footage) {
   const steps = vidSteps(code, boothNum);
   const recOf = s => s.k === "sales" ? (done ? (steps.sales || {}) : null) : steps[s.k];
-  const firstOpen = VID_STEPS.findIndex(s => !recOf(s));   // the next step to do, named on its cell
+  const firstOpen = footage === false ? -1 : VID_STEPS.findIndex(s => !recOf(s));   // the next step to do, named on its cell (only once footage is in)
   return VID_STEPS.map((s, si) => {
     // Sales follows the done state itself (older "done" marks have no name).
     const rec = recOf(s);
@@ -8516,7 +8518,7 @@ function vidStepButtons(code, boothNum, done, track) {
       : (s.k === "sales" ? "Marks the video done" : "Tap when this is done");
     // The Videos view draws the steps as one track of cells (redesign);
     // Schedules keeps the pill buttons under each booth meeting.
-    if (track) return `<button class="hb-st${on ? " done" : si === firstOpen ? " next" : " later"}${s.k === "sales" ? " final" : ""}" type="button" data-vstep="${s.k}" data-vs-code="${esc(code)}" data-vs-b="${esc(boothNum)}" title="${esc(tip)}">${esc(s.label)}${who ? `<small>${esc(who)}</small>` : !on && si === firstOpen ? "<small>next</small>" : ""}</button>`;
+    if (track) return `<button class="hb-st${on ? " done" : si === firstOpen ? " next" : firstOpen >= 0 && si > firstOpen ? " later" : ""}${s.k === "sales" ? " final" : ""}" type="button" data-vstep="${s.k}" data-vs-code="${esc(code)}" data-vs-b="${esc(boothNum)}" title="${esc(tip)}">${esc(s.label)}${who ? `<small>${esc(who)}</small>` : !on && si === firstOpen ? "<small>next</small>" : ""}</button>`;
     return `<button class="home-rem-btn step${on ? " on" : ""}${s.k === "sales" ? " final" : ""}" type="button" data-vstep="${s.k}" data-vs-code="${esc(code)}" data-vs-b="${esc(boothNum)}" title="${esc(tip)}">${esc(s.label)}${who ? " · " + esc(who) : ""}</button>`;
   }).join("");
 }
@@ -9065,7 +9067,7 @@ function buildHomeVideosView() {
           <button class="hb-btn out sm" type="button" data-vid-unhide="${esc(gk)}">Restore to bullpen</button>
           <button class="hb-btn out sm danger" type="button" data-vid-purge="${esc(gk)}" data-vid-purge-name="${fullName}" title="Delete this card from the bullpen for good">Delete permanently</button>
         </div>`
-      : `<div class="hb-steps${v.done ? " n4" : ""}">${workCell}${vidStepButtons(v.code, v.boothNum, v.done, true)}</div>`;
+      : `<div class="hb-steps${v.done ? " n4" : ""}">${workCell}${vidStepButtons(v.code, v.boothNum, v.done, true, f.allClips.length > 0)}</div>`;
     const menu = v.hidden ? `<span class="hb-nomenu"></span>`
       : `<details class="hb-pop hb-more"><summary title="More" aria-label="More">${HB_MORE}</summary><div class="hb-menu right">
           ${homeVidOpen.has(gk) ? `<button class="hb-menu-item" type="button" data-vid-open="${esc(gk)}">Collapse to one line</button>` : ""}
@@ -9539,11 +9541,12 @@ var NX_P = {
 };
 function nxi(n, cls) { return `<svg class="nx-i${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${NX_P[n] || ""}</svg>`; }
 function nxSales() { return !myNotesAutoShare(); }
-// "2:15 PM" -> rail parts and AP text ("2:15 p.m.", "10 a.m.").
+// "2:15 PM" -> rail parts and AP text ("2:15 p.m.", "10 a.m.", "noon", "midnight").
 function nxT(t) {
   const m = String(t || "").match(/^(\d{1,2}):(\d{2})\s*([AP])M$/i);
   if (!m) return { hm: String(t || ""), ap: "", txt: String(t || "") };
   const ap = m[3].toUpperCase() === "A" ? "a.m." : "p.m.";
+  if (+m[1] === 12 && m[2] === "00") return ap === "p.m." ? { hm: "noon", ap: "", txt: "noon" } : { hm: "12:00", ap, txt: "midnight" };
   return { hm: m[1] + ":" + m[2], ap, txt: (m[2] === "00" ? m[1] : m[1] + ":" + m[2]) + " " + ap };
 }
 var NX_WD = ["Sun.", "Mon.", "Tues.", "Wed.", "Thurs.", "Fri.", "Sat."];
@@ -10296,9 +10299,9 @@ function nxUploadsHead() {
       <div class="nx-mn"><b>${esc(x.c.n)}</b><span>${esc(boothLbl(x.c.b))}${x.s.scheduled ? " · " + esc(nxWhenShort(currentEventCode(), x.s.scheduled)) : ""}</span></div>${nxUpBtn({ ...x.c, i: x.i }, x.s)}</div>`))}
     ${sec("Sending", sending.map(x => `<div class="nx-row" data-nx-stop="b:${x.i}"><span class="nx-ic">${nxi("up")}</span>
       <div class="nx-mn"><b>${esc(x.c.n)}</b><div class="nx-st" data-upprog="${x.i}">${esc(upText(x.i, upProg[x.i]))}</div><div class="nx-st">Keep the app open</div></div></div>`))}
-    ${sec("Clips in, more to come?", open.map(x => `<div class="nx-row" data-nx-stop="b:${x.i}"><span class="nx-ic ok">${nxi("check")}</span>
+    ${sec("Clips in, more to come?", open.map(x => `<div class="nx-row" data-nx-stop="b:${x.i}"><span class="nx-ic ft">${nxi("check")}</span>
       <div class="nx-mn"><b>${esc(x.c.n)}</b><span>${nxClips(x.s)} clip${nxClips(x.s) === 1 ? "" : "s"}${x.s.vupAt ? " · last at " + esc(nxClock(x.s.vupAt)) : ""}</span></div>${nxUpBtn({ ...x.c, i: x.i }, x.s)}</div>`))}
-    ${sec("All footage in", closed.map(x => `<button class="nx-row" type="button" data-nx-stop="b:${x.i}"><span class="nx-ic ok">${nxi("check")}</span>
+    ${sec("All footage in", closed.map(x => `<button class="nx-row" type="button" data-nx-stop="b:${x.i}"><span class="nx-ic ft">${nxi("check")}</span>
       <div class="nx-mn"><b>${esc(x.c.n)}</b><span>${nxClips(x.s)} clip${nxClips(x.s) === 1 ? "" : "s"}${x.s.vupAt ? " · " + esc(nxClock(x.s.vupAt)) : ""}</span></div>${nxi("chevr", "nx-go")}</button>`))}
     ${!all.length && !(resolveEvent(currentEventCode()) || {}).noBooths ? `<div class="nx-note" style="background:var(--surface)">Booths you switch Video on for show up here until their clip is in.</div>` : ""}
     <div class="nx-sech"><b>${(resolveEvent(currentEventCode()) || {}).noBooths ? "Photos and video" : "Other photos and video"}</b></div>
