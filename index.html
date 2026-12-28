@@ -2873,7 +2873,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 
 /* ribbons: one fixed hue per kind of status, square, joined edge to edge */
 .nx-rbs { display: flex; flex-wrap: wrap; margin-top: 6px; }
-.nx-rb, .nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 0;
+.nx-rb, .nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd, .nx-chip.sl { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 0;
   font-family: var(--ft); font-size: 12px; font-weight: 600; line-height: 1; color: #fff; white-space: nowrap; flex-shrink: 0; background: var(--rb-slate); }
 .nx-rb.g, .nx-chip.ok { background: var(--rb-green); }
 .nx-rb.p, .nx-chip.vid { background: var(--rb-plum); }
@@ -2921,7 +2921,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
    never shrinks by default, so a long note ran off the right side of the
    screen and the whole page scrolled sideways. */
 .nx-chip.wraps { white-space: pre-line; flex-shrink: 1; min-width: 0; overflow-wrap: anywhere; height: auto; line-height: 1.3; }
-.nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd { box-shadow: none; }
+.nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd, .nx-chip.sl { box-shadow: none; }
 button.nx-chip, a.nx-chip { cursor: pointer; }
 .nx-info { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .nx-info span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text-2); background: var(--surface); border-radius: 8px; padding: 7px 11px; }
@@ -3170,6 +3170,14 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
 .app-header :focus-visible, .nx-band :focus-visible, .nx-bd-band :focus-visible { outline-color: #fff; }
 ::selection { background: var(--blue-mid); color: var(--text); }
 textarea, input, select { caret-color: var(--blue); }
+
+/* the smallest phones: the top bar gives up a little room so the initials stay on screen */
+@media (max-width: 350px) {
+  body.has-nav .header-top { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  body.has-nav .logo-block { min-width: 0; flex-shrink: 1; }
+  body.has-nav .brand-logo { max-width: 100%; height: auto !important; max-height: 34px; }
+  body.has-nav .show-pick { padding: 0 8px 0 11px; font-size: 0.75rem; }
+}
 
 /* forms in the field app */
 body.has-nav .meal-form { border-radius: var(--r-card); }
@@ -10015,7 +10023,7 @@ function nxRenderBooths(state, list, q) {
       const s = S(c), note = String(mode === "done" ? s.post : s.pre || "").trim();
       const sub = [boothLbl(c.b), kind(c), s.scheduled && mode !== "need" ? nxWhenShort(code, s.scheduled) : ""].filter(Boolean).join(" · ");
       const right = mode === "need" ? `<button class="nx-btn pri sm" type="button" data-nx-stop="b:${c.i}" data-nx-focus="1">${nxi("note")}Take notes</button>`
-        : c.i === next ? `<span class="nx-chip vid">Next</span>` : nxi("chevr", "nx-go");
+        : c.i === next ? `<span class="nx-chip sl">Next</span>` : nxi("chevr", "nx-go");
       return `<div class="nx-row" style="display:block" data-nx-stop="b:${c.i}"><div style="display:flex;align-items:center;gap:11px"><div class="nx-mn"><b>${esc(c.n)}</b><span>${esc(sub)}</span></div>${right}</div>
         ${note ? `<div class="nx-quote">${esc(note.length > 180 ? note.slice(0, 180) + "…" : note)}</div>` : ""}</div>`;
     };
@@ -10113,7 +10121,7 @@ function nxRenderStop(state) {
     const a = canSeeAccounts() && !c.x ? accounts[acctKey(c)] : null;
     const mineA = isMyAcct(a);
     const acct = canSeeAccounts() && !c.x
-      ? (a ? `<span class="nx-chip ${mineA ? "vid" : "line"}">${esc(nxAcctWords(c, false))}</span>` : `<span class="nx-chip ok">Open</span>`) : "";
+      ? (a ? `<span class="nx-chip ${mineA ? "sl" : "line"}">${esc(nxAcctWords(c, false))}</span>` : `<span class="nx-chip ok">Open</span>`) : "";
     const meta = `<div class="nx-shmeta">${acct}${ovo ? `<span class="nx-chip warn wraps">${esc(nxOverlapText(ovo))}</span>` : ""}
       ${!sales && s.visited ? `<span class="nx-chip ok">${nxi("check")}Visited${s.vts ? " " + esc(nxClock(s.vts)) : ""}</span>` : ""}
       ${myVideoDone[c.b] ? `<span class="nx-chip ok">Video done</span>` : ""}${c.x ? `<span class="nx-chip warn">No longer listed</span>` : ""}
@@ -14685,7 +14693,7 @@ function renderAdminHome() {
   const recent = c => S(c).k === "wrapped" && recentlyWrapped(c);
   const chip = c => {
     const k = S(c).k, t = esc(showStatusText(c));
-    return k === "live" ? `<span class="nx-chip ok">${t}</span>` : k === "upcoming" ? `<span class="nx-chip vid">${t}</span>`
+    return k === "live" ? `<span class="nx-chip ok">${t}</span>` : k === "upcoming" ? `<span class="nx-chip line">${t}</span>`
       : recent(c) ? `<span class="nx-chip wrapd">${t}</span>` : `<span class="nx-em">${t}</span>`;
   };
   const row = c => `<button class="nx-row" type="button" data-ah-show="${esc(c)}">
