@@ -1878,7 +1878,7 @@ textarea.nf.sess-nf:focus { border-color: var(--sess); box-shadow: 0 0 0 3px rgb
 }
 .show-pick:active { background: rgba(255,255,255,0.15); }
 .show-pick-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.show-pick-chev { font-size: 0.6rem; opacity: 0.85; flex-shrink: 0; }
+.show-pick-chev { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; flex-shrink: 0; }
 /* ── Settings gear + sheet ── */
 .user-chip-gear {
   border: 1px solid rgba(255,255,255,0.45);
@@ -2531,7 +2531,7 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
   --glass-blur-sm: blur(12px) saturate(125%);
   --glass-edge: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.45);
   --glass-drop: 0 12px 28px rgba(21,24,29,0.2), 0 2px 6px rgba(21,24,29,0.1);
-  --glass-on-brand: rgba(255,255,255,0.2);
+  --glass-on-brand: rgba(255,255,255,0.16);
   --glass-on-brand-edge: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.2), 0 4px 12px rgba(0,0,0,0.18);
   --nav-clear: 92px;
 }
@@ -2792,7 +2792,7 @@ body.has-nav #searchInput { background-color: var(--surface); color: var(--text)
 body.has-nav #searchInput:focus { background-color: var(--surface); border-color: transparent; box-shadow: 0 0 0 3px rgba(255,255,255,0.45); }
 body.has-nav .ph-card .ph-icon, body.has-nav .ph-card .ph-title, body.has-nav .ph-card .ph-show, body.has-nav .ph-note { display: none; }
 body.has-nav #searchInput::placeholder { color: var(--muted); }
-body.has-nav .show-pick { height: 34px; border: 0; background: var(--glass-on-brand); border-radius: var(--r-btn); padding: 0 11px 0 14px; font-weight: 600; font-size: 0.8rem;
+body.has-nav .show-pick { height: 34px; max-width: 148px; gap: 4px; border: 0; background: var(--glass-on-brand); border-radius: var(--r-btn); padding: 0 10px 0 14px; font-weight: 600; font-size: 0.8rem;
   box-shadow: var(--glass-on-brand-edge); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm); }
 .nx-ava { display: none; }
 body.has-nav .nx-ava { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--glass-on-brand); color: #fff;
@@ -2832,7 +2832,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-band { background: var(--blue); color: #fff; padding: 0 16px 14px; }
 .nx-band.tall { padding-bottom: 60px; }
 .nx-hello small { display: block; font-size: 14px; font-weight: 400; opacity: 0.92; }
-.nx-hello b { display: block; font-family: var(--fd); font-size: 22px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.2; margin-top: 2px; }
+.nx-hello b { display: block; font-family: var(--fd); font-size: 20px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.2; margin-top: 2px; }
 .nx-ttl { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; }
 .nx-ttl b { font-family: var(--fd); font-size: 22px; font-weight: 700; letter-spacing: -0.2px; }
 .nx-ttl small { font-size: 14px; font-weight: 400; opacity: 0.92; text-align: right; }
@@ -2853,32 +2853,31 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 
 /* the badge: who is next, biggest; a brand band for where and when; ribbons under it */
 .nx-bd { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow); margin-top: -46px; position: relative; overflow: hidden; text-align: center; }
-.nx-bd-top { padding: 15px 16px 14px; }
-.nx-bd-lab { font-size: 13px; font-weight: 600; color: var(--blue); }
-.nx-bd-name { font-family: var(--fd); font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -0.3px; margin-top: 6px; overflow-wrap: anywhere; text-wrap: balance; }
+.nx-bd-top { padding: 18px 16px 16px; }
+.nx-bd-name { font-family: var(--fd); font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -0.4px; overflow-wrap: anywhere; text-wrap: balance; }
 .nx-bd-note { font-size: 14px; color: var(--text-2); margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 5.4em; overflow: hidden; }
 .nx-bd-band { background: var(--blue); color: #fff; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 16px;
   font-family: var(--fd); font-size: 20px; font-weight: 700; line-height: 1.15; text-align: left; }
 .nx-bd-band span { min-width: 0; overflow-wrap: anywhere; }
 .nx-bd-band small { font-family: var(--ft); font-size: 14px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
-.nx-bd-rbs { display: flex; }
-.nx-bd-rbs .nx-rb { flex: 1 1 0; height: 30px; justify-content: center; font-size: 13px; min-width: 0; }
+.nx-bd-rbs { display: flex; flex-wrap: wrap; }
+.nx-bd-rbs .nx-rb { flex: 1 1 auto; height: 30px; justify-content: center; font-size: 13px; padding: 0 12px; }
 .nx-bd + .nx-acts { margin-top: 10px; }
 .nx-bd.stop { margin-top: 4px; }
 .nx-bd.stop .nx-bd-band { font-size: 18px; }
-.nx-bd.stop + .nx-shmeta { gap: 0 10px; margin: 0 0 14px; }
-.nx-bd.stop + .nx-shmeta:empty { margin-bottom: 12px; }
-.nx-bd.stop + .nx-shmeta .nx-lnk { margin: 10px 0 0 auto; }
-.nx-bd.stop + .nx-shmeta .nx-chip { margin-top: 0; }
+.nx-bd.stop + .nx-shmeta { margin: 10px 0 14px; }
+.nx-bd.stop + .nx-shmeta:empty { margin: 0 0 12px; }
+.nx-bd.stop + .nx-shmeta .nx-lnk { margin-left: auto; }
 
 /* ribbons: one fixed hue per kind of status, square, joined edge to edge */
 .nx-rbs { display: flex; flex-wrap: wrap; margin-top: 6px; }
-.nx-rb, .nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd, .nx-chip.sl { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 0;
+.nx-rb, .nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd, .nx-chip.sl, .nx-chip.clip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 0;
   font-family: var(--ft); font-size: 12px; font-weight: 600; line-height: 1; color: #fff; white-space: nowrap; flex-shrink: 0; background: var(--rb-slate); }
 .nx-rb.g, .nx-chip.ok { background: var(--rb-green); }
 .nx-rb.p, .nx-chip.vid { background: var(--rb-plum); }
 .nx-rb.o, .nx-chip.warn { background: var(--rb-ochre); }
-.nx-rb.t { background: var(--rb-teal); }
+.nx-rb.t, .nx-chip.clip { background: var(--rb-teal); }
+.nx-rb.k { background: var(--ink); }
 .nx-rb.b { background: var(--rb-blue); }
 .nx-rb.n { background: var(--surface); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); }
 .nx-rb .nx-i { width: 11px; height: 11px; stroke-width: 2.6; }
@@ -2907,7 +2906,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-ic .nx-i { width: 15px; height: 15px; }
 .nx-tm { width: 66px; font-family: var(--fd); font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; flex-shrink: 0; white-space: nowrap; }
 .nx-mn { flex: 1; min-width: 0; }
-.nx-mn > b { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-mn > b { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .nx-mn > span { display: block; font-size: 13px; color: var(--text-2); font-weight: 400; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx-mn.wrap > b { white-space: normal; }
 .nx-mn.full > b, .nx-mn.full > span { white-space: normal; }   /* venue and hotel card: whole name and address (v254) */
@@ -2921,7 +2920,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
    never shrinks by default, so a long note ran off the right side of the
    screen and the whole page scrolled sideways. */
 .nx-chip.wraps { white-space: pre-line; flex-shrink: 1; min-width: 0; overflow-wrap: anywhere; height: auto; line-height: 1.3; }
-.nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd, .nx-chip.sl { box-shadow: none; }
+.nx-chip.ok, .nx-chip.vid, .nx-chip.warn, .nx-chip.wrapd, .nx-chip.sl, .nx-chip.clip { box-shadow: none; }
 button.nx-chip, a.nx-chip { cursor: pointer; }
 .nx-info { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .nx-info span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text-2); background: var(--surface); border-radius: 8px; padding: 7px 11px; }
@@ -3231,6 +3230,11 @@ body.has-nav .ph-link { height: 48px; border-radius: var(--r-btn); box-shadow: i
 .auth-error { font-size: 14px; color: #B3261E; }
 .auth-field .abc-row { border-width: 1px; border-color: var(--line); border-radius: var(--r-btn); font-size: 14px; padding: 7px 12px; }
 
+.show-past-toggle .nx-i, .nt-chev .nx-i, .st-chev .nx-i { width: 12px; height: 12px; stroke-width: 2.6; vertical-align: -1px; }
+.show-past-toggle .nx-i { margin-left: 6px; }
+body.has-nav .meal-form-title { display: flex; flex-direction: column-reverse; }
+body.has-nav .meal-form-title .nx-k { margin: 4px 0 0; }
+
 /* profile: your own name badge, then plain grouped rows */
 .pf-head { display: block; padding: 0; overflow: hidden; text-align: center; border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-sm); }
 .pf-avatar { display: none; }
@@ -3275,7 +3279,9 @@ body.home-mode .user-chip-out { font-size: 0.84rem; font-weight: 600; opacity: 0
 .hb-btn.out { border-color: var(--line); }
 .hb-btn.sm { height: 34px; font-size: 0.8125rem; border-radius: var(--r-btn); }
 .hb-chip { height: 24px; padding: 0 10px; border-radius: 0; font-size: 0.75rem; font-weight: 600; background: var(--surface); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); }
-.hb-chip.ok, .hb-chip.vid, .hb-chip.warn, .hb-chip.wrap { color: #fff; box-shadow: none; }
+.hb-chip.ok, .hb-chip.vid, .hb-chip.warn, .hb-chip.wrap, .hb-chip.ft, .hb-chip.sl { color: #fff; box-shadow: none; }
+.hb-chip.ft { background: var(--rb-teal); }
+.hb-chip.sl { background: var(--rb-slate); }
 .hb-chip.ok { background: var(--rb-green); }
 .hb-chip.vid { background: var(--rb-plum); }
 .hb-chip.warn { background: var(--rb-ochre); }
@@ -3287,10 +3293,13 @@ body.home-mode .user-chip-out { font-size: 0.84rem; font-weight: 600; opacity: 0
 .hb-live { border-radius: var(--r-card); box-shadow: var(--shadow-sm); }
 .hb-live-badge { background: var(--glass-on-brand); box-shadow: var(--glass-on-brand-edge); font-weight: 600; }
 .hb-live-mid h3 { font-weight: 700; }
-.hb-stat { border-radius: 8px; }
+.hb-stats { display: flex; flex-wrap: wrap; gap: 14px 0; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 14px 0; }
+.hb-stat { flex: 1 1 0; min-width: 120px; background: none; border-radius: 0; padding: 0 20px; border-left: 1px solid var(--border); }
+.hb-stat:first-child { padding-left: 0; border-left: 0; }
 .hb-stat b, .hb-tile b { font-weight: 700; }
-.hb-stat.hot { background: var(--blue); }
-.hb-stat.hot b, .hb-stat.hot span { color: #fff; }
+.hb-stat.hot { background: none; }
+.hb-stat.hot b { color: var(--blue); }
+.hb-stat.hot span { color: var(--text); font-weight: 600; }
 .hb-test, .hb-up, .hb-tile, .hb-vq, .hb-vrow, .hb-clips, .hb-pc { border-radius: var(--r-card); }
 .hb-test-ic { border-radius: 8px; }
 .hb-up:hover, .hb-live:hover, .hb-vrow:hover { box-shadow: 0 0 0 2px var(--blue-mid); }
@@ -3314,8 +3323,10 @@ body.home-mode .user-chip-out { font-size: 0.84rem; font-weight: 600; opacity: 0
 .hb-st:first-child { margin-left: 0; }
 .hb-st small { font-size: 0.6875rem; opacity: 0.92; }
 .hb-st:hover { box-shadow: inset 0 0 0 2px var(--text-2); position: relative; }
-.hb-st.claim { background: var(--blue-light); color: var(--blue-dark); box-shadow: inset 0 0 0 1px var(--blue-mid); }
-.hb-st.claim.other { background: var(--hb-warn-l); color: var(--hb-warn); box-shadow: inset 0 0 0 1px #E3C98F; }
+.hb-st.next { color: var(--text); box-shadow: inset 0 0 0 2px var(--ink); position: relative; z-index: 1; }
+.hb-st.later { color: var(--muted); }
+.hb-st.claim { background: var(--blue); color: #fff; box-shadow: none; }
+.hb-st.claim.other { background: var(--ink); color: #fff; box-shadow: none; }
 .hb-st.done, .hb-st.final.done { color: #fff; box-shadow: none; background: var(--rb-slate); }
 .hb-st.done[data-vstep="edited"] { background: var(--rb-plum); }
 .hb-st.done[data-vstep="site"] { background: var(--rb-blue); }
@@ -3345,6 +3356,10 @@ html[data-btn="a"] body.has-nav .show-pick, html[data-btn="a"] body.has-nav .nx-
 html[data-btn="a"] body.home-mode .hb-nav, html[data-btn="a"] body.home-mode .user-chip-member { background: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-btn="a"] .nx-fc, html[data-btn="a"] .nx-seg3, html[data-btn="a"] .nx-seg3 button { border-radius: 8px; }
 html:not([data-btn="a"]) #bottomBleed { display: none; }
+/* Where the page meets the floating bar it fades into the ground, so no half
+   row is ever cut off above or below the bar. */
+html:not([data-btn="a"]) body.has-nav:not(.kb-open)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 148; pointer-events: none;
+  height: calc(var(--nav-clear) + 28px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, rgba(237,234,230,0), var(--bg) 62%); }
 html:not([data-btn="a"]) body.has-nav #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 /* button style C: the action buttons in glass as well */
 html[data-btn="c"] :is(.nx-btn.pri, .hb-btn.pri, .nx-upctl .upload-btn:not(.busy):not(.done), .nx-row .upload-btn:not(.busy), body.has-nav .ph-btn, body.has-nav .meal-btn-primary) {
@@ -3354,7 +3369,7 @@ html[data-btn="c"] :is(.nx-btn.sec, .nx-btn.out, .hb-btn.out, body.has-nav .meal
   border: 0; background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.5)); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
   box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,0.7), 0 8px 18px rgba(21,24,29,0.14), 0 1px 3px rgba(21,24,29,0.1); }
 @media (prefers-reduced-transparency: reduce) {
-  :root { --glass: rgba(255,255,255,0.96); --glass-on-brand: rgba(255,255,255,0.26); --glass-blur: none; --glass-blur-sm: none; }
+  :root { --glass: rgba(255,255,255,0.96); --glass-blur: none; --glass-blur-sm: none; }
 }
 
 </style>
@@ -3407,7 +3422,7 @@ html[data-btn="c"] :is(.nx-btn.sec, .nx-btn.out, .hb-btn.out, body.has-nav .meal
     </div>
     <nav class="hb-nav" id="homeNav" aria-label="Brands"></nav>
     <div class="user-chip" id="userChip" style="display:none">
-      <button class="show-pick" id="showPickBtn" type="button" style="display:none" aria-haspopup="dialog"><span class="show-pick-lbl" id="showPickLbl"></span><span class="show-pick-chev">▾</span></button>
+      <button class="show-pick" id="showPickBtn" type="button" style="display:none" aria-haspopup="dialog"><span class="show-pick-lbl" id="showPickLbl"></span><svg class="show-pick-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <span class="user-chip-name" id="userChipName"></span>
       <span class="admin-tag" id="adminTag" style="display:none">Admin</span>
       <button class="user-chip-member" id="homeMemberBtn" style="display:none" type="button" title="Switch who's at the desk"></button>
@@ -6932,10 +6947,7 @@ function fmtAgo(ts) {
 function fmtExact(ts) {
   if (!ts) return "";
   const d = new Date(ts);
-  const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()];
-  const mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
-  let h = d.getHours(); const am = h < 12 ? "AM" : "PM"; h = h % 12 || 12;
-  return wd + " " + h + ":" + String(d.getMinutes()).padStart(2, "0") + " " + am + " (" + mo + " " + d.getDate() + ")";
+  return NX_WD[d.getDay()] + ", " + fmtMonthDay(d) + ", " + nxT(fmtTime(d.getHours() * 60 + d.getMinutes())).txt;
 }
 
 // ── TEAMS NOTIFICATIONS ──────────────────────────────────────────────────
@@ -7900,7 +7912,7 @@ async function startVideoUploads(i, files) {
   }
   delete upBatch[i];
   if (!ok) return;
-  if (ok === files.length) toast(ok + " videos uploaded ✓" + (wasAllIn ? " Tap Mark all footage in again when you're done" : ""));
+  if (ok === files.length) toast(ok + " videos uploaded." + (wasAllIn ? " Tap Mark all footage in again when you're done" : ""));
   else render();                  // some made it: the page shows how many
   if (notifyOnce("upload|" + code + "|" + c.b)) {
     const who = (currentUser && currentUser.name) || "A rep";
@@ -7939,7 +7951,7 @@ async function startVideoUpload(i, file, batch) {
     if (!s.visited) { s.visited = true; s.vts = s.vts || Date.now(); }
     save(st); render();
     if (many) return { ok: true, item, wasAllIn };   // startVideoUploads says it once, for the whole pick
-    toast(wasAllIn ? "Uploaded ✓ Tap Mark all footage in again when you're done" : "Uploaded to the show folder ✓");
+    toast(wasAllIn ? "Uploaded. Tap Mark all footage in again when you're done" : "Uploaded to the show folder");
     if (notifyOnce("upload|" + currentEventCode() + "|" + c.b)) {
       const who = (currentUser && currentUser.name) || "A rep";
       const brand = (BRANDS[resolveEvent(currentEventCode()).brand] || BRANDS.ncm).name;
@@ -8004,13 +8016,13 @@ function uploadCtlHtml(c, s) {
       <svg width="12" height="14" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25V6"/><path d="M4 13l8-8 8 8"/></svg>${resume ? "Resume upload" : s.vlink ? "More" : "Upload video"}</button>`;
   const nClips = (s.vclips && s.vclips.length) || (s.vlink ? 1 : 0);
   const view = s.vlink
-    ? `<a class="upload-btn done" href="${esc(s.vlink)}" target="_blank" rel="noopener" title="${esc(s.vfile || "Open the uploaded file")}">▶ Uploaded${nClips > 1 ? " (" + nClips + ")" : ""}</a>`
+    ? `<a class="upload-btn done" href="${esc(s.vlink)}" target="_blank" rel="noopener" title="${esc(s.vfile || "Open the uploaded file")}">Uploaded${nClips > 1 ? " (" + nClips + ")" : ""}</a>`
     : "";
   // "All footage in" (v192, Nate, Oct. 26, 2026): the shooter says nothing
   // more is coming (no B-roll or second angle on the way), so the bullpen
   // stops waiting. Shows once at least one clip is uploaded.
   const allIn = nClips
-    ? `<button class="upload-btn allin${s.vall ? " on" : ""}" type="button" data-vall="${c.i}" title="${s.vall ? "Tap if more footage is coming after all" : "Tell the bullpen this booth's footage is complete"}">${s.vall ? "✓ All footage in" : "Mark all footage in"}</button>`
+    ? `<button class="upload-btn allin${s.vall ? " on" : ""}" type="button" data-vall="${c.i}" title="${s.vall ? "Tap if more footage is coming after all" : "Tell the bullpen this booth's footage is complete"}">${s.vall ? "All footage in" : "Mark all footage in"}</button>`
     : "";
   return view + up + allIn;
 }
@@ -8025,7 +8037,7 @@ function updateMsSection() {
     ? "booth videos (the Upload button on flagged booths) and photos (the Photos tab)"
     : "photos and videos from the Photos tab";
   const v = document.getElementById("pfMsVal");
-  v.textContent = acct ? "Connected ✓" : "Connect";
+  v.textContent = acct ? "Connected" : "Connect";
   v.className = "pf-v " + (acct ? "ok" : "act");
   document.getElementById("msStatus").innerHTML = acct
     ? "Connected as <strong>" + esc(acct.username || acct.name || "your NCM account") + "</strong> on this device. You can upload " + what + " straight to the show's shared folder."
@@ -8492,9 +8504,11 @@ function vidSteps(code, boothNum) { return homeFlags[fsId("steps__" + code + "__
 function firstNameOf(n) { return String(n || "").trim().split(/\s+/)[0] || ""; }
 function vidStepButtons(code, boothNum, done, track) {
   const steps = vidSteps(code, boothNum);
-  return VID_STEPS.map(s => {
+  const recOf = s => s.k === "sales" ? (done ? (steps.sales || {}) : null) : steps[s.k];
+  const firstOpen = VID_STEPS.findIndex(s => !recOf(s));   // the next step to do, named on its cell
+  return VID_STEPS.map((s, si) => {
     // Sales follows the done state itself (older "done" marks have no name).
-    const rec = s.k === "sales" ? (done ? (steps.sales || {}) : null) : steps[s.k];
+    const rec = recOf(s);
     const on = !!rec;
     const who = on && rec.member ? firstNameOf(memberName(rec.member)) : "";
     const tip = on
@@ -8502,8 +8516,8 @@ function vidStepButtons(code, boothNum, done, track) {
       : (s.k === "sales" ? "Marks the video done" : "Tap when this is done");
     // The Videos view draws the steps as one track of cells (redesign);
     // Schedules keeps the pill buttons under each booth meeting.
-    if (track) return `<button class="hb-st${on ? " done" : ""}${s.k === "sales" ? " final" : ""}" type="button" data-vstep="${s.k}" data-vs-code="${esc(code)}" data-vs-b="${esc(boothNum)}" title="${esc(tip)}">${esc(s.label)}${who ? `<small>${esc(who)}</small>` : ""}</button>`;
-    return `<button class="home-rem-btn step${on ? " on" : ""}${s.k === "sales" ? " final" : ""}" type="button" data-vstep="${s.k}" data-vs-code="${esc(code)}" data-vs-b="${esc(boothNum)}" title="${esc(tip)}">${on ? "✓ " : ""}${esc(s.label)}${who ? " · " + esc(who) : ""}</button>`;
+    if (track) return `<button class="hb-st${on ? " done" : si === firstOpen ? " next" : " later"}${s.k === "sales" ? " final" : ""}" type="button" data-vstep="${s.k}" data-vs-code="${esc(code)}" data-vs-b="${esc(boothNum)}" title="${esc(tip)}">${esc(s.label)}${who ? `<small>${esc(who)}</small>` : !on && si === firstOpen ? "<small>next</small>" : ""}</button>`;
+    return `<button class="home-rem-btn step${on ? " on" : ""}${s.k === "sales" ? " final" : ""}" type="button" data-vstep="${s.k}" data-vs-code="${esc(code)}" data-vs-b="${esc(boothNum)}" title="${esc(tip)}">${esc(s.label)}${who ? " · " + esc(who) : ""}</button>`;
   }).join("");
 }
 function toggleVidStep(code, boothNum, step) {
@@ -8630,7 +8644,7 @@ function buildHomeOverview() {
       const wk = homeFlags[fsId("work__" + v.code + "__" + v.boothNum)];
       const chip = stage === "prog"
         ? `<span class="hb-chip vid">${wk ? esc(firstNameOf(memberName(wk.member))) + " is on it" : "In progress"}</span>`
-        : vidFootage(v).allIn ? `<span class="hb-chip ok">All footage in</span>` : `<span class="hb-chip warn">More may be coming</span>`;
+        : vidFootage(v).allIn ? `<span class="hb-chip ft">All footage in</span>` : `<span class="hb-chip warn">More may be coming</span>`;
       return `<div class="hb-qi"><b>${esc(v.boothName)}</b>${chip}</div>`;
     };
     const latest = c.latest && c.latest.t
@@ -9021,7 +9035,7 @@ function buildHomeVideosView() {
     const stateChip = !v.visited ? '<span class="hb-chip">Not visited yet</span>'
       : (!f.allClips.length && !v.done) ? '<span class="hb-chip warn">Visited, no footage yet</span>' : "";
     const allInChip = v.done || !f.repsIn.length ? ""
-      : f.allIn ? `<span class="hb-chip ok">${HB_CHECK}All footage in</span>`
+      : f.allIn ? `<span class="hb-chip ft">All footage in</span>`
       : `<span class="hb-chip warn" title="${esc(f.moreFrom.length ? "Not confirmed by " + f.moreFrom.join(", ") : "")}">More may be coming</span>`;
     const ledger = f.allClips.length
       ? " · " + (v.reps.length > 1
@@ -9074,7 +9088,7 @@ function buildHomeVideosView() {
     const n = vidFootage(v).allClips.length;
     return `<div class="hb-vrow" data-vid-open="${esc(v.code + "__" + v.boothNum)}" role="button" tabindex="0" title="Open this card">
       <b>${esc(v.boothName)}</b><span class="hb-bn">${esc(boothLbl(v.boothNum))}</span>
-      ${v.done ? `<span class="hb-chip ok">${HB_CHECK}Done</span>` : '<span class="hb-chip">Not visited yet</span>'}
+      ${v.done ? `<span class="hb-chip ok">Done</span>` : '<span class="hb-chip">Not visited yet</span>'}
       <em>${v.done ? esc(v.names) + (n ? " · " + n + " clip" + (n === 1 ? "" : "s") : "") : "flagged by " + esc(v.names)}</em>${HB_CHEVR}
     </div>`;
   };
@@ -9253,9 +9267,9 @@ function buildHomeSchedView() {
         const others = (going[keyOf(it)] || []).filter(o => o.id !== p.id).map(o => firstNameOf(o.s.name || "Rep"));
         const note = it.kind === "booth" && p.nd ? (p.nd.items || []).find(x => x.boothNum === it.boothNum) : null;
         const sub = [schedItemSub(it), others.length ? "with " + others.join(", ") : ""].filter(Boolean).join(" · ");
-        const chips = (it.kind === "booth" && it.video ? `<span class="hb-chip vid">${HB_VIDEO}Video</span>` : "")
-          + (note && note.visited ? `<span class="hb-chip ok">${HB_CHECK}Visited</span>` : "");
-        return `<div class="hb-si${others.length ? " shared" : ""}"><time>${esc(it.time || "")}</time><div><b>${esc(schedItemTitle(it))}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div><div class="hb-si-chips">${chips}</div></div>`;
+        const chips = (it.kind === "booth" && it.video ? `<span class="hb-chip vid">Video</span>` : "")
+          + (note && note.visited ? `<span class="hb-chip sl">Visited</span>` : "");
+        return `<div class="hb-si${others.length ? " shared" : ""}"><time>${esc(nxT(it.time || "").txt)}</time><div><b>${esc(schedItemTitle(it))}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div><div class="hb-si-chips">${chips}</div></div>`;
       }).join("");
       return `<div class="hb-pc">
         <button class="hb-pc-h" type="button" data-hs-rep="${esc(p.id)}" title="Open ${esc(name)}'s full agenda">
@@ -9353,7 +9367,7 @@ function itemNotesHtml(kind, x) {
   return `<button class="notes-toggle${notes.trim() ? " has" : ""}" type="button" data-item-notes="${esc(k)}">
         <span class="nt-lbl">${notes.trim() ? "My notes" : "Add notes"}</span>
         <span class="nt-prev">${esc(prev)}</span>
-        <span class="nt-chev${open ? " open" : ""}">▾</span>
+        <span class="nt-chev${open ? " open" : ""}"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
       <div class="notes-content${open ? " open" : ""}">
         <textarea class="nf item-nf" data-ik="${esc(k)}" placeholder="What was discussed, follow-ups, impressions…">${esc(notes)}</textarea>
@@ -9434,7 +9448,7 @@ function buildCard(c, state) {
       <button class="notes-toggle${noteText ? " has" : ""}" type="button" data-notes="${c.i}">
         <span class="nt-lbl">${noteText ? "Notes" : "Add notes"}</span>
         <span class="nt-prev">${esc(notePrev)}</span>
-        <span class="nt-chev${nOpen ? " open" : ""}">▾</span>
+        <span class="nt-chev${nOpen ? " open" : ""}"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
       <div class="notes-content${nOpen ? " open" : ""}" id="${npId}">
         <div class="note-group">
@@ -9612,13 +9626,13 @@ function nxStatusChip(e, ovo) {
   if (e.k === "b") {
     const s = e.s, n = nxClips(s);
     if (nxSales()) {
-      if (nxPost(s)) return `<span class="nx-chip ok">${nxi("check")}Notes</span>`;
+      if (nxPost(s)) return `<span class="nx-chip ok">Notes taken</span>`;
       if (s.visited) return `<span class="nx-chip warn">Needs notes</span>`;
     } else {
-      if (upProg[e.i] != null) return `<span class="nx-chip vid">Sending ${upProg[e.i]}%</span>`;
-      if (n) return `<span class="nx-chip ok">${nxi("check")}${n > 1 ? n + " clips in" : "Clip in"}</span>`;
-      if (s.video) return `<span class="nx-chip vid">${nxi("vid")}${nxOwed(e.i, s) ? "Video owed" : "Video"}</span>`;
-      if (s.visited) return `<span class="nx-chip ok">${nxi("check")}Visited</span>`;
+      if (upProg[e.i] != null) return `<span class="nx-chip clip">Sending ${upProg[e.i]}%</span>`;
+      if (n) return `<span class="nx-chip clip">${n > 1 ? n + " clips in" : "Clip in"}</span>`;
+      if (s.video) return `<span class="nx-chip vid">${nxOwed(e.i, s) ? "Video owed" : "Video"}</span>`;
+      if (s.visited) return `<span class="nx-chip sl">Visited</span>`;
     }
   }
   if (ovo) return `<span class="nx-chip warn" title="${esc(nxOverlapText(ovo))}">${ovo.others.size ? "Overlaps" : "Double-booked"}</span>`;
@@ -9678,7 +9692,7 @@ function nxUpBtn(c, s) {
   const i = c.i;
   if (!s.video) return "";
   if (!msUploadsActive()) return (!_upCfgKnown && currentUser && myNotesAutoShare()) ? `<span class="nx-chip" data-up-wait>Connecting…</span>` : "";
-  if (upProg[i] != null) return `<span class="nx-chip vid" data-upprog="${i}">Uploading ${upProg[i]}%</span>`;
+  if (upProg[i] != null) return `<span class="nx-chip clip" data-upprog="${i}">Uploading ${upProg[i]}%</span>`;
   if (msChecking === i) return `<span class="nx-chip">Checking Microsoft…</span>`;
   if (msReadyFor === i) return `<button class="nx-btn pri sm" type="button" data-upv="${i}">${nxi("up")}Pick video</button>`;
   const resume = !!upPending()[upResumeKey(c)];
@@ -9744,7 +9758,7 @@ function nxRenderToday(state) {
   const overlaps = day ? dayOverlaps(buildMyScheduleItems(), day) : new Map();
   if (day && ahead.length) {
     const x = ahead[0], mins = x.s0 - now;
-    const lab = mins <= 0 ? "Now, until " + nxT(fmtTime(x.e0)).txt : mins < 60 ? "Up next, in " + mins + (mins === 1 ? " minute" : " minutes") : "Up next";
+    const soon = mins <= 0 ? "Now, until " + nxT(fmtTime(x.e0)).txt : mins < 60 ? "In " + mins + (mins === 1 ? " minute" : " minutes") : "";
     let acts;
     if (x.k === "b") {
       const fl = nxFloorBtn(x.c, "nx-btn " + (sales ? "sec" : "pri"), nxi("pin") + "Floor plan");
@@ -9753,9 +9767,9 @@ function nxRenderToday(state) {
         : `${fl}<button class="nx-btn ${fl ? "sec" : "pri"}" type="button" data-nx-stop="${esc(x.ref)}">Open stop</button>`;
     } else acts = `<button class="nx-btn pri" type="button" data-nx-stop="${esc(x.ref)}">Open stop</button>`;
     const pre = x.k === "b" && sales && String(x.s.pre || "").trim();
-    const rbs = nxRibbons(x, overlaps.get(x.time), true);
+    const rbs = (soon ? `<span class="nx-rb k">${esc(soon)}</span>` : "") + nxRibbons(x, overlaps.get(x.time), true);
     hero = `<div class="nx-bd">
-      <div class="nx-bd-top"><div class="nx-bd-lab">${esc(lab)}</div>
+      <div class="nx-bd-top">
         <div class="nx-bd-name">${esc(nxTitle(x))}</div>
         ${pre ? `<div class="nx-bd-note">${esc(pre)}</div>` : ""}</div>
       <div class="nx-bd-band"><span>${esc(nxWhere(x))}</span><small>${esc(nxT(x.time).txt)}</small></div>
@@ -9768,7 +9782,7 @@ function nxRenderToday(state) {
         ${overlaps.get(e.time) ? `<span class="nx-chip warn">${overlaps.get(e.time).others.size ? "Overlaps" : "Double-booked"}</span>` : ""}</button>`).join("")}</div>`;
   } else if (day) {
     hero = `<div class="nx-bd">
-      <div class="nx-bd-top"><div class="nx-bd-lab">Today</div>
+      <div class="nx-bd-top">
         <div class="nx-bd-name">${todays.length ? "You're done for the day" : "Nothing on your schedule today"}</div>
         <div class="nx-bd-note">${todays.length ? todays.length + " stop" + (todays.length === 1 ? "" : "s") + " today" : "Tap + to add a booth, a meal or a meeting."}</div></div>
     </div><div class="nx-acts"><button class="nx-btn sec" type="button" data-nx-go="schedule">Full schedule</button></div>`;
@@ -9776,8 +9790,7 @@ function nxRenderToday(state) {
     const dates = st.start && st.end ? fmtShowDates(st.start, st.end) : "";
     const stTxt = EVENTS[code] ? showStatusText(code) : "";
     hero = `<div class="nx-bd">
-      <div class="nx-bd-top"><div class="nx-bd-lab">${st.k === "upcoming" ? "Next show" : st.k === "wrapped" ? "Just wrapped" : st.k === "past" ? "Past show" : "Show"}</div>
-        <div class="nx-bd-name">${esc(showLabelOf(code) || "Your show")}</div></div>
+      <div class="nx-bd-top"><div class="nx-bd-name">${esc(showLabelOf(code) || "Your show")}</div></div>
       ${dates || stTxt ? `<div class="nx-bd-band"><span>${esc(dates || stTxt)}</span>${dates && stTxt ? `<small>${esc(stTxt)}</small>` : ""}</div>` : ""}
     </div><div class="nx-acts"><button class="nx-btn pri" type="button" data-nx-go="schedule">Open schedule</button></div>`;
     const first = st.k === "upcoming" ? nxDayEntries(state, 1).slice(0, 4) : [];
@@ -9874,7 +9887,7 @@ function nxRenderMySchedule(state, hadSearchFocus) {
       let line = "";
       if (isToday && !nowDrawn && es[0].s0 > now) { nowDrawn = true; line = `<div class="nx-nowln"><b>Now</b><i></i><span></span></div>`; }
       return line + `<div class="nx-agi${done ? " done" : ""}${isNext ? " next" : ""}" data-slot="${esc(t)}">
-        <div class="nx-agt"><b>${esc(tt.hm)}</b><span>${esc(tt.ap)}</span></div><div class="nx-agr"><span class="nx-agd"></span></div>
+        <div class="nx-agt"><b>${esc(tt.hm.replace(/:00$/, ""))}</b><span>${esc(tt.ap)}</span></div><div class="nx-agr"><span class="nx-agd"></span></div>
         <div class="nx-agcs">${es.map(e => `<button class="nx-agc" type="button" data-nx-stop="${esc(e.ref)}"><div class="nx-mn wrap"><b>${esc(nxTitle(e))}</b><span>${esc(nxSub(e))}</span></div>${nxStatusChip(e, ovo)}</button>`).join("")}</div>
       </div>`;
     }).join("") + `</div>`;
@@ -9925,9 +9938,9 @@ function nxRenderTeammate(state, tm) {
     ? `<div class="nx-empty"><b>Nothing booked on ${esc(nxDayName(code, schedDay))}</b>${esc(first)} hasn't scheduled anything for this day.</div>`
     : `<div class="nx-ag">` + times.map(t => {
         const tt = nxT(t);
-        return `<div class="nx-agi" data-slot="${esc(t)}"><div class="nx-agt"><b>${esc(tt.hm)}</b><span>${esc(tt.ap)}</span></div><div class="nx-agr"><span class="nx-agd"></span></div>
+        return `<div class="nx-agi" data-slot="${esc(t)}"><div class="nx-agt"><b>${esc(tt.hm.replace(/:00$/, ""))}</b><span>${esc(tt.ap)}</span></div><div class="nx-agr"><span class="nx-agd"></span></div>
           <div class="nx-agcs">${day.filter(it => it.time === t).map(it => `<div class="nx-agc ro"><div class="nx-mn wrap"><b>${esc(title(it))}</b><span>${esc(sub(it))}</span></div>
-            ${it.kind === "booth" && it.video ? `<span class="nx-chip vid">${nxi("vid")}Video</span>` : ""}
+            ${it.kind === "booth" && it.video ? `<span class="nx-chip vid">Video</span>` : ""}
             ${it.kind === "booth" && it.boothNum && floorOf(code) ? `<button class="nx-chip line" type="button" data-floor="${esc(it.boothNum)}">${nxi("pin")}Map</button>` : ""}</div>`).join("")}</div></div>`;
       }).join("") + `</div>`;
   el.innerHTML = nxSchedBand() + `<div class="nx"><div class="nx-body">
@@ -9948,12 +9961,12 @@ function nxBoothRow(c, state, opts) {
   const n = nxClips(s);
   let right;
   if (opts && opts.right != null) right = opts.right;
-  else if (sales && nxPost(s)) right = `<span class="nx-chip ok">Notes</span>`;
+  else if (sales && nxPost(s)) right = `<span class="nx-chip ok">Notes taken</span>`;
   else if (sales && s.visited) right = `<span class="nx-chip warn">Needs notes</span>`;
-  else if (!sales && upProg[c.i] != null) right = `<span class="nx-chip vid">Sending ${upProg[c.i]}%</span>`;
-  else if (!sales && n) right = `<span class="nx-chip ok">${nxi("check")}${n > 1 ? n + " clips" : "Clip in"}</span>`;
-  else if (!sales && s.video) right = `<span class="nx-chip vid">${nxi("vid")}Video</span>`;
-  else if (s.visited) right = `<span class="nx-chip ok">${nxi("check")}Visited</span>`;
+  else if (!sales && upProg[c.i] != null) right = `<span class="nx-chip clip">Sending ${upProg[c.i]}%</span>`;
+  else if (!sales && n) right = `<span class="nx-chip clip">${n > 1 ? n + " clips in" : "Clip in"}</span>`;
+  else if (!sales && s.video) right = `<span class="nx-chip vid">Video</span>`;
+  else if (s.visited) right = `<span class="nx-chip sl">Visited</span>`;
   else if (s.scheduled || c.x) right = nxi("chevr", "nx-go");
   else right = `<span class="nx-plus nx-sel" title="Add to my schedule">${nxi("plus")}<select class="sched-sel" data-sched="${c.i}" data-lazy="1" aria-label="Add ${esc(c.n)} to my schedule"><option value="">Schedule…</option></select></span>`;
   return `<div class="nx-bt" data-nx-stop="b:${c.i}"><div class="nx-mn"><b>${esc(c.n)}</b><span>${sub}</span></div>${right}</div>`;
@@ -10120,12 +10133,13 @@ function nxRenderStop(state) {
     const ovo = slot ? dayOverlaps(buildMyScheduleItems(), +d).get(t) : null;
     const a = canSeeAccounts() && !c.x ? accounts[acctKey(c)] : null;
     const mineA = isMyAcct(a);
-    const acct = canSeeAccounts() && !c.x
-      ? (a ? `<span class="nx-chip ${mineA ? "sl" : "line"}">${esc(nxAcctWords(c, false))}</span>` : `<span class="nx-chip ok">Open</span>`) : "";
-    const meta = `<div class="nx-shmeta">${acct}${ovo ? `<span class="nx-chip warn wraps">${esc(nxOverlapText(ovo))}</span>` : ""}
-      ${!sales && s.visited ? `<span class="nx-chip ok">${nxi("check")}Visited${s.vts ? " " + esc(nxClock(s.vts)) : ""}</span>` : ""}
-      ${myVideoDone[c.b] ? `<span class="nx-chip ok">Video done</span>` : ""}${c.x ? `<span class="nx-chip warn">No longer listed</span>` : ""}
-      ${nxFloorBtn(c, "nx-lnk", "Floor plan" + nxi("chevr"))}</div>`;
+    const rbs = (canSeeAccounts() && !c.x ? (a ? `<span class="nx-rb${mineA ? "" : " n"}">${esc(nxAcctWords(c, false))}</span>` : `<span class="nx-rb g">Open</span>`) : "")
+      + (!sales && s.visited ? `<span class="nx-rb">Visited${s.vts ? " " + esc(nxClock(s.vts)) : ""}</span>` : "")
+      + nxRibbons({ k: "b", i, c, s }, null, false)
+      + (myVideoDone[c.b] ? `<span class="nx-rb g">Video done</span>` : "")
+      + (ovo ? `<span class="nx-rb o">${esc(nxOverlapText(ovo))}</span>` : "")
+      + (c.x ? `<span class="nx-rb o">No longer listed</span>` : "");
+    const meta = `<div class="nx-shmeta">${nxFloorBtn(c, "nx-lnk", "Floor plan" + nxi("chevr"))}</div>`;
     const claim = canSeeAccounts() && !c.x && sales
       ? (!a ? `<button class="nx-btn out wide" type="button" data-claim="${i}" style="margin-bottom:12px">Claim as my prospect</button>`
         : mineA && a.src === "claim" ? `<div style="margin:-6px 0 10px"><button class="nx-lnk" type="button" data-unclaim="${i}">Let go of this prospect</button></div>` : "") : "";
@@ -10156,7 +10170,8 @@ function nxRenderStop(state) {
       ${others.map(v => `<button class="nx-row" type="button" data-nx-slot="${esc(v)}"><div class="nx-mn"><b>Another visit</b></div><span class="nx-em">${esc(nxWhenShort(code, v))}</span>${nxi("chevr", "nx-go")}</button>`).join("")}
       ${slot ? `<button class="nx-row" type="button" data-rm="${i}" data-rm-slot="${esc(slot)}"><div class="nx-mn"><b class="nx-bad">Remove from ${esc(nxDayName(code, +d))}</b></div></button>` : ""}</div>`;
     body = `<div class="nx-bd stop"><div class="nx-bd-top"><div class="nx-bd-name">${esc(c.n)}</div></div>
-        <div class="nx-bd-band"><span>${esc(boothLbl(c.b))}</span><small>${slot ? esc(nxWhen(code, +d, t)) : "Not on your schedule"}</small></div></div>
+        <div class="nx-bd-band"><span>${esc(boothLbl(c.b))}</span><small>${slot ? esc(nxWhen(code, +d, t)) : "Not on your schedule"}</small></div>
+        ${rbs ? `<div class="nx-bd-rbs">${rbs}</div>` : ""}</div>
       ${meta}${claim}
       ${sales ? notes + salesRows : video + notes}${slot || !c.x ? sched : ""}`;
   } else if (nxStop.k === "meal" || nxStop.k === "off") {
@@ -10365,7 +10380,6 @@ function nxRenderTest() {
       ${r.url ? `<a class="nx-btn sec sm" href="${esc(r.url)}" target="_blank" rel="noopener">Open</a>` : ""}</div>`).join("");
   el.innerHTML = `<div class="nx"><div class="nx-body nx-stop">
     <button class="nx-back" type="button" data-nx-test-back>${nxi("back")}Back</button>
-    <div class="nx-shtop"><span class="nx-k">Admin</span></div>
     <div class="nx-shname">Upload test</div>
     <p class="nx-hsub" style="margin:6px 0 2px">Sends real files through the same upload steps reps use, into the test folder. No show is touched, and only you get the Teams alert.</p>
     <div class="nx-grp">
@@ -10463,7 +10477,7 @@ async function nxRunTest(kind, files) {
     notifyHome("<strong>Test upload</strong> by " + who + ": " + done.length + " " + kind + (done.length === 1 ? "" : "s") + " (" + nxSize(total) + " in " + secs +
       " s) reached the test folder. No show was touched." + (done[0].url ? ' <a href="' + esc(done[0].url) + '">Open the first one</a>.' : "") +
       (appVer() ? " App " + appVer() + "." : ""), null, false, false, "Test");
-    toast(done.length === files.length ? "Test passed: " + done.length + " " + kind + (done.length === 1 ? "" : "s") + " uploaded ✓" : done.length + " of " + files.length + " uploaded");
+    toast(done.length === files.length ? "Test passed: " + done.length + " " + kind + (done.length === 1 ? "" : "s") + " uploaded" : done.length + " of " + files.length + " uploaded");
   }
 }
 // Earlier results (from any phone) come back when the page opens.
@@ -11005,7 +11019,7 @@ function sessionCardHtml(x, own) {
       ${own ? `<button class="notes-toggle${notes.trim() ? " has" : ""}" type="button" data-sess-notes="${esc(x.id)}">
         <span class="nt-lbl">${notes.trim() ? "Notes" : "Add notes"}</span>
         <span class="nt-prev">${esc(prev)}</span>
-        <span class="nt-chev${open ? " open" : ""}">▾</span>
+        <span class="nt-chev${open ? " open" : ""}"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
       <div class="notes-content${open ? " open" : ""}">
         <textarea class="nf sess-nf" data-sid="${esc(x.id)}" placeholder="Takeaways, quotes, follow-ups…">${esc(notes)}</textarea>
@@ -11203,7 +11217,7 @@ function buildSchedTitle() {
   const others = Object.values(teamSchedules).filter(s => s.uid !== mine).length;
   const title = `<button class="sched-title" type="button" data-sched-who>
     <span class="st-name">${esc(schedOwnerLabel())}</span>
-    <span class="st-chev">▾</span>
+    <span class="st-chev"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
     ${others ? `<span class="st-count">${others + 1} on the team</span>` : ""}
   </button>`;
   if (!others) return title;
@@ -11217,7 +11231,7 @@ function buildWhoSheet() {
     .sort((a,b) => (a.name||"").localeCompare(b.name||""));
   const row = (uid, name, sub, active) => `<button class="who-row${active?" active":""}" type="button" data-team-uid="${esc(uid)}">
     <span class="who-name">${esc(name)}</span>${sub ? `<span class="who-sub">${esc(sub)}</span>` : ""}
-    ${active ? '<span class="who-tick">✓</span>' : ""}
+    ${active ? '<span class="who-tick">' + nxi("check") + '</span>' : ""}
   </button>`;
   let h = row("", ((currentUser && currentUser.name) || "Me"), "Your schedule", !viewedScheduleUid);
   h += teammates.map(s => {
@@ -12408,7 +12422,7 @@ function photoNoun(n) {
 function photoWaiting() { return photoQueue.filter(p => p.state === "ready" || p.state === "err").length; }
 function photoStatusHtml(p) {
   return p.state === "up" ? `<span class="ph-status" data-ph-pct="${p.id}">Uploading ${p.pct || 0}%</span>`
-    : p.state === "done" ? `<span class="ph-status ok">✓ Uploaded</span>`
+    : p.state === "done" ? `<span class="ph-status ok">Uploaded</span>`
     : p.state === "err" ? `<span class="ph-status err">${p.denied ? "Microsoft blocked this upload" : "Didn't finish. It'll retry with the next upload"}</span>` : "";
 }
 function photoQueueHeadText() {
@@ -12529,7 +12543,7 @@ async function sendPhotos() {
   const bad = photoQueue.filter(p => p.state === "err").length;
   toast(denied ? MS_NO_ACCESS()
     : bad ? ok + " uploaded, " + bad + " didn't finish. Tap Upload to try again"
-            : ok + (ok === 1 ? " upload" : " uploads") + " sent to the show folder ✓");
+            : ok + (ok === 1 ? " upload" : " uploads") + " sent to the show folder");
   refreshPhotos();
   // Finished rows stay a moment so the checkmarks read, then clear.
   setTimeout(() => {
@@ -13979,7 +13993,7 @@ function renderVideoProgress() {
       || String(a.boothName || "").localeCompare(String(b.boothName || "")));
     if (!vids.length) body = `<div class="acct-empty">No videos flagged for this show yet.</div>`;
     else {
-      const chip = (label, rec, cls) => `<span class="vp-chip${rec ? " on" + (cls ? " " + cls : "") : ""}">${rec ? "✓ " : ""}${esc(label)}${rec && rec.member ? " · " + esc(firstNameOf(memberName(rec.member))) : ""}</span>`;
+      const chip = (label, rec, cls) => `<span class="vp-chip${rec ? " on" + (cls ? " " + cls : "") : ""}">${esc(label)}${rec && rec.member ? " · " + esc(firstNameOf(memberName(rec.member))) : ""}</span>`;
       const item = v => {
         const wk = vpData.flags[fsId("work__" + code + "__" + v.boothNum)] || null;
         const steps = vpData.flags[fsId("steps__" + code + "__" + v.boothNum)] || {};
@@ -14161,7 +14175,7 @@ function acctTags(a) {
     `<span class="acct-tag"><i class="acct-dot" style="background:${BRANDS[b].p.blue}"></i>${esc(brandShort(b))}</span>`).join("");
   // Anyone can connect Microsoft for photos now; the "No Microsoft yet"
   // nudge stays for the teams that also upload booth videos.
-  const ms = a.msConnected ? `<span class="acct-tag ms-on">✓ Microsoft</span>`
+  const ms = a.msConnected ? `<span class="acct-tag ms-on">Microsoft connected</span>`
            : acctDept(a) === "edit" ? `<span class="acct-tag ms-off">No Microsoft yet</span>` : "";
   return team + brands + ms;
 }
@@ -14315,7 +14329,7 @@ function acctReviewHtml(a) {
   const names = list => list.map(b => BRANDS[b].name).join(", ") || "None";
   const lines = [], effects = [];
   if (now.dept !== was.dept) {
-    lines.push(`<div class="acct-chg"><b>Team</b><span>${esc(teamLabel(was.dept) || "Not set")} <i>→</i> ${esc(teamLabel(now.dept))}</span></div>`);
+    lines.push(`<div class="acct-chg"><b>Team</b><span>${esc(teamLabel(was.dept) || "Not set")} <i>to</i> ${esc(teamLabel(now.dept))}</span></div>`);
     effects.push(now.dept === "edit"
       ? `${first}'s booth notes, schedule and videos start going to the bullpen the next time the app is open.`
       : `${first}'s new notes stop going to the bullpen. Anything already shared stays there.`);
@@ -14323,7 +14337,7 @@ function acctReviewHtml(a) {
   const added = now.brands.filter(b => !was.brands.includes(b));
   const removed = was.brands.filter(b => !now.brands.includes(b));
   if (added.length || removed.length) {
-    lines.push(`<div class="acct-chg"><b>Brands</b><span>${esc(names(was.brands))} <i>→</i> ${esc(names(now.brands))}</span></div>`);
+    lines.push(`<div class="acct-chg"><b>Brands</b><span>${esc(names(was.brands))} <i>to</i> ${esc(names(now.brands))}</span></div>`);
     if (added.length) effects.push(`${first} will see ${names(added)} shows.`);
     if (removed.length) effects.push(`${first} stops seeing ${names(removed)} shows. Nothing of theirs is deleted.`);
   }
@@ -14648,7 +14662,7 @@ function renderShowSheet() {
   });
   if (past.length) {
     const open = _showSheetPast || past.includes(cur);
-    h += `<button class="show-past-toggle" type="button" data-show-past-toggle>${open ? "▾" : "▸"} Past shows (${past.length})</button>`;
+    h += `<button class="show-past-toggle" type="button" data-show-past-toggle>Past shows (${past.length})${nxi("chevr")}</button>`;
     if (open) h += `<div class="show-group">${sortShows(past).map(row).join("")}</div>`;
   }
   document.getElementById("showList").innerHTML = h;
@@ -14714,13 +14728,12 @@ function renderAdminHome() {
       const s = S(lead), B = BRANDS[brandOfCode(lead)] || BRANDS.ncm;
       const pill = s.k === "live" ? "Day " + s.day + " of " + showDayCount(lead) : showStatusText(lead);
       hero = `<div class="nx-bd" style="--blue:${B.p.blue}">
-        <div class="nx-bd-top"><div class="nx-bd-lab">${s.k === "live" ? "Live now" : s.k === "upcoming" ? "Next up" : "Just wrapped"}</div>
-          <div class="nx-bd-name">${esc(showLabelOf(lead))}</div>
-          <div class="nx-bd-note">${esc(pill)}</div></div>
+        <div class="nx-bd-top"><div class="nx-bd-name">${esc(showLabelOf(lead))}</div>
+          <div class="nx-bd-note">${s.k === "live" ? "Live now, day " + s.day + " of " + showDayCount(lead) : esc(pill)}</div></div>
         <div class="nx-bd-band"><span>${esc(B.name)}</span>${dates(lead) ? `<small>${esc(dates(lead))}</small>` : ""}</div>
       </div><div class="nx-acts"><button class="nx-btn pri" type="button" data-ah-show="${esc(lead)}">Open show</button></div>`;
     } else {
-      hero = `<div class="nx-bd"><div class="nx-bd-top"><div class="nx-bd-lab">Shows</div>
+      hero = `<div class="nx-bd"><div class="nx-bd-top">
         <div class="nx-bd-name">No shows loaded yet</div><div class="nx-bd-note">Shows appear here once they are added.</div></div></div>`;
     }
     const also = live.filter(c => c !== lead);
