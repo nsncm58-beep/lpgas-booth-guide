@@ -2855,7 +2855,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-hsub { font-size: 14px; color: var(--text-2); margin-top: 4px; }
 .nx-acts { display: flex; gap: 8px; margin-top: 14px; }
 
-/* the badge: who is next, biggest; a brand band for where and when; ribbons under it */
+/* the badge: who is next, biggest; a brand band for where and when; a status line under it */
 .nx-bd { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow); margin-top: -46px; position: relative; overflow: hidden; text-align: center; }
 .nx-bd-top { padding: 18px 16px 16px; }
 .nx-bd-name { font-family: var(--fd); font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -0.4px; overflow-wrap: anywhere; text-wrap: balance; }
@@ -2864,8 +2864,6 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
   font-family: var(--fd); font-size: 20px; font-weight: 700; line-height: 1.15; text-align: left; }
 .nx-bd-band span { min-width: 0; overflow-wrap: anywhere; }
 .nx-bd-band small { font-family: var(--ft); font-size: 14px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
-.nx-bd-rbs { display: flex; flex-wrap: wrap; }
-.nx-bd-rbs .nx-rb { flex: 1 1 auto; height: 30px; justify-content: center; font-size: 13px; padding: 0 12px; }
 .nx-bd + .nx-acts { margin-top: 10px; }
 .nx-bd.stop { margin-top: 4px; }
 .nx-bd.stop .nx-bd-band { font-size: 18px; }
@@ -2885,6 +2883,23 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-rb.b { background: var(--rb-blue); }
 .nx-rb.n { background: var(--surface); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); }
 .nx-rb .nx-i { width: 11px; height: 11px; stroke-width: 2.6; }
+/* The badge status line (Nate, Dec. 29, 2026: the joined color blocks under
+   the band looked strange). No boxes here: each status is a word in its own
+   ribbon hue with a small icon, on the white of the card. The hue is deepened
+   a fifth so 13px type sits well past 4.5:1; a browser without color-mix()
+   gets the plain hue, which also passes. Kept after the ribbon rules above so
+   it wins by order. List rows keep their square ribbons. */
+.nx-bd-rbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding: 10px 12px 11px; }
+.nx-bd-rbs .nx-rb { --h: var(--rb-slate); flex: 0 1 auto; min-width: 0; height: auto; min-height: 22px; padding: 0; gap: 5px; background: none; box-shadow: none;
+  font-size: 13px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; text-align: left; color: var(--h); color: color-mix(in srgb, var(--h) 80%, #000); }
+.nx-bd-rbs .nx-rb.g { --h: var(--rb-green); }
+.nx-bd-rbs .nx-rb.p { --h: var(--rb-plum); }
+.nx-bd-rbs .nx-rb.o { --h: var(--rb-ochre); }
+.nx-bd-rbs .nx-rb.t { --h: var(--rb-teal); }
+.nx-bd-rbs .nx-rb.b { --h: var(--rb-blue); }
+.nx-bd-rbs .nx-rb.k { color: var(--ink); font-weight: 700; }
+.nx-bd-rbs .nx-rb.n { color: var(--text-2); }
+.nx-bd-rbs .nx-rb .nx-i { width: 14px; height: 14px; stroke-width: 2.3; }
 
 .nx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 48px; padding: 0 18px; border-radius: var(--r-btn); border: 0;
   font-family: var(--ft); font-size: 15px; font-weight: 600; flex: 1; white-space: nowrap; cursor: pointer; text-decoration: none; -webkit-user-select: none; user-select: none; }
@@ -9535,6 +9550,7 @@ var NX_P = {
   cal: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
   qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.500M12 16.400v.100"/>',
   shirt: '<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/>',
   booth: '<path d="M3 21V8l9-5 9 5v13"/><path d="M3 21h18M9 21v-6h6v6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -9651,25 +9667,27 @@ function nxStatusChip(e, ovo) {
 // Everything a stop has earned or still owes, as ribbons (the Today badge
 // and Earlier today). A list row elsewhere still shows nxStatusChip's one.
 // The badge also names whose account it is; a row already says so in words.
-function nxRibbons(e, ovo, acct) {
+// The badge (ic) draws each one as a word with its icon; a row keeps the
+// square ribbon, no icon.
+function nxRibbons(e, ovo, acct, ic) {
   const out = [];
   if (e.k === "b") {
     const s = e.s, n = nxClips(s);
     if (acct && nxSales()) {
       const w = nxAcctWords(e.c, true);
-      if (w && w !== "open") out.push(["", w.charAt(0).toUpperCase() + w.slice(1)]);
+      if (w && w !== "open") out.push(["", w.charAt(0).toUpperCase() + w.slice(1), "brief"]);
     }
-    if (nxPost(s)) out.push(["g", "Notes taken"]);
-    else if (s.visited) out.push(["o", "Needs notes"]);
+    if (nxPost(s)) out.push(["g", "Notes taken", "check"]);
+    else if (s.visited) out.push(["o", "Needs notes", "note"]);
     if (!nxSales()) {
-      if (s.video) out.push(["p", nxOwed(e.i, s) ? "Video owed" : "Video"]);
-      if (upProg[e.i] != null) out.push(["t", "Sending " + upProg[e.i] + "%"]);
-      else if (n) out.push(["t", n > 1 ? n + " clips in" : "Clip in"]);
+      if (s.video) out.push(["p", nxOwed(e.i, s) ? "Video owed" : "Video", "vid"]);
+      if (upProg[e.i] != null) out.push(["t", "Sending " + upProg[e.i] + "%", "up"]);
+      else if (n) out.push(["t", n > 1 ? n + " clips in" : "Clip in", "up"]);
     }
-    if (e.extra) out.push(["n", "Another visit"]);
+    if (e.extra) out.push(["n", "Another visit", "cal"]);
   }
-  if (ovo) out.push(["o", ovo.others.size ? "Overlaps" : "Double-booked"]);
-  return out.map(([c, t]) => `<span class="nx-rb${c ? " " + c : ""}">${esc(t)}</span>`).join("");
+  if (ovo) out.push(["o", ovo.others.size ? "Overlaps" : "Double-booked", "alert"]);
+  return out.map(([c, t, i]) => `<span class="nx-rb${c ? " " + c : ""}">${ic ? nxi(i) : ""}${esc(t)}</span>`).join("");
 }
 // Where a stop is, for the badge's color band.
 function nxWhere(e) {
@@ -9777,7 +9795,7 @@ function nxRenderToday(state) {
         : `${fl}<button class="nx-btn ${fl ? "sec" : "pri"}" type="button" data-nx-stop="${esc(x.ref)}">Open stop</button>`;
     } else acts = `<button class="nx-btn pri" type="button" data-nx-stop="${esc(x.ref)}">Open stop</button>`;
     const pre = x.k === "b" && sales && String(x.s.pre || "").trim();
-    const rbs = (soon ? `<span class="nx-rb k">${esc(soon)}</span>` : "") + nxRibbons(x, overlaps.get(x.time), true);
+    const rbs = (soon ? `<span class="nx-rb k">${nxi("clock")}${esc(soon)}</span>` : "") + nxRibbons(x, overlaps.get(x.time), true, true);
     hero = `<div class="nx-bd">
       <div class="nx-bd-top">
         <div class="nx-bd-name">${esc(nxTitle(x))}</div>
@@ -10143,12 +10161,12 @@ function nxRenderStop(state) {
     const ovo = slot ? dayOverlaps(buildMyScheduleItems(), +d).get(t) : null;
     const a = canSeeAccounts() && !c.x ? accounts[acctKey(c)] : null;
     const mineA = isMyAcct(a);
-    const rbs = (canSeeAccounts() && !c.x ? (a ? `<span class="nx-rb${mineA ? "" : " n"}">${esc(nxAcctWords(c, false))}</span>` : `<span class="nx-rb g">Open</span>`) : "")
-      + (!sales && s.visited ? `<span class="nx-rb">Visited${s.vts ? " " + esc(nxClock(s.vts)) : ""}</span>` : "")
-      + nxRibbons({ k: "b", i, c, s }, null, false)
-      + (myVideoDone[c.b] ? `<span class="nx-rb g">Video done</span>` : "")
-      + (ovo ? `<span class="nx-rb o">${esc(nxOverlapText(ovo))}</span>` : "")
-      + (c.x ? `<span class="nx-rb o">No longer listed</span>` : "");
+    const rbs = (canSeeAccounts() && !c.x ? (a ? `<span class="nx-rb${mineA ? "" : " n"}">${nxi("brief")}${esc(nxAcctWords(c, false))}</span>` : `<span class="nx-rb g">${nxi("brief")}Open</span>`) : "")
+      + (!sales && s.visited ? `<span class="nx-rb">${nxi("check")}Visited${s.vts ? " " + esc(nxClock(s.vts)) : ""}</span>` : "")
+      + nxRibbons({ k: "b", i, c, s }, null, false, true)
+      + (myVideoDone[c.b] ? `<span class="nx-rb g">${nxi("check")}Video done</span>` : "")
+      + (ovo ? `<span class="nx-rb o">${nxi("alert")}${esc(nxOverlapText(ovo))}</span>` : "")
+      + (c.x ? `<span class="nx-rb o">${nxi("alert")}No longer listed</span>` : "");
     const meta = `<div class="nx-shmeta">${nxFloorBtn(c, "nx-lnk", "Floor plan" + nxi("chevr"))}</div>`;
     const claim = canSeeAccounts() && !c.x && sales
       ? (!a ? `<button class="nx-btn out wide" type="button" data-claim="${i}" style="margin-bottom:12px">Claim as my prospect</button>`
