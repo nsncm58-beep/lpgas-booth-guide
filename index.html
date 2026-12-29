@@ -860,11 +860,10 @@ textarea.nf.post:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(
    the very first frame. Nothing plays. The moment the app says it is ready
    (the script right after <body> decides when) the screen fades away over a
    fifth of a second, the logo easing a touch larger as it goes. Only if the
-   app is still loading after about a second does a thin bar fade in under
-   the name: it fills fast, then slower and slower for as long as it takes,
-   and runs to the end as the screen leaves. Drawn by the phone itself: no
-   video, so nothing for Low Power Mode or a bad connection to block. Phones
-   only. Tap skips it. */
+   app is still loading after about a second do three small dots fade in
+   under the name and light up one after another for as long as it takes.
+   Drawn by the phone itself: no video, so nothing for Low Power Mode or a
+   bad connection to block. Phones only. Tap skips it. */
 #bootIntro { position: fixed; inset: 0; z-index: 5000; background: #E6EAEF; display: flex; align-items: center; justify-content: center; overflow: hidden;
   transition: opacity 0.2s linear; }
 #bootIntro::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: #103A5C; }   /* keeps the phone's clock and battery readable */
@@ -873,43 +872,36 @@ textarea.nf.post:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(
 #bootIntro.gone .bi-mid { transform: scale(1.05); }
 .bi-logo { width: min(38.5vw, 160px); height: auto; display: block; margin: 0 auto 16px; }
 .bi-word { font-family: 'Forza', sans-serif; font-weight: 700; font-size: min(7.2vw, 30px); line-height: 1; }
-/* The loading bar. It is running from the first frame but stays unseen for
-   0.9 seconds, so a normal launch never shows it and a slow one finds it
-   already part way along. .bi-fill is the bar itself: it slides in from the
-   left behind the rounded track, quickly at first and then ever slower (it
-   cannot know how long the app will take, so it never quite arrives), and
-   from five seconds on it also breathes so a long wait never looks frozen.
-   When the screen leaves, the bar stops where it stands (so one that was
-   still fading in cannot go on arriving inside a screen that is leaving).
-   .bi-done is a second bar of the same color that sweeps the whole track so
-   the bar is seen to finish, but only on .full, which the script adds when
-   the app really is ready and the bar had fully appeared: never on a tap or
-   at the 20 second limit, when the app is still loading underneath. */
-.bi-bar { position: relative; width: min(38vw, 158px); height: 5px; margin: 20px auto 0; border-radius: 99px; background: rgba(16, 58, 92, 0.16); overflow: hidden; transform: translateZ(0);
-  animation: biBarIn 0.25s linear 0.9s both; }
-.bi-bar i { position: absolute; inset: 0; border-radius: 99px; background: #103A5C; }
-.bi-fill { animation: biFill 20s cubic-bezier(0.16, 1, 0.3, 1) both, biBreath 1.8s ease-in-out 5s infinite; }
-.bi-done { transform: translateX(-100%); transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
-#bootIntro.gone .bi-bar, #bootIntro.gone .bi-fill { animation-play-state: paused; }
-#bootIntro.full .bi-done { transform: none; }
-@keyframes biBarIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes biFill { from { transform: translateX(-100%); } to { transform: translateX(-5%); } }
-@keyframes biBreath { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+/* The loading dots (Nate's pick, Dec. 29, 2026). Three navy dots that light
+   up one after another, left to right. They are running from the first frame
+   but the row stays unseen for 0.9 seconds, so a normal launch never shows
+   them. They promise nothing about how far along the app is, so there is no
+   "finished" state: an app that is ready, a tap and the 20 second limit all
+   leave the same way. When the screen leaves, the dots and the row's own
+   fade-in stop where they stand, so dots that were still appearing cannot go
+   on arriving inside a screen that is leaving. */
+.bi-dots { display: flex; justify-content: center; gap: 9px; margin: 20px auto 0; animation: biDotsIn 0.25s linear 0.9s both; }
+.bi-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #103A5C; animation: biBeat 1.1s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.bi-dots i:nth-child(2) { animation-delay: 0.16s; }
+.bi-dots i:nth-child(3) { animation-delay: 0.32s; }
+#bootIntro.gone .bi-dots, #bootIntro.gone .bi-dots i { animation-play-state: paused; }
+@keyframes biDotsIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes biBeat { 0%, 70%, 100% { transform: scale(0.62); opacity: 0.32; } 30% { transform: scale(1); opacity: 1; } }
 @keyframes biPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-/* Reduce Motion: nothing travels. The screen only fades; the logo does not
-   grow; the bar does not fill or sweep. A slow launch shows the whole bar,
-   still, pulsing gently from the moment it appears, which says "working"
-   without moving. The app-wide Reduce Motion rule further down cuts every
-   animation and transition to nothing, which would turn the fade into a hard
-   cut and leave the bar dead, so the three things kept here (the fade, the
-   bar appearing, the pulse; opacity only) are marked !important to stand
-   against it. */
+/* Reduce Motion: nothing moves or changes size. The screen only fades; the
+   logo does not grow; the dots do not beat one after another. A slow launch
+   shows all three dots at full size, pulsing gently together once they have
+   appeared, which says "working" without anything seeming to travel. The
+   app-wide Reduce Motion rule further down cuts every animation and
+   transition to nothing, which would turn the fade into a hard cut and leave
+   the dots dead, so the three things kept here (the fade, the dots
+   appearing, the pulse; opacity only) are marked !important to stand against
+   it. */
 @media (prefers-reduced-motion: reduce) {
   #bootIntro { transition-duration: 0.2s !important; }
   #bootIntro.gone .bi-mid { transform: none; }
-  #bootIntro.full .bi-done { transform: translateX(-100%); }
-  #bootIntro .bi-bar { animation-duration: 0.25s !important; }
-  #bootIntro .bi-fill { transform: none; animation: biPulse 1.8s ease-in-out 0.9s infinite; animation-duration: 1.8s !important; animation-iteration-count: infinite !important; }
+  #bootIntro .bi-dots { animation-duration: 0.25s !important; }
+  #bootIntro .bi-dots i { animation: biPulse 1.6s ease-in-out 1.15s infinite; animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }   /* starts once the row has fully appeared, so the dots arrive at full strength before they first dim */
 }
 
 /* NCM skyline loader: the three towers from the logo mark rise in rhythm
@@ -3393,41 +3385,38 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
 </script>
 </head>
 <body>
-<div id="bootIntro" aria-hidden="true"><div class="bi-mid"><img class="bi-logo" src="./ncm-logo-4c.png" alt="" width="612" height="660"><div class="bi-word">Events Guide</div><div class="bi-bar"><i class="bi-fill"></i><i class="bi-done"></i></div></div></div>
+<div id="bootIntro" aria-hidden="true"><div class="bi-mid"><img class="bi-logo" src="./ncm-logo-4c.png" alt="" width="612" height="660"><div class="bi-word">Events Guide</div><div class="bi-dots"><i></i><i></i><i></i></div></div></div>
 <script>
 // Launch screen (v268, "straight in"). How it looks is all CSS (see
 // #bootIntro in the stylesheet); this only decides when it leaves: as soon
 // as the app has called window._introReady() (from liftVeil), though never
 // in under a fifth of a second, so it cannot flicker. While it waits the
-// loading bar keeps going, so a slow launch never looks frozen. It always
+// loading dots keep going, so a slow launch never looks frozen. It always
 // leaves within 20 seconds, and a tap skips it. Same contract as the video
 // intro and "the tide" before it: _introDone (a promise, settled as the
 // screen starts to leave), _introFinished and _introReady.
 (function () {
   var MIN = 200, CAP = 20000;
-  var BAR_IN = 1150;   // when the loading bar has finished appearing: 0.9 s unseen + 0.25 s fade (see .bi-bar)
   var box = document.getElementById("bootIntro");
-  var done, appReady = false, minDone = false, t0 = performance.now();
+  var done, appReady = false, minDone = false;
   window._introFinished = false;
   window._introDone = new Promise(function (r) { done = r; });
   // v232: desktop never sees it (Nate, Nov. 6, 2026: desktop users are all
   // Homebase). The box goes away before anything can paint.
   var phone = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   if (!phone) { window._introFinished = true; done(); box.remove(); return; }
-  // ready is true only when the app itself said it is ready. A tap and the
-  // 20 second limit also end the screen, but the app is still loading then,
-  // so the bar must not run to the end as if it had finished.
-  function finish(ready) {
+  // The screen leaves the same way whether the app said it is ready, the
+  // screen was tapped or the 20 second limit came up.
+  function finish() {
     if (window._introFinished) return;
     window._introFinished = true; done();
-    if (ready === true && performance.now() - t0 >= BAR_IN) box.classList.add("full");
     box.classList.add("gone");
     setTimeout(function () { box.remove(); }, 300);
   }
-  window._introReady = function () { appReady = true; if (minDone) finish(true); };
-  setTimeout(function () { minDone = true; if (appReady) finish(true); }, MIN);
-  setTimeout(function () { finish(false); }, CAP);
-  box.addEventListener("click", function () { finish(false); });
+  window._introReady = function () { appReady = true; if (minDone) finish(); };
+  setTimeout(function () { minDone = true; if (appReady) finish(); }, MIN);
+  setTimeout(finish, CAP);
+  box.addEventListener("click", finish);
 })();
 </script>
 <div id="topBleed" aria-hidden="true"></div>
