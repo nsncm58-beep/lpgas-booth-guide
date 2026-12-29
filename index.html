@@ -2511,6 +2511,7 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
 :root {
   --ft: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --bg:          #EDEAE6;
+  --bg-rgb:      237,234,230;   /* the same ground, for the fade above the floating bar */
   --surface:     #FFFFFF;
   --text:        #15181D;
   --text-2:      #4A5261;
@@ -2519,6 +2520,7 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
   --border:      #D6D0C8;
   --border-soft: #EDEAE6;
   --line:        #BDB6AE;
+  --tog-off:     #C9C3BB;       /* a switch that is off */
   --radius-lg:   10px;
   --radius-md:   10px;
   --radius-sm:   8px;
@@ -2984,7 +2986,7 @@ body.has-nav .sched-day-tab.active { background: var(--blue); color: #fff; }
 .nx-lnk .nx-i { width: 12px; height: 12px; }
 .nx-grp { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--nx-sh); margin-top: 12px; padding: 0 14px; }
 .nx-grp .nx-row { min-height: 50px; }
-.nx-tog { width: 48px; height: 28px; border-radius: 99px; background: #C9C3BB; position: relative; flex-shrink: 0; border: 0; cursor: pointer; padding: 0; transition: background-color 0.15s; }
+.nx-tog { width: 48px; height: 28px; border-radius: 99px; background: var(--tog-off); position: relative; flex-shrink: 0; border: 0; cursor: pointer; padding: 0; transition: background-color 0.15s; }
 .nx-tog::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.22); transition: transform 0.15s; }
 .nx-tog.on { background: var(--blue); }
 .nx-tog.on::after { transform: translateX(20px); }
@@ -3339,7 +3341,7 @@ body.home-mode .user-chip-out { font-size: 0.84rem; font-weight: 600; opacity: 0
 .hb-seg button { border-radius: var(--r-btn); font-size: 0.875rem; }
 .hb-seg button.on { background: var(--ink); font-weight: 600; }
 .hb-tog { font-size: 0.875rem; }
-.hb-tog i { background: #C9C3BB; }
+.hb-tog i { background: var(--tog-off); }
 .hb-pc-h i { background: var(--blue); color: #fff; }
 .hb-pc-h b { font-size: 1rem; }
 .hb-pc-h small, .hb-si small { font-size: 0.8125rem; color: var(--text-2); font-weight: 400; }
@@ -3363,7 +3365,7 @@ html:not([data-btn="a"]) #bottomBleed { display: none; }
    last few points above the bar, so no half row is cut off at the bar's
    edge and a ribbon keeps its full color until it gets there. */
 html:not([data-btn="a"]) body.has-nav:not(.kb-open)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 148; pointer-events: none;
-  height: calc(max(12px, env(safe-area-inset-bottom, 0px) - 8px) + 84px); background: linear-gradient(to bottom, rgba(237,234,230,0), rgba(237,234,230,0.82) 20px, rgba(237,234,230,0.94)); }
+  height: calc(max(12px, env(safe-area-inset-bottom, 0px) - 8px) + 84px); background: linear-gradient(to bottom, rgba(var(--bg-rgb),0), rgba(var(--bg-rgb),0.82) 20px, rgba(var(--bg-rgb),0.94)); }
 html:not([data-btn="a"]) body.has-nav #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 /* the picked style: the action buttons in glass as well (data-btn="a" and "b" leave them plain) */
 html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.pri, .hb-btn.pri, .nx-upctl .upload-btn:not(.busy):not(.done), .nx-row .upload-btn:not(.busy), body.has-nav .ph-btn, body.has-nav .meal-btn-primary) {
