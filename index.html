@@ -2542,9 +2542,21 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
   --bar-shadow: inset 0 0 14px rgba(255,255,255,0.4), 0 16px 34px rgba(21,24,29,0.22), 0 3px 8px rgba(21,24,29,0.12);
   --bar-rim: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(255,255,255,0.3) 28%, rgba(255,255,255,0.12) 62%, rgba(255,255,255,0.85));
   --bar-halo: 0 0 2px rgba(255,255,255,0.9), 0 0 8px rgba(255,255,255,0.85);   /* keeps the tab words readable over whatever is under the glass */
+  /* A soft patch of frost behind each tab's icon and word only (Dec. 29,
+     2026): over a light page it cannot be seen, and when a dark button
+     slides under the bar it keeps the word on a light ground (about 5:1 at
+     the ends of the longest word) while the glass between tabs stays clear.
+     Sized in px so a narrow phone's smaller tabs get the same patch, and
+     short enough to fade out before the tab's own edge cuts it off. */
+  --bar-frost: radial-gradient(ellipse 40px 23px at 50% 58%, rgba(255,255,255,0.6), rgba(255,255,255,0.56) 50%, rgba(255,255,255,0) 100%);
   --bar-fade: none;   /* the grey fade under the bar: off behind clear glass, back on when the bar is solid */
-  --glass-on-brand: rgba(255,255,255,0.16);
-  --glass-on-brand-edge: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.2), 0 4px 12px rgba(0,0,0,0.18);
+  /* Glass on the brand bar (show picker, initials, the desk's brand tabs)
+     matches the liquid glass bar below (Dec. 29, 2026): the same top-to-bottom
+     sheen, and a rim lit at the top left and bottom right. Kept to 12% white
+     through the middle, where the words sit, so white text holds 4.5:1 on
+     the lightest brand color. */
+  --glass-on-brand: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.12) 42%, rgba(255,255,255,0.1) 62%, rgba(255,255,255,0.22));
+  --glass-on-brand-edge: inset 1px 1px 0 rgba(255,255,255,0.72), inset -1px -1px 0 rgba(255,255,255,0.46), inset 0 0 0 1px rgba(255,255,255,0.16), inset 0 0 10px rgba(255,255,255,0.14), 0 4px 12px rgba(0,0,0,0.18);
   --nav-clear: 92px;
 }
 html[data-btn="a"] { --r-btn: 8px; --nav-clear: 68px; }
@@ -2828,9 +2840,11 @@ body.has-nav .bn-btn { font-family: var(--ft); font-size: 0.6875rem; font-weight
   justify-content: center; border-radius: 27px; color: var(--ink); text-shadow: var(--bar-halo); }
 body.has-nav .bn-btn svg { width: 22px; height: 22px; stroke-width: 1.9; }
 html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) svg { filter: drop-shadow(0 0 3px rgba(255,255,255,0.85)); }
-/* the current tab sits in its own glass bubble */
+html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) { background: var(--bar-frost); }
+/* the current tab sits in its own glass bubble, over the same frost */
 body.has-nav .bn-btn.active { color: var(--blue); background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16); }
+html:not([data-btn="a"]) body.has-nav .bn-btn.active:not(.bn-add) { background: var(--bar-frost), linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34)); }
 body.has-nav .bn-add { flex: 0 0 60px; padding: 0; }
 body.has-nav .bn-add .bn-add-i { width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 10px rgba(21,24,29,0.22); }
@@ -3211,10 +3225,15 @@ body.has-nav .ph-link { width: 100%; height: 46px; margin: 14px 0 0; border-radi
 ::selection { background: var(--blue-mid); color: var(--text); }
 textarea, input, select { caret-color: var(--blue); }
 
+/* A wide wordmark next to a long show name (Pit & Quarry on a 390px phone,
+   found in the Dec. 29, 2026 brand pass) pushed the initials off the right
+   edge. On any phone the logo now gives way first: it keeps its height slot
+   and is drawn smaller inside it, so the show picker and initials stay put. */
+body.has-nav .logo-block { min-width: 0; flex-shrink: 1; }
+body.has-nav .brand-logo { min-width: 0; flex-shrink: 1; }
 /* the smallest phones: the top bar gives up a little room so the initials stay on screen */
 @media (max-width: 350px) {
   body.has-nav .header-top { padding-left: 12px; padding-right: 12px; gap: 8px; }
-  body.has-nav .logo-block { min-width: 0; flex-shrink: 1; }
   body.has-nav .brand-logo { max-width: 100%; height: auto !important; max-height: 34px; }
   body.has-nav .show-pick { padding: 0 8px 0 11px; font-size: 0.75rem; }
 }
