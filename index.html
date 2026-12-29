@@ -502,7 +502,7 @@ button.ro-map { border: none; background: none; padding: 0; font: inherit; curso
 .fp-sub { font-size: 0.7rem; opacity: 0.85; }
 .fp-btn { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font: inherit; font-size: 1.2rem; font-weight: 700; line-height: 1; cursor: pointer; }
 .fp-close { margin-left: 4px; }
-.fp-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #F4F1EC; overscroll-behavior: contain; }
+.fp-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #F1F3F6; overscroll-behavior: contain; }
 #fpSvg { display: block; will-change: transform; }
 .fp-b rect, .fp-b polygon { fill: #fff; stroke: #9AA3AE; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .fp-n { fill: #3B4552; pointer-events: none; }
@@ -512,7 +512,7 @@ button.ro-map { border: none; background: none; padding: 0; font: inherit; curso
 .fp-b.sel rect, .fp-b.sel polygon { fill: var(--blue); stroke: var(--blue); stroke-width: 2.5; }
 .fp-b.ours rect, .fp-b.ours polygon { fill: #F7C948; stroke: #B7791F; stroke-width: 2.5; }
 
-.fp-label { fill: #4A5563; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: rgba(244, 241, 236, 0.92); stroke-linejoin: round; pointer-events: none; }
+.fp-label { fill: #4A5563; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: rgba(241, 243, 246, 0.92); stroke-linejoin: round; pointer-events: none; }
 .fp-halls { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
 .fp-hall { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-2); font: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
 .fp-hall.on { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -2499,7 +2499,7 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
 .auth-hint { font-size: 0.68rem; color: var(--muted); margin-top: 6px; }
 
 /* ── SHOW BADGE VALUES (Dec. 2026) ──
-   The one place the look's shared values live: a warm gray ground, white
+   The one place the look's shared values live: a cool gray ground, white
    badge stock, ink for actions, a fixed hue per ribbon, and the glass used
    by the floating bars. Brand colors still come from applyBrand().
    Names and numbers use the show's own typeface (--fd); running text uses
@@ -2510,17 +2510,17 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
    and data-btn="a" is square buttons and a flat tab bar. */
 :root {
   --ft: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --bg:          #EDEAE6;
-  --bg-rgb:      237,234,230;   /* the same ground, for the fade above the floating bar */
+  --bg:          #E6EAEF;       /* cool grey, Nate's pick (Dec. 28, 2026) */
+  --bg-rgb:      230,234,239;   /* the same ground, for the fade above the floating bar */
   --surface:     #FFFFFF;
   --text:        #15181D;
   --text-2:      #4A5261;
   --muted:       #5F6875;
   --ink:         #15181D;
-  --border:      #D6D0C8;
-  --border-soft: #EDEAE6;
-  --line:        #BDB6AE;
-  --tog-off:     #C9C3BB;       /* a switch that is off */
+  --border:      #CDD3DB;
+  --border-soft: #E6EAEF;
+  --line:        #B0B8C4;
+  --tog-off:     #BEC5CF;       /* a switch that is off */
   --radius-lg:   10px;
   --radius-md:   10px;
   --radius-sm:   8px;
@@ -2780,7 +2780,7 @@ body.home-mode .home-wrap.hb { padding-top: 22px; }
 /*NX-CSS-BEGIN*/
 /* ══ PHONE APP, SHOW BADGE LOOK (Dec. 2026) ══
    The field app (body.has-nav), restyled as a show badge: white badge stock
-   on a warm gray ground, the company name the biggest thing, a brand color
+   on a cool gray ground, the company name the biggest thing, a brand color
    band for booth and time, and every status as a square ribbon. Classes are
    still nx-* and every data-* hook is unchanged. Colors come from the same
    variables as the rest of the app, so every brand re-skins itself. */
