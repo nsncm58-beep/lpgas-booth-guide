@@ -855,7 +855,8 @@ textarea.nf.post:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(
 .home-aside-media-main { font-family: var(--fd); font-weight: 800; font-size: 0.95rem; line-height: 1.25; min-width: 0; }
 .home-aside-media-sub { display: block; font-family: var(--ft); font-weight: 600; font-size: 0.66rem; opacity: 0.85; margin-top: 3px; }
 
-/* Launch screen (v246, "the tide"): on the app's own background the NCM logo
+/* Launch screen (v246, "the tide"): on the app's own background (the cool
+   gray --bg since the Show badge look, set here as a plain value) the NCM logo
    sweeps in, "Events Guide" rises under it and three lines in the logo's
    blues draw across, about a second in all, then the screen lifts away like
    a curtain. If the app is not ready yet the three lines keep rolling in and
@@ -863,7 +864,7 @@ textarea.nf.post:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(
    screen until the app says it is ready). Drawn by the phone itself: no
    video, so nothing for Low Power Mode or a bad connection to block. Phones
    only. Tap skips it. */
-#bootIntro { position: fixed; inset: 0; z-index: 5000; background: #F3EEE5; display: flex; align-items: center; justify-content: center; overflow: hidden;
+#bootIntro { position: fixed; inset: 0; z-index: 5000; background: #E6EAEF; display: flex; align-items: center; justify-content: center; overflow: hidden;
   transition: transform 0.38s cubic-bezier(0.7, 0, 0.2, 1); }
 #bootIntro::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: env(safe-area-inset-top, 0px); background: #103A5C; }   /* keeps the phone's clock and battery readable */
 #bootIntro.gone { transform: translateY(-103%); pointer-events: none; }
