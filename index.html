@@ -2504,9 +2504,10 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
    by the floating bars. Brand colors still come from applyBrand().
    Names and numbers use the show's own typeface (--fd); running text uses
    the phone's or computer's own (--ft).
-   Button style is one switch on <html>: data-btn="a" square buttons and a
-   flat tab bar, "b" (the default) glass bars and pill buttons, "c" glass
-   on the action buttons too. */
+   Button style is one switch on <html>. With no data-btn the app uses the
+   style Nate picked (Dec. 28, 2026): glass bars, pill buttons and glass on
+   the action buttons. data-btn="b" drops the glass on the action buttons,
+   and data-btn="a" is square buttons and a flat tab bar. */
 :root {
   --ft: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --bg:          #EDEAE6;
@@ -3364,11 +3365,11 @@ html:not([data-btn="a"]) #bottomBleed { display: none; }
 html:not([data-btn="a"]) body.has-nav:not(.kb-open)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 148; pointer-events: none;
   height: calc(max(12px, env(safe-area-inset-bottom, 0px) - 8px) + 84px); background: linear-gradient(to bottom, rgba(237,234,230,0), rgba(237,234,230,0.82) 20px, rgba(237,234,230,0.94)); }
 html:not([data-btn="a"]) body.has-nav #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
-/* button style C: the action buttons in glass as well */
-html[data-btn="c"] :is(.nx-btn.pri, .hb-btn.pri, .nx-upctl .upload-btn:not(.busy):not(.done), .nx-row .upload-btn:not(.busy), body.has-nav .ph-btn, body.has-nav .meal-btn-primary) {
+/* the picked style: the action buttons in glass as well (data-btn="a" and "b" leave them plain) */
+html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.pri, .hb-btn.pri, .nx-upctl .upload-btn:not(.busy):not(.done), .nx-row .upload-btn:not(.busy), body.has-nav .ph-btn, body.has-nav .meal-btn-primary) {
   background: linear-gradient(180deg, rgba(70,74,84,0.9), rgba(21,24,29,0.9) 62%); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), inset 0 0 0 1px rgba(255,255,255,0.1), 0 8px 18px rgba(21,24,29,0.26); }
-html[data-btn="c"] :is(.nx-btn.sec, .nx-btn.out, .hb-btn.out, body.has-nav .meal-btn-secondary, body.has-nav .ph-link) {
+html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-btn.out, body.has-nav .meal-btn-secondary, body.has-nav .ph-link) {
   border: 0; background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.5)); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
   box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,0.7), 0 8px 18px rgba(21,24,29,0.14), 0 1px 3px rgba(21,24,29,0.1); }
 @media (prefers-reduced-transparency: reduce) {
@@ -3377,8 +3378,8 @@ html[data-btn="c"] :is(.nx-btn.sec, .nx-btn.out, .hb-btn.out, body.has-nav .meal
 
 </style>
 <script>
-// Button style preview: add ?btn=a, ?btn=b or ?btn=c to the address (see SHOW BADGE VALUES in the stylesheet).
-(function () { var m = /[?&]btn=([abc])\b/.exec(location.search); if (m) document.documentElement.setAttribute("data-btn", m[1]); })();
+// Button style preview: add ?btn=a or ?btn=b to the address to see the two styles that were not picked (see SHOW BADGE VALUES in the stylesheet).
+(function () { var m = /[?&]btn=([ab])\b/.exec(location.search); if (m) document.documentElement.setAttribute("data-btn", m[1]); })();
 </script>
 </head>
 <body>
