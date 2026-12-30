@@ -2842,7 +2842,7 @@ body.has-nav .bn-btn svg { width: 22px; height: 22px; stroke-width: 1.9; }
 html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) svg { filter: drop-shadow(0 0 3px rgba(255,255,255,0.85)); }
 /* the frost is its own layer under each tab's icon and word, so it can fade away while the selector is held */
 html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) { isolation: isolate; }
-html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bar-frost); pointer-events: none; transition: opacity 0.18s ease; }
+html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bar-frost); pointer-events: none; transition: opacity 0.18s ease 0.1s; }
 /* the current tab sits in its own glass bubble, over the same frost */
 body.has-nav .bn-btn.active { color: var(--blue); background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16); }
@@ -2860,7 +2860,7 @@ body.has-nav .bn-btn.active { color: var(--blue); background: linear-gradient(18
    is drawn only once the script has placed it (.sel-on); until then, and in
    button style A, the current tab draws its own pill as before. */
 .bn-sel { display: none; }
-html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-sel { display: block; position: absolute; left: 0; top: 5px; width: var(--sel-w, 74px); height: calc(100% - 10px); border-radius: 27px; pointer-events: none; }
+html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-sel { display: block; position: absolute; left: 0; top: 5px; width: var(--sel-w, 74px); height: calc(100% - 10px); border-radius: 27px; pointer-events: none; transition-property: none; }   /* the script moves it; no style transition may ever get between a frame and where it is drawn */
 .bn-sel::before, .bn-sel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: opacity 0.18s ease; }
 .bn-sel::before { background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16); }
@@ -2870,7 +2870,7 @@ html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-sel { display: block
     inset 3px 0 4px -2px rgba(120,190,255,0.4), inset -3px 0 4px -2px rgba(255,150,120,0.32), 0 10px 22px rgba(21,24,29,0.22), 0 2px 6px rgba(21,24,29,0.12); }
 #bottomNav.sel-held .bn-sel::before { opacity: 0; }
 #bottomNav.sel-held .bn-sel::after { opacity: 1; }
-#bottomNav.sel-held .bn-btn::before { opacity: 0; }
+#bottomNav.sel-held .bn-btn::before { opacity: 0; transition: opacity 0.05s linear; }   /* out as fast as the pill leaves, so no patch is ever left behind it; back (above) only once it has landed */
 html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-btn.active:not(.bn-add) { background: none; box-shadow: none; }
 #bottomNav.sel-held .bn-btn:active { opacity: 1; }
 #bottomNav.sel-held .bn-btn.active:not(.bn-hot) { color: var(--ink); }
@@ -12251,7 +12251,7 @@ var _navDragAt = 0;   // when a drag of the selector last ended: a tap that some
 document.getElementById("bottomNav").addEventListener("click", e => {
   const tab = e.target.closest("[data-v]");
   if (tab) {
-    if (performance.now() - _navDragAt < 350) return;
+    if (performance.now() - _navDragAt < 200) return;
     const v = tab.dataset.v;
     if (v === activeView && !nxStop && !nxTestOpen) { scrollAppTo(0, true); return; }
     nxTab(v, 0);
@@ -12264,13 +12264,13 @@ document.getElementById("bottomNav").addEventListener("click", e => {
 // script owns where it is and how big: SEL holds its place (x), its stretch
 // (sx, sy) and where each is headed, and selTick() moves them a frame at a
 // time. At rest nothing runs.
-//  - Going to another tab it travels on a spring and settles with a slight wobble.
+//  - Going to another tab it travels on a spring that does not overshoot; its size settles with a slight wobble.
 //  - Held (a finger is down on the bar) it grows into the bubble and sits on
 //    the pressed tab; once the finger slides it is exactly under the finger.
 //    Whatever distance it has to make up at either moment closes within about
 //    a tenth of a second, so it never jumps and never trails.
 //  - Reduce Motion: no travel and no wobble. It is simply where it should be.
-var SEL = { x: 0, sx: 1, sy: 1, vx: 0, vsx: 0, vsy: 0, tx: 0, tsx: 1, tsy: 1, w: 0, fx: 0, off: 0, held: false, placed: false, raf: 0, last: 0 };
+var SEL = { x: 0, sx: 1, sy: 1, vx: 0, vsx: 0, vsy: 0, tx: 0, tsx: 1, tsy: 1, w: 0, lo: 5, hi: 5, fx: 0, off: 0, iv: 0, sv: 0, freed: false, held: false, placed: false, raf: 0, last: 0 };
 const SEL_LIFT_X = 1.18, SEL_LIFT_Y = 1.26;   // the held bubble against the resting pill; it stands a little proud of the bar
 const _selCalm = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 function nxBarTabs() { return [...document.querySelectorAll("#bottomNav .bn-btn[data-v]")].filter(b => b.offsetWidth > 0); }
@@ -12281,22 +12281,40 @@ function selPaint() {
 function selRun() { if (!SEL.raf) { SEL.last = 0; SEL.raf = requestAnimationFrame(selTick); } }
 function selTick(now) {
   SEL.raf = 0;
-  const dt = SEL.last ? Math.min(0.032, Math.max(0.001, (now - SEL.last) / 1000)) : 0.016;
+  const dt = SEL.last ? Math.min(0.05, Math.max(0.001, (now - SEL.last) / 1000)) : 0.016;
   SEL.last = now;
   const calm = _selCalm.matches;
-  const spring = (p, v, to, k, c) => { v += (-k * (p - to) - c * v) * dt; return [p + v * dt, v]; };
   if (SEL.held) {
     SEL.off *= Math.exp(-dt / 0.03);
     if (calm || Math.abs(SEL.off) < 0.3) SEL.off = 0;
     const nx = SEL.fx + SEL.off;
-    SEL.vx += ((nx - SEL.x) / dt - SEL.vx) * Math.min(1, dt / 0.06);   // its speed, smoothed: it stretches a little as it moves
-    SEL.x = nx;
-    const st = calm ? 0 : Math.min(0.12, Math.abs(SEL.vx) / 9000);
+    SEL.iv = (nx - SEL.x) / dt;                              // its speed this frame
+    SEL.sv += (SEL.iv - SEL.sv) * Math.min(1, dt / 0.06);    // and smoothed: it stretches a little as it moves
+    SEL.x = nx; SEL.vx = 0;
+    // less stretch close to either end of the bar, so the bubble never pokes far past it
+    const st = calm ? 0 : Math.min(0.12, Math.abs(SEL.sv) / 9000, 0.02 + Math.max(0, Math.min(SEL.x - SEL.lo, SEL.hi - SEL.x)) / 400);
     SEL.tsx = SEL_LIFT_X + st; SEL.tsy = SEL_LIFT_Y - st * 0.5;
-  } else if (calm) { SEL.x = SEL.tx; SEL.vx = 0; }
-  else [SEL.x, SEL.vx] = spring(SEL.x, SEL.vx, SEL.tx, 520, 36);
-  if (calm) { SEL.sx = SEL.tsx; SEL.sy = SEL.tsy; SEL.vsx = SEL.vsy = 0; }
-  else { [SEL.sx, SEL.vsx] = spring(SEL.sx, SEL.vsx, SEL.tsx, 420, 21); [SEL.sy, SEL.vsy] = spring(SEL.sy, SEL.vsy, SEL.tsy, 420, 21); }
+  } else if (SEL.freed) {
+    // Just let go: it keeps the speed it had, but never more than lets it arrive without running past its tab.
+    SEL.freed = false;
+    const e = SEL.tx - SEL.x, lim = 18 * Math.abs(e);
+    SEL.vx = SEL.iv * e > 0 ? Math.max(-lim, Math.min(lim, SEL.iv)) : 0;
+  }
+  // The springs are worked in slices of four thousandths of a second, however long the frame was,
+  // so the motion is the same on a phone drawing 30, 60 or 120 frames a second.
+  for (let rem = dt; rem > 1e-6; rem -= 0.004) {
+    const h = Math.min(rem, 0.004);
+    if (!calm) {
+      if (!SEL.held) { SEL.vx += (-520 * (SEL.x - SEL.tx) - 46 * SEL.vx) * h; SEL.x += SEL.vx * h; }           // home: quick, and it does not overshoot
+      SEL.vsx += (-420 * (SEL.sx - SEL.tsx) - 24 * SEL.vsx) * h; SEL.sx += SEL.vsx * h;                           // size: a small wobble as it settles
+      SEL.vsy += (-420 * (SEL.sy - SEL.tsy) - 24 * SEL.vsy) * h; SEL.sy += SEL.vsy * h;
+    }
+  }
+  if (calm) { if (!SEL.held) { SEL.x = SEL.tx; SEL.vx = 0; } SEL.sx = SEL.tsx; SEL.sy = SEL.tsy; SEL.vsx = SEL.vsy = 0; }
+  if (!SEL.held && (SEL.x < SEL.lo || SEL.x > SEL.hi)) { SEL.x = Math.max(SEL.lo, Math.min(SEL.hi, SEL.x)); SEL.vx = 0; }   // never off its track
+  // and never wider than leaves it within 3px of the bar's ends, however fast it arrived there
+  const roomX = Math.min(SEL.x - SEL.lo, SEL.hi - SEL.x) + 5 + SEL.w / 2, wide = SEL.w ? (2 * roomX + 6) / SEL.w : 9;
+  if (SEL.sx > wide) { SEL.sx = wide; if (SEL.vsx > 0) SEL.vsx = 0; }
   const still = !SEL.held && Math.abs(SEL.x - SEL.tx) < 0.2 && Math.abs(SEL.vx) < 4
     && Math.abs(SEL.sx - SEL.tsx) < 0.002 && Math.abs(SEL.sy - SEL.tsy) < 0.002 && Math.abs(SEL.vsx) < 0.02 && Math.abs(SEL.vsy) < 0.02;
   if (still) { SEL.x = SEL.tx; SEL.sx = SEL.tsx; SEL.sy = SEL.tsy; SEL.vx = SEL.vsx = SEL.vsy = 0; }
@@ -12319,6 +12337,7 @@ function navSelSync(jump) {
   if (!on || !on.offsetWidth) { nav.classList.remove("sel-on"); SEL.placed = false; return; }
   const x = on.offsetLeft, w = on.offsetWidth;
   if (SEL.w !== w) { sel.style.setProperty("--sel-w", w + "px"); SEL.w = w; jump = true; }   // the tabs changed size: no travel
+  SEL.lo = 5; SEL.hi = Math.max(5, nav.offsetWidth - 5 - w);                                   // its track: the bar, less the bar's own padding
   SEL.tx = x; SEL.tsx = SEL.tsy = 1;
   if (!SEL.placed || jump) {
     SEL.x = x; SEL.sx = SEL.sy = 1; SEL.vx = SEL.vsx = SEL.vsy = 0; SEL.placed = true;
@@ -12343,8 +12362,8 @@ window.addEventListener("resize", () => navSelSync(true));
   const letGo = () => {
     if (g && g.hot) g.hot.classList.remove("bn-hot");
     nav.classList.remove("sel-held");
-    SEL.held = false; SEL.off = 0; SEL.tsx = SEL.tsy = 1;
-    SEL.vx = Math.max(-1600, Math.min(1600, SEL.vx));   // it keeps the speed it was moving at
+    SEL.held = false; SEL.off = 0; SEL.sv = 0; SEL.tsx = SEL.tsy = 1;
+    SEL.freed = true;   // selTick gives it the speed it was moving at, held to what it can arrive on
     g = null;
   };
   const cancel = () => { if (!g) return; letGo(); navSelSync(); selRun(); };
@@ -12357,7 +12376,7 @@ window.addEventListener("resize", () => navSelSync(true));
     if (tabs.length < 2) return;
     const r = nav.getBoundingClientRect();
     g = { x: e.touches[0].clientX, y: e.touches[0].clientY, left: r.left, width: r.width, tabs, tab, hot: null, dragged: false };
-    SEL.fx = tab.offsetLeft; SEL.off = SEL.x - SEL.fx; SEL.held = true;
+    SEL.fx = tab.offsetLeft; SEL.off = SEL.x - SEL.fx; SEL.iv = SEL.sv = 0; SEL.freed = false; SEL.held = true;
     nav.classList.add("sel-held"); hot(tab); selRun();
   }, { passive: true });
   nav.addEventListener("touchmove", e => {
@@ -12370,7 +12389,7 @@ window.addEventListener("resize", () => navSelSync(true));
     }
     if (e.cancelable) e.preventDefault();
     const cx = t.clientX - g.left;
-    SEL.fx = Math.max(5, Math.min(g.width - 5 - SEL.w, cx - SEL.w / 2));
+    SEL.fx = Math.max(SEL.lo, Math.min(SEL.hi, cx - SEL.w / 2));
     if (!g.dragged) { g.dragged = true; SEL.off = SEL.x - SEL.fx; }   // from sitting on the tab to sitting under the finger, without a jump
     let best = null, bd = 1e9;
     for (const b of g.tabs) { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - cx); if (d < bd) { bd = d; best = b; } }
