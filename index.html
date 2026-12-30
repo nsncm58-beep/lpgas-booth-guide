@@ -2840,33 +2840,41 @@ body.has-nav .bn-btn { font-family: var(--ft); font-size: 0.6875rem; font-weight
   justify-content: center; border-radius: 27px; color: var(--ink); text-shadow: var(--bar-halo); }
 body.has-nav .bn-btn svg { width: 22px; height: 22px; stroke-width: 1.9; }
 html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) svg { filter: drop-shadow(0 0 3px rgba(255,255,255,0.85)); }
-html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) { background: var(--bar-frost); }
+/* the frost is its own layer under each tab's icon and word, so it can fade away while the selector is held */
+html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) { isolation: isolate; }
+html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bar-frost); pointer-events: none; transition: opacity 0.18s ease; }
 /* the current tab sits in its own glass bubble, over the same frost */
 body.has-nav .bn-btn.active { color: var(--blue); background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16); }
-html:not([data-btn="a"]) body.has-nav .bn-btn.active:not(.bn-add) { background: var(--bar-frost), linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34)); }
-/* The selector (v269, Nate, Dec. 29, 2026): the current tab's glass bubble is
-   one object that belongs to the bar. It glides to the tab that is tapped,
-   lifts and follows a finger dragged along the bar, and settles on the tab
-   under the finger when it lifts. It is drawn only once the script has
-   placed it (.sel-on); until then, and in button style A, the current tab
-   draws its own bubble as before. It moves by transform alone, so nothing
-   is laid out again while it travels. Under Reduce Motion the app-wide rule
-   takes the glide away and it simply appears on the new tab. */
+/* The selector (v269; reworked in v270 to behave the way the iOS tab bar
+   does. Nate, Dec. 29, 2026: the first drag "looks sloppy, as if there is
+   two separate pills ... Do it exactly as Apple's works"). The current tab's
+   glass pill is one object that belongs to the bar. Press a tab and the pill
+   lifts into a larger, clearer bubble on that tab; slide and it stays under
+   the finger, the tab inside it growing and taking the brand color; lift the
+   finger and it settles, with a small wobble, onto that tab. The script
+   moves it (see "The bar's selector"); this is only how it looks. Two layers
+   cross-fade, the resting pill and the lifted bubble, so only opacity and
+   transform ever change. While it is held the frost behind the tab words
+   fades out: left showing, it read as a second pill trailing the first. It
+   is drawn only once the script has placed it (.sel-on); until then, and in
+   button style A, the current tab draws its own pill as before. */
 .bn-sel { display: none; }
-html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-sel { display: block; position: absolute; left: 0; top: 5px; width: var(--sel-w, 74px); height: calc(100% - 10px); border-radius: 27px; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16);
-  transform: translate3d(var(--sel-x, 0px), 0, 0) scale(var(--sel-s, 1)); }
-html:not([data-btn="a"]) body.has-nav #bottomNav.sel-live .bn-sel { transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease; }
-html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-btn.active:not(.bn-add) { background: var(--bar-frost); box-shadow: none; }
-/* while a finger has it: a touch larger with a deeper shadow, close behind
-   the finger, and the tab it is over takes the brand color */
-html:not([data-btn="a"]) body.has-nav #bottomNav.sel-drag .bn-sel { --sel-s: 1.07; transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.2s ease;
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.55), 0 8px 20px rgba(21,24,29,0.24); }
-#bottomNav.sel-drag .bn-btn:active { opacity: 1; }
-#bottomNav.sel-drag .bn-btn.active:not(.bn-hot) { color: var(--ink); }
-#bottomNav.sel-drag .bn-btn.bn-hot { color: var(--blue); }
+html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-sel { display: block; position: absolute; left: 0; top: 5px; width: var(--sel-w, 74px); height: calc(100% - 10px); border-radius: 27px; pointer-events: none; }
+.bn-sel::before, .bn-sel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: opacity 0.18s ease; }
+.bn-sel::before { background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16); }
+/* lifted: clear in the middle and bright at the rim, like a lens, with a faint cool and warm fringe at its two ends */
+.bn-sel::after { opacity: 0; background: radial-gradient(ellipse at 50% 46%, rgba(255,255,255,0.05), rgba(255,255,255,0.16) 58%, rgba(255,255,255,0.5) 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.98), inset 0 -1.5px 0 rgba(255,255,255,0.75), inset 0 0 0 1px rgba(255,255,255,0.65), inset 0 0 12px rgba(255,255,255,0.45),
+    inset 3px 0 4px -2px rgba(120,190,255,0.4), inset -3px 0 4px -2px rgba(255,150,120,0.32), 0 10px 22px rgba(21,24,29,0.22), 0 2px 6px rgba(21,24,29,0.12); }
+#bottomNav.sel-held .bn-sel::before { opacity: 0; }
+#bottomNav.sel-held .bn-sel::after { opacity: 1; }
+#bottomNav.sel-held .bn-btn::before { opacity: 0; }
+html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-btn.active:not(.bn-add) { background: none; box-shadow: none; }
+#bottomNav.sel-held .bn-btn:active { opacity: 1; }
+#bottomNav.sel-held .bn-btn.active:not(.bn-hot) { color: var(--ink); }
+#bottomNav.sel-held .bn-btn.bn-hot { color: var(--blue); transform: scale(1.1); }
 /* a sideways drag on the bar is the selector's; an up-and-down one still scrolls the page */
 body.has-nav .bottom-nav { touch-action: pan-y; }
 body.has-nav .bn-add { flex: 0 0 60px; padding: 0; }
@@ -3651,7 +3659,7 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v269</div>
+      <div class="pf-ver">NCM Events Guide · v270</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -12251,12 +12259,54 @@ document.getElementById("bottomNav").addEventListener("click", e => {
   }
 });
 
-// ── The bar's selector (v269) ──
-// One glass bubble that sits under the current tab (see .bn-sel in the
-// stylesheet). navSelSync() puts it there. It runs after every change of tab
-// and every redraw, one frame later so it reads the bar as it ends up, and it
-// does nothing when the bar is hidden or the screen in view is not in the bar.
+// ── The bar's selector (v269; v270 moves it the way the iOS tab bar does) ──
+// One glass pill under the current tab (see .bn-sel in the stylesheet). The
+// script owns where it is and how big: SEL holds its place (x), its stretch
+// (sx, sy) and where each is headed, and selTick() moves them a frame at a
+// time. At rest nothing runs.
+//  - Going to another tab it travels on a spring and settles with a slight wobble.
+//  - Held (a finger is down on the bar) it grows into the bubble and sits on
+//    the pressed tab; once the finger slides it is exactly under the finger.
+//    Whatever distance it has to make up at either moment closes within about
+//    a tenth of a second, so it never jumps and never trails.
+//  - Reduce Motion: no travel and no wobble. It is simply where it should be.
+var SEL = { x: 0, sx: 1, sy: 1, vx: 0, vsx: 0, vsy: 0, tx: 0, tsx: 1, tsy: 1, w: 0, fx: 0, off: 0, held: false, placed: false, raf: 0, last: 0 };
+const SEL_LIFT_X = 1.18, SEL_LIFT_Y = 1.26;   // the held bubble against the resting pill; it stands a little proud of the bar
+const _selCalm = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 function nxBarTabs() { return [...document.querySelectorAll("#bottomNav .bn-btn[data-v]")].filter(b => b.offsetWidth > 0); }
+function selPaint() {
+  const sel = document.getElementById("bnSel");
+  if (sel) sel.style.transform = "translate3d(" + SEL.x.toFixed(2) + "px,0,0) scale(" + SEL.sx.toFixed(4) + "," + SEL.sy.toFixed(4) + ")";
+}
+function selRun() { if (!SEL.raf) { SEL.last = 0; SEL.raf = requestAnimationFrame(selTick); } }
+function selTick(now) {
+  SEL.raf = 0;
+  const dt = SEL.last ? Math.min(0.032, Math.max(0.001, (now - SEL.last) / 1000)) : 0.016;
+  SEL.last = now;
+  const calm = _selCalm.matches;
+  const spring = (p, v, to, k, c) => { v += (-k * (p - to) - c * v) * dt; return [p + v * dt, v]; };
+  if (SEL.held) {
+    SEL.off *= Math.exp(-dt / 0.03);
+    if (calm || Math.abs(SEL.off) < 0.3) SEL.off = 0;
+    const nx = SEL.fx + SEL.off;
+    SEL.vx += ((nx - SEL.x) / dt - SEL.vx) * Math.min(1, dt / 0.06);   // its speed, smoothed: it stretches a little as it moves
+    SEL.x = nx;
+    const st = calm ? 0 : Math.min(0.12, Math.abs(SEL.vx) / 9000);
+    SEL.tsx = SEL_LIFT_X + st; SEL.tsy = SEL_LIFT_Y - st * 0.5;
+  } else if (calm) { SEL.x = SEL.tx; SEL.vx = 0; }
+  else [SEL.x, SEL.vx] = spring(SEL.x, SEL.vx, SEL.tx, 520, 36);
+  if (calm) { SEL.sx = SEL.tsx; SEL.sy = SEL.tsy; SEL.vsx = SEL.vsy = 0; }
+  else { [SEL.sx, SEL.vsx] = spring(SEL.sx, SEL.vsx, SEL.tsx, 420, 21); [SEL.sy, SEL.vsy] = spring(SEL.sy, SEL.vsy, SEL.tsy, 420, 21); }
+  const still = !SEL.held && Math.abs(SEL.x - SEL.tx) < 0.2 && Math.abs(SEL.vx) < 4
+    && Math.abs(SEL.sx - SEL.tsx) < 0.002 && Math.abs(SEL.sy - SEL.tsy) < 0.002 && Math.abs(SEL.vsx) < 0.02 && Math.abs(SEL.vsy) < 0.02;
+  if (still) { SEL.x = SEL.tx; SEL.sx = SEL.tsx; SEL.sy = SEL.tsy; SEL.vx = SEL.vsx = SEL.vsy = 0; }
+  selPaint();
+  if (!still) SEL.raf = requestAnimationFrame(selTick);
+}
+// Puts the selector on the current tab. Runs after every change of tab and
+// every redraw, one frame later so it reads the bar as it ends up, and does
+// nothing while a finger holds it, while the bar is hidden, or when the
+// screen in view is not in the bar (Profile).
 var _navSelRaf = 0, _navSelT = 0;
 function navSelQueue() {
   if (!_navSelRaf) _navSelRaf = requestAnimationFrame(() => { _navSelRaf = 0; navSelSync(); });
@@ -12264,71 +12314,85 @@ function navSelQueue() {
 }
 function navSelSync(jump) {
   const nav = document.getElementById("bottomNav"), sel = document.getElementById("bnSel");
-  if (!nav || !sel || !nav.offsetWidth || nav.classList.contains("sel-drag")) return;
+  if (!nav || !sel || !nav.offsetWidth || SEL.held) return;
   const on = nav.querySelector(".bn-btn.active[data-v]");
-  if (!on || !on.offsetWidth) { nav.classList.remove("sel-on", "sel-live"); return; }   // Profile and the like: no tab of the bar is current
-  const x = on.offsetLeft + "px", w = on.offsetWidth + "px", shown = nav.classList.contains("sel-on");
-  if (shown && sel.style.getPropertyValue("--sel-x") === x && sel.style.getPropertyValue("--sel-w") === w) return;
-  // It glides only from one tab to another of the same bar. Appearing, a
-  // turned phone and a bar whose tabs changed size all place it at once.
-  if (jump || !shown || sel.style.getPropertyValue("--sel-w") !== w) nav.classList.remove("sel-live");
-  sel.style.setProperty("--sel-x", x); sel.style.setProperty("--sel-w", w);
-  nav.classList.add("sel-on");
-  if (!nav.classList.contains("sel-live")) { void sel.offsetWidth; nav.classList.add("sel-live"); }
+  if (!on || !on.offsetWidth) { nav.classList.remove("sel-on"); SEL.placed = false; return; }
+  const x = on.offsetLeft, w = on.offsetWidth;
+  if (SEL.w !== w) { sel.style.setProperty("--sel-w", w + "px"); SEL.w = w; jump = true; }   // the tabs changed size: no travel
+  SEL.tx = x; SEL.tsx = SEL.tsy = 1;
+  if (!SEL.placed || jump) {
+    SEL.x = x; SEL.sx = SEL.sy = 1; SEL.vx = SEL.vsx = SEL.vsy = 0; SEL.placed = true;
+    selPaint(); nav.classList.add("sel-on");
+    return;
+  }
+  if (Math.abs(SEL.x - x) > 0.2 || SEL.sx !== 1 || SEL.sy !== 1) selRun();
 }
 window.addEventListener("resize", () => navSelSync(true));
-// Dragging it: a finger that moves sideways along the bar picks the bubble
-// up. It follows the finger, the tab it is over lights up, and lifting the
-// finger goes to that tab (the add button is not a place to land: the nearest
-// tab takes it). A finger that does not move sideways is an ordinary tap, and
-// one that moves up or down scrolls the page as before.
+// Holding and dragging it. A finger down on a tab lifts the bubble onto that
+// tab. If the finger then slides sideways the bubble is under the finger, the
+// tab it is over lights up, and lifting the finger goes to that tab (the add
+// button is not a place to land: the nearest tab takes it). A finger that
+// lifts without sliding is an ordinary tap, and the tap does the switching.
+// One that moves up or down scrolls the page as before and the bubble goes
+// back where it was.
 (() => {
   const nav = document.getElementById("bottomNav"), sel = document.getElementById("bnSel");
   if (!nav || !sel) return;
   let g = null;
-  const hot = b => { if (g.hot === b) return; if (g.hot) g.hot.classList.remove("bn-hot"); g.hot = b; if (b) b.classList.add("bn-hot"); };
-  const place = x => {
-    const w = sel.offsetWidth, cx = x - g.left;
-    sel.style.setProperty("--sel-x", Math.max(5, Math.min(g.width - 5 - w, cx - w / 2)) + "px");
-    let best = null, bd = 1e9;
-    for (const b of g.tabs) { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - cx); if (d < bd) { bd = d; best = b; } }
-    hot(best);
-  };
-  const drop = () => { if (g && g.hot) g.hot.classList.remove("bn-hot"); nav.classList.remove("sel-drag"); g = null; };
-  nav.addEventListener("touchstart", e => {
-    if (g && g.on) drop();
+  const hot = b => { if (!g || g.hot === b) return; if (g.hot) g.hot.classList.remove("bn-hot"); g.hot = b; if (b) b.classList.add("bn-hot"); };
+  const letGo = () => {
+    if (g && g.hot) g.hot.classList.remove("bn-hot");
+    nav.classList.remove("sel-held");
+    SEL.held = false; SEL.off = 0; SEL.tsx = SEL.tsy = 1;
+    SEL.vx = Math.max(-1600, Math.min(1600, SEL.vx));   // it keeps the speed it was moving at
     g = null;
-    if (e.touches.length !== 1 || !nav.classList.contains("sel-on")) return;
-    g = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, hot: null };
+  };
+  const cancel = () => { if (!g) return; letGo(); navSelSync(); selRun(); };
+  nav.addEventListener("touchstart", e => {
+    if (g) cancel();
+    if (e.touches.length !== 1 || !SEL.placed || !nav.classList.contains("sel-on")) return;
+    const tab = e.target && e.target.closest ? e.target.closest(".bn-btn[data-v]") : null;
+    if (!tab || !nav.contains(tab)) return;   // the add button, or the bar's own edge
+    const tabs = nxBarTabs();
+    if (tabs.length < 2) return;
+    const r = nav.getBoundingClientRect();
+    g = { x: e.touches[0].clientX, y: e.touches[0].clientY, left: r.left, width: r.width, tabs, tab, hot: null, dragged: false };
+    SEL.fx = tab.offsetLeft; SEL.off = SEL.x - SEL.fx; SEL.held = true;
+    nav.classList.add("sel-held"); hot(tab); selRun();
   }, { passive: true });
   nav.addEventListener("touchmove", e => {
     if (!g) return;
-    if (e.touches.length !== 1) { const was = g.on; drop(); if (was) navSelSync(); return; }
+    if (e.touches.length !== 1) { cancel(); return; }
     const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
-    if (!g.on) {
-      if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; return; }   // going up or down: the page's scroll
-      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-      const r = nav.getBoundingClientRect();
-      g.on = true; g.left = r.left; g.width = r.width; g.tabs = nxBarTabs();
-      if (g.tabs.length < 2) { g = null; return; }
-      nav.classList.add("sel-drag");
+    if (!g.dragged) {
+      if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { cancel(); return; }   // going up or down: the page's scroll
+      if (Math.abs(dx) < 6) return;
     }
     if (e.cancelable) e.preventDefault();
-    place(t.clientX);
+    const cx = t.clientX - g.left;
+    SEL.fx = Math.max(5, Math.min(g.width - 5 - SEL.w, cx - SEL.w / 2));
+    if (!g.dragged) { g.dragged = true; SEL.off = SEL.x - SEL.fx; }   // from sitting on the tab to sitting under the finger, without a jump
+    let best = null, bd = 1e9;
+    for (const b of g.tabs) { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - cx); if (d < bd) { bd = d; best = b; } }
+    hot(best); selRun();
   }, { passive: false });
-  nav.addEventListener("touchend", e => {
-    if (!g || !g.on) { g = null; return; }
-    const to = g.hot, tabs = g.tabs;
-    drop();
-    _navDragAt = performance.now();
-    const v = to && to.dataset.v;
-    if (v && (v !== activeView || nxStop || nxTestOpen)) {
-      const cur = tabs.findIndex(b => b.dataset.v === activeView);
-      nxTab(v, cur < 0 ? 0 : (tabs.indexOf(to) > cur ? 1 : -1));
+  nav.addEventListener("touchend", () => {
+    if (!g) return;
+    const dragged = g.dragged, to = g.hot, pressed = g.tab;
+    letGo();
+    if (dragged) {
+      _navDragAt = performance.now();
+      const v = to && to.dataset.v;
+      if (v && (v !== activeView || nxStop || nxTestOpen)) nxTab(v, 0);
+      navSelSync(); selRun();
+    } else {
+      // A tap. The tap itself changes the screen a moment from now; the bubble settles on the tab
+      // that was pressed, and is put right shortly after in case that tap came to nothing.
+      SEL.tx = pressed.offsetLeft; selRun();
+      setTimeout(() => { navSelSync(); }, 320);
     }
-    navSelSync();   // settles on the tab now current (the same one, if the finger lifted where it began)
   });
-  nav.addEventListener("touchcancel", () => { const was = g && g.on; drop(); if (was) navSelSync(); });
+  nav.addEventListener("touchcancel", cancel);
 })();
 function setBottomTab(v) {
   if (v === "booths" && (resolveEvent(currentEventCode()) || {}).noBooths) v = "schedule";   // v221
@@ -12443,22 +12507,13 @@ function nxSwipe(from, dir) {            // dir: 1 = swiped left (next), -1 = sw
     if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
   }
   if (nxStop) { if (dir < 0) nxCloseStop(); return; }
-  if (nxTestOpen) return;
-  if (activeView === "schedule") {
-    // A form or the add-booth search is open: a swipe changes nothing, so no typing is lost.
-    if (mealFormOpen || offFormOpen || sessPickOpen || schedAddBooth || schedSearchQ) return;
-    if (!schedAllView) {
-      const d = schedDay + dir;
-      if (d >= 1 && d <= showDayCount(currentEventCode())) { schedDay = d; nxSlide(dir); render(); return; }
-    }
-  }
-  // Past the first or last day, and on every other screen, a swipe goes to
-  // the next screen in the bottom bar (v269, Nate, Dec. 29, 2026: "dragging
-  // your finger can switch between screens"; on Schedule, days first). A
-  // screen that is not in the bar, such as Profile, has no neighbor.
-  const tabs = nxBarTabs().map(b => b.dataset.v), i = tabs.indexOf(activeView);
-  if (i < 0 || !tabs[i + dir]) return;
-  nxTab(tabs[i + dir], dir);
+  if (activeView !== "schedule" || nxTestOpen || schedAllView) return;
+  if (mealFormOpen || offFormOpen || sessPickOpen || schedAddBooth || schedSearchQ) return;
+  const d = schedDay + dir;
+  if (d < 1 || d > showDayCount(currentEventCode())) return;
+  schedDay = d;
+  nxSlide(dir);
+  render();
 }
 (() => {
   let g = null;
