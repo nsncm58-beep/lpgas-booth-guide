@@ -3,7 +3,7 @@
 // User state lives in localStorage (legacy key: lpgas_v3, kept so existing
 // devices don't lose data) and is never touched by the cache.
 
-const CACHE_NAME = 'ncm-events-guide-v270';
+const CACHE_NAME = 'ncm-events-guide-v271';
 // Files from other sites (Firebase's sign-in and sync code on gstatic, the
 // QR library on cdnjs) live in their OWN cache that app updates never clear
 // (v202). Before, every update wiped them, so the first launch after an
@@ -16,9 +16,8 @@ const INTRO = [];
 const ASSETS = [
     './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.png', './ncm-logo.png', './ncm-logo-4c.png',
     './logo-lpgas.png', './logo-golfdom.png', './logo-lm.png', './logo-pmp.png', './logo-pq.png', './logo-ncm.png',
-    './Forza-Medium.woff2', './Forza-Bold.woff2', './Forza-Black.woff2',
-    './Gotham-Book.woff2', './Gotham-Medium.woff2', './Gotham-Bold.woff2',
-    './Camber-Medium.woff2', './Camber-Bold.woff2',
+    './fonts/funnel-display-600-latin.woff2', './fonts/funnel-display-600-latin-ext.woff2',
+    './fonts/host-grotesk-latin.woff2', './fonts/host-grotesk-latin-ext.woff2',
     './msal-browser.min.js'
 ];
 
