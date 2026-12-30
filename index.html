@@ -200,7 +200,7 @@ body.home-mode #mediaBtn { display: none !important; }  /* home gets the media b
   width: 100%;
   padding: 10px 14px 10px 38px;
   background-color: rgba(255,255,255,0.13);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Ccircle cx='10.6' cy='10.6' r='7.35' fill='%23ffffff' fill-opacity='.55'/%3E%3Cpath d='M16.7 16.7 20 20' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 12px center;
   background-size: 16px 16px;
@@ -484,7 +484,7 @@ button.ro-map { border: none; background: none; padding: 0; font: inherit; curso
 .fp-titles { flex: 1; min-width: 0; }
 .fp-title { font-family: var(--fd); letter-spacing: -0.02em; font-weight: 600; font-size: 1.25rem; }
 .fp-sub { font-size: 0.7rem; opacity: 0.85; }
-.fp-btn { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font: inherit; font-size: 1.2rem; font-weight: 600; line-height: 1; cursor: pointer; }
+.fp-btn { display: inline-grid; place-items: center; --lw: 2.4; width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font: inherit; font-size: 1.2rem; font-weight: 600; line-height: 1; cursor: pointer; }
 .fp-close { margin-left: 4px; }
 .fp-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #F1F3F6; overscroll-behavior: contain; }
 #fpSvg { display: block; will-change: transform; }
@@ -1029,7 +1029,7 @@ textarea.nf.post:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(
   font-family: inherit;
   color: var(--text);
   background-color: #FBFCFE;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%238A98A8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24'%3E%3Ccircle cx='10.6' cy='10.6' r='7.35' fill='%235F6875' fill-opacity='.55'/%3E%3Cpath d='M16.7 16.7 20 20' fill='none' stroke='%235F6875' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 11px center;
   background-size: 15px 15px;
@@ -1968,7 +1968,8 @@ body.in-settings .app-footer, body.in-photos .app-footer { display: none; }   /*
 .ph-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border-soft); }
 .ph-queue-head + .ph-row { border-top: none; }
 .ph-thumb { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--border-soft); }
-.ph-thumb-vid { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.1rem; }
+.ph-thumb-vid { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.ph-thumb-vid svg { width: 20px; height: 20px; }
 .ph-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .ph-cap { width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: 9px; font-family: var(--ft); font-size: 17px; line-height: 1.35; color: var(--text); background: var(--surface); resize: none; overflow: hidden; min-height: 44px; display: block; }
 .ph-cap:focus { outline: none; border-color: var(--blue); }
@@ -1976,7 +1977,7 @@ body.in-settings .app-footer, body.in-photos .app-footer { display: none; }   /*
 .ph-status { font-size: 0.72rem; font-weight: 600; color: var(--blue); }
 .ph-status.ok { color: var(--green); }
 .ph-status.err { color: #B3261E; }
-.ph-del { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.8rem; cursor: pointer; }
+.ph-del { display: grid; place-items: center; --lw: 2.4; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.8rem; cursor: pointer; }
 .ph-link { display: block; margin: 16px auto 0; background: none; border: none; color: var(--blue); font-family: var(--ft); font-weight: 600; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
 
 
@@ -2010,7 +2011,7 @@ body.in-settings .app-footer, body.in-photos .app-footer { display: none; }   /*
 .acct-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 .acct-admin { font-size: 0.56rem; font-weight: 600; color: var(--blue); border: 1px solid var(--blue-mid); border-radius: 5px; padding: 1px 5px; }
 .acct-empty { padding: 18px 4px; font-size: 0.82rem; color: var(--muted); }
-.acct-back { align-self: flex-start; margin: 0 0 14px; padding: 0; background: none; border: none; color: var(--blue); font-family: var(--ft); font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+.acct-back { display: inline-flex; align-items: center; gap: 3px; --lw: 2.6; align-self: flex-start; margin: 0 0 14px; padding: 0; background: none; border: none; color: var(--blue); font-family: var(--ft); font-weight: 600; font-size: 0.84rem; cursor: pointer; }
 .acct-head { box-shadow: none; margin-bottom: 14px; }
 .acct-kv .pf-v { white-space: normal; }
 .acct-edit-link { align-self: center; margin: 18px 0 0; padding: 6px; background: none; border: none; color: var(--muted); font-family: var(--ft); font-size: 0.78rem; text-decoration: underline; cursor: pointer; }
@@ -2097,7 +2098,7 @@ body.home-mode .user-chip-gear { display: none !important; }
   font-size: 0.9375rem;
   color: var(--text);
   background-color: var(--surface);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A98A8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Ccircle cx='10.6' cy='10.6' r='7.35' fill='%235F6875' fill-opacity='.55'/%3E%3Cpath d='M16.7 16.7 20 20' fill='none' stroke='%235F6875' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 12px center;
   background-size: 16px 16px;
@@ -2219,7 +2220,7 @@ body.home-mode .user-chip-gear { display: none !important; }
 .home-rem-btn.work.other { color: #8A5D00; border-color: #ECD9A8; background: #FDF6E3; }
 /* Bullpen Photos view (v141) */
 .hp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-.hp-vid { font-size: 1.6rem; color: var(--blue); }
+.hp-vid { color: var(--blue); }
 .hp-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .hp-thumb { display: block; aspect-ratio: 4 / 3; background: var(--border-soft); overflow: hidden; }
 .hp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -2795,7 +2796,7 @@ body.has-nav #content { padding: 0 0 28px; }
 body.has-nav .header-top { padding: 11px 16px 9px; }
 body.has-nav .booths-search { padding: 2px 16px 14px; }
 body.has-nav #searchInput { background-color: var(--surface); color: var(--text); border-color: transparent; height: 44px; border-radius: var(--r-btn);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235F6875' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E"); background-position: left 14px center; padding-left: 40px; }
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Ccircle cx='10.6' cy='10.6' r='7.35' fill='%235F6875' fill-opacity='.55'/%3E%3Cpath d='M16.7 16.7 20 20' fill='none' stroke='%235F6875' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E"); background-position: left 14px center; padding-left: 40px; }
 body.has-nav #searchInput:focus { background-color: var(--surface); border-color: transparent; box-shadow: 0 0 0 3px rgba(255,255,255,0.45); }
 body.has-nav .ph-card .ph-icon, body.has-nav .ph-card .ph-title, body.has-nav .ph-card .ph-show, body.has-nav .ph-note { display: none; }
 body.has-nav #searchInput::placeholder { color: var(--muted); }
@@ -2821,7 +2822,7 @@ body.has-nav .bottom-nav { left: 12px; right: 12px; bottom: max(12px, calc(env(s
 }
 body.has-nav .bn-btn { font-family: var(--ft); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0; text-transform: none; gap: 2px; padding: 0 2px; position: relative;
   justify-content: center; border-radius: 27px; color: var(--ink); text-shadow: var(--bar-halo); }
-body.has-nav .bn-btn svg { width: 22px; height: 22px; stroke-width: 1.9; }
+body.has-nav .bn-btn svg { width: 24px; height: 24px; --lw: 2.4; }
 html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) svg { filter: drop-shadow(0 0 3px rgba(255,255,255,0.85)); }
 /* the frost is its own layer under each tab's icon and word, so it can fade away while the selector is held */
 html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) { isolation: isolate; }
@@ -2879,7 +2880,39 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 
 /* shared pieces */
 .nx { font-family: var(--ft); color: var(--text); font-size: 17px; line-height: 1.5; }
-.nx-i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+/* ── ICONS (v271): two-tone solid ─────────────────────────────────────
+   One set for the phone app and the Bullpen (the ICN map in the script).
+   <g class="i2"> is the soft body, drawn at part strength of the text color;
+   plain shapes and .i1 lines are the full-strength detail on top. .il is a
+   plain line glyph (chevrons, check, plus, close): its weight follows --lw. */
+.icn { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.icn .i2 { opacity: var(--ic2, 0.55); }
+.icn .i1 { fill: none; stroke-width: var(--ia, 2.2); }
+.icn .it { fill: none; stroke-width: 4.4; }
+.icn .il { fill: none; stroke-width: var(--lw, 2); }
+.icn.s18 { width: 18px; height: 18px; }
+/* A solid icon carries its detail inside the shape, so it sits a step larger
+   than the line glyph it replaced. Line glyphs (.ln) keep their sizes. */
+.nx-btn .nx-i:not(.ln) { width: 18px; height: 18px; }
+.nx-btn.sm .nx-i:not(.ln) { width: 16px; height: 16px; }
+.nx-btn.lg .nx-i:not(.ln) { width: 20px; height: 20px; }
+.nx-ic .nx-i:not(.ln) { width: 19px; height: 19px; }
+.nx-addo .nx-ic .nx-i:not(.ln) { width: 21px; height: 21px; }
+.nx-chip .nx-i:not(.ln) { width: 14px; height: 14px; }
+.nx-rb .nx-i:not(.ln) { width: 13px; height: 13px; }
+.nx-bd-rbs .nx-rb .nx-i:not(.ln) { width: 16px; height: 16px; }
+.nx-info .nx-i:not(.ln) { width: 16px; height: 16px; }
+.nx-lnk .nx-i:not(.ln) { width: 14px; height: 14px; }
+.nx-foot .nx-i:not(.ln) { width: 14px; height: 14px; }
+.hb-btn svg:not(.ln):not(.sm) { width: 17px; height: 17px; }
+.hb-chip svg:not(.ln) { width: 13px; height: 13px; }
+.hb-latest svg:not(.ln) { width: 16px; height: 16px; }
+.hb-gh svg:not(.ln), .hb-pc-h svg:not(.ln) { width: 15px; height: 15px; }
+.hb-latest svg:not(.ln), .hb-gh svg:not(.ln), .hb-pc-h svg:not(.ln) { color: var(--text-2); }
+/* On a dark or colored fill the body eases back, so the white detail on top still stands out. */
+.nx-btn.pri, .hb-btn.pri, .nx-rb, .hdr-photos, .user-chip-gear, .fp-hint, .upload-btn.ready, .upload-btn.allin.on,
+.nx-row .upload-btn:not(.busy):not(.done), .nx-upctl .upload-btn:not(.busy):not(.done) { --ic2: 0.4; }
+.nx-i { width: 16px; height: 16px; flex-shrink: 0; }
 .nx-band { background: var(--blue); color: #fff; padding: 0 16px 14px; }
 .nx-band.tall { padding-bottom: 60px; }
 .nx-hello small { display: block; font-size: 15px; font-weight: 400; opacity: 0.92; }
@@ -2928,7 +2961,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-rb.k { background: var(--ink); }
 .nx-rb.b { background: var(--rb-blue); }
 .nx-rb.n { background: var(--surface); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); }
-.nx-rb .nx-i { width: 11px; height: 11px; stroke-width: 2.6; }
+.nx-rb .nx-i { width: 11px; height: 11px; --lw: 2.6; }
 /* The badge status line (Nate, Dec. 29, 2026: the joined color blocks under
    the band looked strange). No boxes here: each status is a word in its own
    ribbon hue with a small icon, on the white of the card. The hue is deepened
@@ -2945,7 +2978,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-bd-rbs .nx-rb.b { --h: var(--rb-blue); }
 .nx-bd-rbs .nx-rb.k { color: var(--ink); font-weight: 600; }
 .nx-bd-rbs .nx-rb.n { color: var(--text-2); }
-.nx-bd-rbs .nx-rb .nx-i { width: 14px; height: 14px; stroke-width: 2.3; }
+.nx-bd-rbs .nx-rb .nx-i { width: 14px; height: 14px; --lw: 2.3; }
 
 .nx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 48px; padding: 0 18px; border-radius: var(--r-btn); border: 0;
   font-family: var(--ft); font-size: 17px; font-weight: 600; flex: 1; white-space: nowrap; cursor: pointer; text-decoration: none; -webkit-user-select: none; user-select: none; }
@@ -2988,7 +3021,7 @@ body.uploads-only:not(.ah-mode) #bottomNav [data-v="booths"], body.uploads-only:
 .nx-em { font-size: 13px; color: var(--text-2); font-weight: 500; white-space: nowrap; }
 .nx-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 0; background: var(--surface); color: var(--text-2);
   box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; flex-shrink: 0; border: 0; font-family: var(--ft); text-decoration: none; }
-.nx-chip .nx-i { width: 11px; height: 11px; stroke-width: 2.6; }
+.nx-chip .nx-i { width: 11px; height: 11px; --lw: 2.6; }
 .nx-chip.line { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 /* Free text in a chip (a stop's location and notes) wraps (v254). A chip
    never shrinks by default, so a long note ran off the right side of the
@@ -3092,7 +3125,7 @@ body.has-nav .sched-day-tab.active { background: var(--blue); color: #fff; }
 .nx-clips > div { flex: 1; min-width: 0; }
 .nx-clips b { display: block; font-size: 17px; }
 .nx-clips small { display: block; font-size: 15px; font-weight: 400; color: var(--text-2); margin-top: 1px; }
-.nx-clips > .nx-i { width: 20px; height: 20px; stroke-width: 2.6; color: var(--nx-ok); }
+.nx-clips > .nx-i { width: 20px; height: 20px; --lw: 2.6; color: var(--nx-ok); }
 .nx-clips.ok { background: var(--nx-ok-l); box-shadow: none; }
 .nx-clips.ok b, .nx-clips.ok small { color: var(--nx-ok); }
 .nx-btn[disabled] { opacity: 0.45; pointer-events: none; }
@@ -3123,7 +3156,7 @@ body.has-nav .sched-day-tab.active { background: var(--blue); color: #fff; }
 .nx-bl > .nx-bt:first-child { border-top: 0; }
 .nx-bt .nx-open { font-style: normal; font-weight: 600; color: var(--nx-ok); }
 .nx-plus { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 0 0 1px var(--line); color: var(--text); position: relative; }
-.nx-plus .nx-i { width: 16px; height: 16px; stroke-width: 2.4; }
+.nx-plus .nx-i { width: 16px; height: 16px; --lw: 2.4; }
 .nx-mineh { margin: 12px 16px 0; }
 
 /* uploads */
@@ -3313,7 +3346,7 @@ body.has-nav .ph-link { height: 48px; border-radius: var(--r-btn); box-shadow: i
 .auth-error { font-size: 15px; color: var(--bad); }
 .auth-field .abc-row { border-width: 1px; border-color: var(--line); border-radius: var(--r-btn); font-size: 15px; padding: 7px 12px; }
 
-.show-past-toggle .nx-i, .nt-chev .nx-i, .st-chev .nx-i { width: 12px; height: 12px; stroke-width: 2.6; vertical-align: -1px; }
+.show-past-toggle .nx-i, .nt-chev .nx-i, .st-chev .nx-i { width: 12px; height: 12px; --lw: 2.6; vertical-align: -1px; }
 .show-past-toggle .nx-i { margin-left: 6px; }
 body.has-nav .meal-form-title { display: flex; flex-direction: column-reverse; }
 body.has-nav .meal-form-title .nx-k { margin: 4px 0 0; }
@@ -3514,7 +3547,7 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
   <div class="header-top">
     <div class="logo-block">
       <img id="brandLogo" class="brand-logo" src="./logo-lpgas.png" alt="LP Gas">
-      <button class="hdr-photos" id="mediaBtn" style="display:none" type="button"><svg width="15" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="2" width="14" height="14" rx="2.5"/><path d="M23 4l-8 5 8 5z" fill="currentColor" stroke="none"/></svg>Videos</button>
+      <button class="hdr-photos" id="mediaBtn" style="display:none" type="button"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><rect x="3.2" y="7" width="11.8" height="10" rx="1.8"/></g><path d="M17.600 10.900 20.400 9v6l-2.800-1.900z"/></svg>Videos</button>
       <span class="hb-label">Bullpen</span>
     </div>
     <nav class="hb-nav" id="homeNav" aria-label="Brands"></nav>
@@ -3524,7 +3557,7 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
       <span class="admin-tag" id="adminTag" style="display:none">Admin</span>
       <button class="user-chip-member" id="homeMemberBtn" style="display:none" type="button" title="Switch who's at the desk"></button>
       <button class="nx-ava" id="nxAva" type="button" title="Profile" aria-label="Profile"></button>
-      <button class="user-chip-gear" id="settingsBtn" type="button" title="Profile" aria-label="Profile">⚙</button>
+      <button class="user-chip-gear" id="settingsBtn" type="button" title="Profile" aria-label="Profile"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><circle cx="12" cy="12" r="5.6"/><path class="it" d="M12 12V4.900M12 12l6.150-3.550M12 12l6.150 3.550M12 12v7.100M12 12l-6.150 3.550M12 12l-6.150-3.550"/></g><circle cx="12" cy="12" r="1.5"/></svg></button>
       <button class="user-chip-out" id="signOutBtn" type="button">Sign out</button>
     </div>
   </div>
@@ -3562,34 +3595,34 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
 <nav class="bottom-nav" id="bottomNav" style="display:none">
   <span class="bn-sel" id="bnSel" aria-hidden="true"></span>
   <button class="bn-btn active" type="button" data-v="today">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><path d="M12 4 4.2 10.3v8.9a1 1 0 0 0 1 1h13.6a1 1 0 0 0 1-1v-8.900z"/></g><path class="i1" d="M9.7 16.300h4.600"/></svg>
     <span>Today</span>
   </button>
   <button class="bn-btn" type="button" data-v="schedule">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><rect x="4" y="5.6" width="16" height="14.6" rx="2"/></g><path class="i1" d="M8.3 3.400v3.800M15.700 3.400v3.800"/></svg>
     <span>Schedule</span>
   </button>
   <button class="bn-btn bn-add" type="button" id="bnAdd" aria-label="Add to your schedule">
-    <span class="bn-add-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span class="bn-add-i"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path class="il" d="M12 5v14M5 12h14"/></svg></span>
   </button>
   <button class="bn-btn" type="button" data-v="booths">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M3 21h18M9 21v-6h6v6"/></svg>
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><path d="M12 4.400 20 10v2.200a.6.6 0 0 1-.6.600H4.600a.6.6 0 0 1-.6-.6V10z"/></g><path class="i1" d="M6.200 14.300v5.700M17.800 14.300v5.700"/></svg>
     <span>Booths</span>
   </button>
   <button class="bn-btn" type="button" id="bnVideos" data-v="photos">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><circle cx="12" cy="12" r="8.2"/></g><path class="i1" d="M12 16.200V8.400M8.700 11.500 12 8.200l3.300 3.300"/></svg>
     <span>Uploads</span><i class="bn-bdg" id="bnUpBadge" hidden></i>
   </button>
   <button class="bn-btn bn-home" type="button" data-v="admin">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><path d="M12 4 4.2 10.3v8.9a1 1 0 0 0 1 1h13.6a1 1 0 0 0 1-1v-8.900z"/></g><path d="M10.4 20.2v-4.300a1.600 1.600 0 0 1 3.200 0v4.300z"/></svg>
     <span>Shows</span>
   </button>
   <button class="bn-btn bn-home" type="button" data-v="adminTools">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><rect x="3.8" y="8.2" width="16.4" height="11.6" rx="1.8"/></g><path class="i1" d="M9 7V5.600a1.300 1.300 0 0 1 1.300-1.300h3.400A1.300 1.300 0 0 1 15 5.600V7"/></svg>
     <span>Tools</span>
   </button>
   <button class="bn-btn" type="button" id="bnSettings" data-v="settings">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.2" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+    <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><g class="i2"><path d="M5 19.300c0-3.500 3.100-5.700 7-5.700s7 2.200 7 5.700a.9.9 0 0 1-.9.900H5.900a.9.9 0 0 1-.9-.9z"/></g><circle cx="12" cy="7.4" r="3"/></svg>
     <span>Profile</span>
   </button>
 </nav>
@@ -3599,7 +3632,7 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
 <div id="nxAddSheet" class="nx-addsheet nx" style="display:none" role="dialog" aria-modal="true" aria-labelledby="nxAddTitle">
   <div class="nx-addcard">
     <div class="nx-grab"></div>
-    <div class="nx-shtop"><span class="nx-k" id="nxAddTitle">Add to your schedule</span><button class="nx-shb" type="button" data-nx-add-close aria-label="Close"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="nx-shtop"><span class="nx-k" id="nxAddTitle">Add to your schedule</span><button class="nx-shb" type="button" data-nx-add-close aria-label="Close"><svg class="icn nx-i" viewBox="0 0 24 24" aria-hidden="true"><path class="il" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="nx-days nx-adddays" id="nxAddDays" role="group" aria-label="Day to add to"></div>
     <div class="nx-addg" id="nxAddGrid"></div>
   </div>
@@ -3768,9 +3801,9 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
 <div id="floorSheet" class="floor-sheet" style="display:none" role="dialog" aria-label="Floor plan">
   <div class="fp-head">
     <div class="fp-titles"><div class="fp-title" id="fpTitle">Floor plan</div><div class="fp-sub" id="fpSub"></div></div>
-    <button class="fp-btn" type="button" data-fp-zoom="-1" aria-label="Zoom out">&minus;</button>
-    <button class="fp-btn" type="button" data-fp-zoom="1" aria-label="Zoom in">+</button>
-    <button class="fp-btn fp-close" type="button" id="fpClose" aria-label="Close">&times;</button>
+    <button class="fp-btn" type="button" data-fp-zoom="-1" aria-label="Zoom out"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path class="il" d="M5 12h14"/></svg></button>
+    <button class="fp-btn" type="button" data-fp-zoom="1" aria-label="Zoom in"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path class="il" d="M12 5v14M5 12h14"/></svg></button>
+    <button class="fp-btn fp-close" type="button" id="fpClose" aria-label="Close"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path class="il" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="fp-halls" id="fpHalls"></div>
   <div class="fp-scroll" id="fpScroll"></div>
@@ -3959,6 +3992,48 @@ try {
 </script>
 
 <script>
+// ── ICONS (v271): two-tone solid, one set for the phone app and the Bullpen.
+// <g class="i2"> is the soft body; plain shapes and .i1 lines are the
+// full-strength detail; .il is a plain line glyph. Styles: the ICONS block.
+const ICN = {
+  home: '<g class="i2"><path d="M12 4 4.2 10.3v8.9a1 1 0 0 0 1 1h13.6a1 1 0 0 0 1-1v-8.900z"/></g><path class="i1" d="M9.7 16.300h4.600"/>',
+  homed: '<g class="i2"><path d="M12 4 4.2 10.3v8.9a1 1 0 0 0 1 1h13.6a1 1 0 0 0 1-1v-8.900z"/></g><path d="M10.4 20.2v-4.300a1.600 1.600 0 0 1 3.200 0v4.300z"/>',
+  cal: '<g class="i2"><rect x="4" y="5.6" width="16" height="14.6" rx="2"/></g><path class="i1" d="M8.3 3.400v3.800M15.700 3.400v3.800"/>',
+  booth: '<g class="i2"><path d="M12 4.400 20 10v2.200a.6.6 0 0 1-.6.600H4.600a.6.6 0 0 1-.6-.6V10z"/></g><path class="i1" d="M6.200 14.300v5.700M17.800 14.300v5.700"/>',
+  up: '<g class="i2"><circle cx="12" cy="12" r="8.2"/></g><path class="i1" d="M12 16.200V8.400M8.700 11.500 12 8.200l3.300 3.300"/>',
+  dl: '<g class="i2"><circle cx="12" cy="12" r="8.2"/></g><path class="i1" d="M12 7.800v7.800M8.700 12.500 12 15.800l3.300-3.300"/>',
+  brief: '<g class="i2"><rect x="3.8" y="8.2" width="16.4" height="11.6" rx="1.8"/></g><path class="i1" d="M9 7V5.600a1.300 1.300 0 0 1 1.300-1.300h3.400A1.300 1.300 0 0 1 15 5.600V7"/>',
+  user: '<g class="i2"><path d="M5 19.300c0-3.500 3.100-5.700 7-5.700s7 2.200 7 5.700a.9.9 0 0 1-.9.900H5.900a.9.9 0 0 1-.9-.9z"/></g><circle cx="12" cy="7.4" r="3"/>',
+  users: '<g class="i2"><circle cx="17" cy="8.6" r="2.2"/><path d="M14 19.300c0-2.900 1.300-4.900 3.300-4.900 2 0 3.400 1.800 3.400 4.200a.8.8 0 0 1-.8.800z"/><path d="M3.300 19.300c0-3.200 2.600-5.300 5.700-5.300s5.700 2.100 5.700 5.300a.9.9 0 0 1-.9.900H4.200a.9.9 0 0 1-.9-.9z"/></g><circle cx="9" cy="7.8" r="2.7"/>',
+  vid: '<g class="i2"><rect x="3.2" y="7" width="11.8" height="10" rx="1.8"/></g><path d="M17.600 10.900 20.400 9v6l-2.800-1.900z"/>',
+  pin: '<g class="i2"><path d="M12 20.400c-3.500-3.200-6-6.300-6-9.700a6 6 0 0 1 12 0c0 3.400-2.500 6.500-6 9.700z"/></g><circle cx="12" cy="10.6" r="1.6"/>',
+  note: '<g class="i2"><path d="M15.200 5 19 8.800 10.600 17.200 6.800 13.400z"/></g><path d="M5.600 16 4.500 19.500 8 18.400z"/>',
+  clock: '<g class="i2"><circle cx="12" cy="12" r="8.2"/></g><path class="i1" d="M12 7.900V12l2.700 1.700"/>',
+  alert: '<g class="i2"><circle cx="12" cy="12" r="8.2"/></g><path class="i1" d="M12 7.700v4.600M12 16v.1"/>',
+  shirt: '<g class="i2"><path d="M9 4.300 4.200 6.600l1.500 3.600 2.100-.8v9.900a.9.9 0 0 0 .9.900h6.600a.9.9 0 0 0 .9-.9V9.400l2.100.8 1.500-3.600L15 4.300a3.100 3.100 0 0 1-6 0z"/></g><path class="i1" d="M9.300 4.600a2.900 2.900 0 0 0 5.400 0"/>',
+  lock: '<g class="i2"><rect x="5.4" y="11" width="13.2" height="9.2" rx="1.8"/></g><path class="i1" d="M8.500 10V8a3.500 3.500 0 0 1 7 0v2"/>',
+  meal: '<g class="i2"><path d="M16.900 4.200c-1.900 1.400-2.900 3.900-2.900 7.200h2.900z"/><path class="i1" d="M16.900 11.400v8.600"/></g><path class="i1" d="M7.400 3.900V20M4.900 3.900v4a2.500 2.500 0 0 0 5 0v-4"/>',
+  cap: '<g class="i2"><path d="M12 5.200 20.600 9.400 12 13.600 3.400 9.400z"/></g><path class="i1" d="M7 13.600v2.900c1.400 1.200 3.100 1.800 5 1.800s3.600-.6 5-1.800v-2.900"/>',
+  share: '<g class="i2"><path d="M20.200 3.800 3.800 10.400l6.400 3.400 3.400 6.400z"/></g><path class="i1" d="M10.700 13.300 14.600 9.400"/>',
+  folder: '<g class="i2"><path d="M3.900 7.300a1.400 1.400 0 0 1 1.400-1.400h3.600l1.900 2h7.900a1.400 1.400 0 0 1 1.400 1.400v8.600a1.400 1.400 0 0 1-1.400 1.400H5.300a1.400 1.400 0 0 1-1.400-1.400z"/></g><path class="i1" d="M7.400 15.400h4.200"/>',
+  ext: '<g class="i2"><rect x="4" y="7.4" width="12.6" height="12.6" rx="2"/></g><path class="i1" d="M11.600 12.400 19.800 4.200M14.600 4.200h5.200v5.200"/>',
+  screen: '<g class="i2"><rect x="3.8" y="6.2" width="16.400" height="9.200" rx="1.4"/><path class="i1" d="M8.400 20.200 12 16.600l3.600 3.600"/></g><path class="i1" d="M3 4.300h18"/>',
+  camera: '<g class="i2"><path d="M4.700 8.400h2.500l1.500-2.300a.6.6 0 0 1 .5-.3h5.600a.6.6 0 0 1 .5.300l1.500 2.300h2.500a.9.9 0 0 1 .9.900v9.200a.9.9 0 0 1-.9.900H4.700a.9.9 0 0 1-.9-.9V9.300a.9.9 0 0 1 .9-.9z"/></g><circle cx="12" cy="13.6" r="2.5"/>',
+  gear: '<g class="i2"><circle cx="12" cy="12" r="5.6"/><path class="it" d="M12 12V4.900M12 12l6.150-3.550M12 12l6.150 3.550M12 12v7.100M12 12l-6.150 3.550M12 12l-6.150-3.550"/></g><circle cx="12" cy="12" r="1.5"/>',
+  search: '<g class="i2"><circle cx="10.6" cy="10.6" r="6.6"/></g><path class="i1" d="M16.700 16.700 20 20"/>',
+  tap: '<g class="i2"><path class="it" style="stroke-width:3" d="M10.700 6.800v8"/><path d="M9.200 12.800h6.200a3 3 0 0 1 3 3v.6a4 4 0 0 1-4 4h-2.300a4 4 0 0 1-3.200-1.600l-2.900-3.900a1.200 1.200 0 0 1 1.800-1.500l1.400 1.300z"/></g><path class="i1" d="M7.200 4.200a4.600 4.600 0 0 1 7 0"/>',
+  play: '<path d="M8.400 6.200v11.600L17.800 12z"/>',
+  more: '<circle cx="5.4" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="18.600" cy="12" r="1.1"/>',
+  check: '<path class="il" d="M5 12.5l4.5 4.5L19 7.5"/>',
+  chevr: '<path class="il" d="M9 6l6 6-6 6"/>',
+  back: '<path class="il" d="M15 6l-6 6 6 6"/>',
+  chev: '<path class="il" d="M6 9l6 6 6-6"/>',
+  plus: '<path class="il" d="M12 5v14M5 12h14"/>',
+  minus: '<path class="il" d="M5 12h14"/>',
+  x: '<path class="il" d="M6 6l12 12M18 6L6 18"/>'
+};
+const ICN_LN = { check: 1, chevr: 1, back: 1, chev: 1, plus: 1, minus: 1, x: 1 };   // plain line glyphs
+function icn(n, cls) { return `<svg class="icn${ICN_LN[n] ? " ln" : ""}${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${ICN[n] || ""}</svg>`; }
 const LPGAS_BOOTHS = [
   {n:"1075 Consulting LLC",b:"351"},
   {n:"A.R.M. Solutions",b:"402"},
@@ -6451,7 +6526,7 @@ function showDayLabel(code, d) {
   const dt = new Date(y, m - 1, dd);
   return "Day " + d + ": " + dt.toLocaleDateString("en-US", { weekday: "long" }) + ", " + fmtMonthDay(dt);
 }
-const SESS_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"></path><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path><path d="M7 21l5-5 5 5"></path></svg>`;
+const SESS_ICON = icn("screen", "s18");
 
 // ── CLOUD SCHEDULE SYNC (Phase 1b) ──────────────────────────────────────
 // Each signed-in user pushes a normalized snapshot of their agenda to
@@ -8109,10 +8184,10 @@ function uploadCtlHtml(c, s) {
   if (msChecking === c.i)
     return `<button class="upload-btn busy checking" type="button"><span class="up-spin"></span>Checking Microsoft…</button>`;
   if (msReadyFor === c.i)
-    return `<button class="upload-btn ready" type="button" data-upv="${c.i}"><svg width="12" height="14" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25V6"/><path d="M4 13l8-8 8 8"/></svg>Pick video</button>`;
+    return `<button class="upload-btn ready" type="button" data-upv="${c.i}">${icn("up")}Pick video</button>`;
   const resume = !!upPending()[upResumeKey(c)];
   const up = `<button class="upload-btn${resume ? " ready" : ""}" type="button" data-upv="${c.i}" title="${resume ? "Pick the same video and it picks up where it stopped" : "Send this booth's video to the show folder"}">
-      <svg width="12" height="14" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25V6"/><path d="M4 13l8-8 8 8"/></svg>${resume ? "Resume upload" : s.vlink ? "More" : "Upload video"}</button>`;
+      ${icn("up")}${resume ? "Resume upload" : s.vlink ? "More" : "Upload video"}</button>`;
   const nClips = (s.vclips && s.vclips.length) || (s.vlink ? 1 : 0);
   const view = s.vlink
     ? `<a class="upload-btn done" href="${esc(s.vlink)}" target="_blank" rel="noopener" title="${esc(s.vfile || "Open the uploaded file")}">Uploaded${nClips > 1 ? " (" + nClips + ")" : ""}</a>`
@@ -8458,17 +8533,16 @@ function homeEventCode() {
   return (sel && showsForBrand(homeBrandFilter).includes(sel)) ? sel : bullpenDefaultShow(homeBrandFilter);
 }
 // Event tabs under the brand row, calendar order; past events fold away.
-// Small inline icons for the redesigned Bullpen (stroke follows text color).
-const HB_SVG = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const HB_CHEV   = HB_SVG('<path d="M6 9l6 6 6-6"/>');
-const HB_CHEVR  = HB_SVG('<path d="M9 6l6 6-6 6"/>');
-const HB_CHECK  = HB_SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
-const HB_CLOCK  = HB_SVG('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
-const HB_FOLDER = HB_SVG('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>');
-const HB_EXT    = '<svg class="sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-const HB_VIDEO  = HB_SVG('<rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l7-4v11l-7-4z"/>');
-const HB_PLAY   = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>';
-const HB_MORE   = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+// Small inline icons for the Bullpen, from the shared ICN set.
+const HB_CHEV   = icn("chev");
+const HB_CHEVR  = icn("chevr");
+const HB_CHECK  = icn("check");
+const HB_CLOCK  = icn("clock");
+const HB_FOLDER = icn("folder");
+const HB_EXT    = icn("ext", "sm");
+const HB_VIDEO  = icn("vid");
+const HB_PLAY   = icn("play");
+const HB_MORE   = icn("more");
 // The show switcher in the toolbar: the current show on the button, every
 // show for the brand in its menu (calendar order; past shows fold away).
 let _hbShowMenuOpen = false;       // keep the menu open across the "Past shows" redraw
@@ -9029,7 +9103,7 @@ function buildHomePhotosView() {
   return html + `<div class="hp-grid">${shown.map(p => {
     const open = p.webUrl ? `href="${esc(p.webUrl)}" target="_blank" rel="noopener"` : "";
     return `<div class="hp-card">
-      <a class="hp-thumb" ${open}>${p.thumb ? `<img src="${esc(p.thumb)}" alt="">` : p.video ? `<span class="hp-noimg hp-vid">&#9654;</span>` : `<span class="hp-noimg">${PH_CAMERA}</span>`}</a>
+      <a class="hp-thumb" ${open}>${p.thumb ? `<img src="${esc(p.thumb)}" alt="">` : p.video ? `<span class="hp-noimg hp-vid">${icn("play")}</span>` : `<span class="hp-noimg">${PH_CAMERA}</span>`}</a>
       <div class="hp-body">
         <div class="hp-cap-row">
           <div class="hp-cap${p.caption ? "" : " none"}${homePhotoOpen.has(p.id) ? " open" : ""}"${String(p.caption || "").length > 140 ? ` data-hp-more="${esc(p.id)}" title="Click to show all"` : ""}>${esc(p.caption || "No caption")}</div>
@@ -9466,7 +9540,7 @@ function itemNotesHtml(kind, x) {
   return `<button class="notes-toggle${notes.trim() ? " has" : ""}" type="button" data-item-notes="${esc(k)}">
         <span class="nt-lbl">${notes.trim() ? "My notes" : "Add notes"}</span>
         <span class="nt-prev">${esc(prev)}</span>
-        <span class="nt-chev${open ? " open" : ""}"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span class="nt-chev${open ? " open" : ""}">${nxi("chev")}</span>
       </button>
       <div class="notes-content${open ? " open" : ""}">
         <textarea class="nf item-nf" data-ik="${esc(k)}" placeholder="What was discussed, follow-ups, impressions…">${esc(notes)}</textarea>
@@ -9535,7 +9609,7 @@ function buildCard(c, state) {
           <button class="status-btn s-unk${status==="unknown"?" active":""}" data-si="${c.i}" data-sval="unknown">Unsure</button>
         </div>` : ""}
         ${myNotesAutoShare() ? `<button class="video-btn${s.video?" on":""}" data-video="${c.i}" title="Flag this booth's video for the bullpen">
-          <svg width="14" height="11" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="14" height="14" rx="2.5"/><path d="M23 4l-8 5 8 5z" fill="currentColor" stroke="none"/></svg>
+          ${icn("vid")}
           Video</button>` : ""}
         ${uploadCtlHtml(c, s)}
         ${salesView ? `<button class="visit-btn${visited ? " on" : ""}" type="button" data-visit="${c.i}"><span class="dot"></span>${visited ? "Visited" : "Mark visited"}</button>` : ""}
@@ -9547,7 +9621,7 @@ function buildCard(c, state) {
       <button class="notes-toggle${noteText ? " has" : ""}" type="button" data-notes="${c.i}">
         <span class="nt-lbl">${noteText ? "Notes" : "Add notes"}</span>
         <span class="nt-prev">${esc(notePrev)}</span>
-        <span class="nt-chev${nOpen ? " open" : ""}"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span class="nt-chev${nOpen ? " open" : ""}">${nxi("chev")}</span>
       </button>
       <div class="notes-content${nOpen ? " open" : ""}" id="${npId}">
         <div class="note-group">
@@ -9615,29 +9689,7 @@ document.addEventListener("input", e => { if (e.target && e.target.matches && e.
 var nxStop = null;        // the stop page on screen: {k:"b",i,slot} | {k:"meal"|"off"|"sess",id}
 var nxStopY = 0;          // where the list was scrolled when the stop opened
 var nxMineDef = {};       // show code -> true once Booths has defaulted to My accounts
-var NX_P = {
-  chevr: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>',
-  pin: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
-  vid: '<rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l7-4v11l-7-4z"/>',
-  up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
-  note: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
-  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  cal: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
-  qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.500M12 16.400v.100"/>',
-  shirt: '<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/>',
-  booth: '<path d="M3 21V8l9-5 9 5v13"/><path d="M3 21h18M9 21v-6h6v6"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
-  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300c2.100.8 3.500 2.800 3.500 5.700"/>',
-  dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
-  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-  meal: '<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>',
-  brief: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 13h18"/>',
-  cap: '<path d="M2 9.5L12 5l10 4.500L12 14z"/><path d="M6 11.5V16c1.600 1.400 3.700 2 6 2s4.400-.6 6-2v-4.500"/>',
-  share: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 2.500 15.300 0 18M12 3c-2.500 2.700-2.500 15.300 0 18"/>'
-};
-function nxi(n, cls) { return `<svg class="nx-i${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${NX_P[n] || ""}</svg>`; }
+function nxi(n, cls) { return icn(n, "nx-i" + (cls ? " " + cls : "")); }
 function nxSales() { return !myNotesAutoShare(); }
 // "2:15 PM" -> rail parts and AP text ("2:15 p.m.", "10 a.m.", "noon", "midnight").
 function nxT(t) {
@@ -10642,7 +10694,7 @@ function buildHomeTestView() {
       const open = r.url ? `href="${esc(r.url)}" target="_blank" rel="noopener"` : "";
       const secs = r.ms ? Math.max(1, Math.round(r.ms / 1000)) : 0;
       return `<div class="hp-card">
-        <a class="hp-thumb" ${open}>${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : r.type === "video" ? `<span class="hp-noimg hp-vid">&#9654;</span>` : `<span class="hp-noimg">${PH_CAMERA}</span>`}</a>
+        <a class="hp-thumb" ${open}>${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : r.type === "video" ? `<span class="hp-noimg hp-vid">${icn("play")}</span>` : `<span class="hp-noimg">${PH_CAMERA}</span>`}</a>
         <div class="hp-body">
           <div class="hp-cap-row"><div class="hp-cap" style="overflow-wrap:anywhere">${esc(r.name || "Test file")}</div></div>
           <div class="hp-meta"${r.ok ? "" : ' style="color:#B3261E"'}>${r.ok ? "Arrived" : "Failed: " + esc(r.err || "no reason given")}</div>
@@ -10671,7 +10723,7 @@ function homeTestBlock() {
     : rows.length + " test" + (rows.length === 1 ? "" : "s") + ", " + ok + " arrived" + (bad ? ", " + bad + " failed" : "") + (last && last.ts ? ", last one " + fmtAgo(last.ts) : "");
   return `<div class="hb-k next">Upload tests</div>
     <div class="hb-test" data-home-test role="button" tabindex="0">
-      <span class="hb-test-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+      <span class="hb-test-ic">${icn("up")}</span>
       <div class="hb-test-b"><b>Test uploads</b>
         <p>${esc(line)}${last ? ` <span class="hb-chip${last.ok ? "" : " warn"}">${last.ok ? "Last test arrived" : "Last test failed"}</span>` : ""}</p>
         <p>Only the desk name Test sees this. To run one, open the phone app as an admin: Tools, then Upload test.</p></div>
@@ -11140,7 +11192,7 @@ function sessionCardHtml(x, own) {
       ${own ? `<button class="notes-toggle${notes.trim() ? " has" : ""}" type="button" data-sess-notes="${esc(x.id)}">
         <span class="nt-lbl">${notes.trim() ? "Notes" : "Add notes"}</span>
         <span class="nt-prev">${esc(prev)}</span>
-        <span class="nt-chev${open ? " open" : ""}"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span class="nt-chev${open ? " open" : ""}">${nxi("chev")}</span>
       </button>
       <div class="notes-content${open ? " open" : ""}">
         <textarea class="nf sess-nf" data-sid="${esc(x.id)}" placeholder="Takeaways, quotes, follow-ups…">${esc(notes)}</textarea>
@@ -11178,10 +11230,7 @@ function roCardHtml(it) {
   }
   return `<div class="meal-card offsite ro">
     <div class="meal-card-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"></path>
-        <circle cx="12" cy="10" r="3"></circle>
-      </svg>
+      ${icn("pin", "s18")}
     </div>
     <div class="meal-card-body">
       <div class="meal-card-title">${esc(it.title || "Off-Site Meeting")}</div>
@@ -11338,7 +11387,7 @@ function buildSchedTitle() {
   const others = Object.values(teamSchedules).filter(s => s.uid !== mine).length;
   const title = `<button class="sched-title" type="button" data-sched-who>
     <span class="st-name">${esc(schedOwnerLabel())}</span>
-    <span class="st-chev"><svg class="nx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    <span class="st-chev">${nxi("chev")}</span>
     ${others ? `<span class="st-count">${others + 1} on the team</span>` : ""}
   </button>`;
   if (!others) return title;
@@ -12666,7 +12715,7 @@ document.getElementById("mediaBtn").addEventListener("click", () => {
 // no SharePoint upload page anymore. Editorial/Digital and Events send booth
 // VIDEOS from each flagged booth's Upload button, so their picker takes
 // photos only; Sales use this tab for videos too.
-const PH_CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg>';
+const PH_CAMERA = icn("camera");
 let photoQueue = [];               // { id, file, url, caption, state: ready|up|done|err, pct }
 let photoUploading = false;
 function msHasLogin() { return !!msAccount() || Object.keys(localStorage).some(k => k.indexOf("msal.") === 0); }
@@ -12741,12 +12790,12 @@ function renderPhotosView() {
     const locked = photoLocked(p);
     return `<div class="ph-row" data-ph-row="${p.id}">
       ${p.thumb ? `<img class="ph-thumb" data-ph-img="${p.id}" src="${p.thumb}" alt="">`
-        : p.isImg ? `<div class="ph-thumb" data-ph-img="${p.id}"></div>` : `<div class="ph-thumb ph-thumb-vid">&#9654;</div>`}
+        : p.isImg ? `<div class="ph-thumb" data-ph-img="${p.id}"></div>` : `<div class="ph-thumb ph-thumb-vid">${icn("play")}</div>`}
       <div class="ph-row-main">
         <textarea class="ph-cap" data-ph-cap="${p.id}" rows="2" placeholder="${p.isImg ? (edit ? "Caption for the bullpen, e.g. Rinnai front display" : "Caption, e.g. Rinnai front display") : "What is it? e.g. Day 2 recap"}" maxlength="2200" autocomplete="off"${locked ? " disabled" : ""}>${esc(p.caption)}</textarea>
         <div class="ph-status-slot">${photoStatusHtml(p)}</div>
       </div>
-      <button class="ph-del" type="button" data-ph-del="${p.id}" aria-label="Remove"${locked ? ' style="display:none"' : ""}>&#10005;</button>
+      <button class="ph-del" type="button" data-ph-del="${p.id}" aria-label="Remove"${locked ? ' style="display:none"' : ""}>${icn("x")}</button>
     </div>`;
   }).join("");
   const queue = photoQueue.length ? `<div class="ph-card ph-queue">
@@ -13205,9 +13254,9 @@ function showShortLabelOf(code) {
 }
 // Venue (tap for directions) and the day's attire, under the Schedule day
 // tabs, for shows whose EVENTS entry has `venue` and/or `attire`.
-const PIN_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
-const CLOCK_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>`;
-const SHIRT_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>`;
+const PIN_ICON = icn("pin");
+const CLOCK_ICON = icn("clock");
+const SHIRT_ICON = icn("shirt");
 const PIN_TINY = PIN_ICON.replace('width="16" height="16"', 'width="11" height="11"').replace('stroke-width="2"', 'stroke-width="2.6"');
 // Floor plan link for a booth on shows with a `boothMap` template. Multi-booth
 // companies ("1182 / 6052D") open on their first booth; the floor plan's
@@ -13383,7 +13432,7 @@ function fpSvg(h) {
   const labels = FP_TEXT ? (h.labels || []).map(([t, x, y]) => `<text class="fp-label" x="${X(x)}" y="${Y(y)}">${esc(t)}</text>`).join("") : "";
   return `<svg id="fpSvg" viewBox="0 0 ${W} ${H}" width="${Math.round(W * fp.scale)}" height="${Math.round(H * fp.scale)}" xmlns="http://www.w3.org/2000/svg"${fpFarClass()}>${fpGlyphDefs()}${shapes}<g class="fp-nums">${nums}</g><g class="fp-nums-big">${big}</g><g class="fp-labels">${labels}</g></svg>`;
 }
-const FP_HINT = `<span class="fp-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7l-2.6-4a1.5 1.5 0 0 1 2.5-1.7L9 15"/></svg>Tap any booth to see who's there</span>`;
+const FP_HINT = `<span class="fp-hint">${icn("tap")}Tap any booth to see who's there</span>`;
 function fpFootHtml() {
   const oursKey = fp.ours && fp.ours.size ? `<span class="fp-legend"><i class="ours"></i>Our booth (${esc([...fp.ours].join(", "))})</span>` : "";
   if (!fp.sel.length) return (fp.mine.size || oursKey)
@@ -14025,7 +14074,7 @@ async function openGuideSheet() {
     <div class="guide-install">
       <div class="guide-qr-lg" id="gqrInstall"></div>
       <div class="guide-url">${esc(GUIDE_APP_URL)}</div>
-      <div class="guide-note" style="margin:8px 0 0">One code for every rep and every brand. Scan, install (iPhone: Share, then Add to Home Screen; Android: menu, then Install app), then <strong>Create account</strong> and pick your brand and team. Covering more than one brand? Profile &rarr; Brands.</div>
+      <div class="guide-note" style="margin:8px 0 0">One code for every rep and every brand. Scan, install (iPhone: Share, then Add to Home Screen; Android: menu, then Install app), then <strong>Create account</strong> and pick your brand and team. Covering more than one brand? Go to Profile, then Brands.</div>
     </div>
     <div class="guide-section-title">Bullpen (laptops)</div>
     <div class="guide-note" style="margin:0 0 8px">Same address in a browser, then <strong>Enter the Bullpen</strong>. It asks for the shared passcode, then who's working the desk.</div>
@@ -14565,7 +14614,7 @@ function acctPersonHtml(a) {
   const d = acctDept(a), t = acctTeam(a);
   const ms = a.msConnected ? "Connected" : d === "edit" ? "Not connected yet" : "Only needed for photo uploads";
   const joined = acctDate(a.createdAt), edited = acctDate(a.editedAt);
-  return `<button class="acct-back" type="button" data-acct-back>‹ All accounts</button>
+  return `<button class="acct-back" type="button" data-acct-back>${icn("back")}All accounts</button>
     <div class="pf-head acct-head">
       <div class="pf-avatar">${esc(initialsOf(a.name || a.email))}</div>
       <div class="pf-who">
@@ -14594,7 +14643,7 @@ function acctEditHtml(a) {
   const locked = !!DEPT_OVERRIDES[a.uid];
   const first = acctFirst(a);
   const opt = (v, title, sub) => `<label class="pf-opt${locked ? " locked" : ""}"><input type="radio" name="acctTeam" value="${v}"${d.dept === v ? " checked" : ""}${locked ? " disabled" : ""}><span><strong>${title}</strong><small>${sub}</small></span></label>`;
-  return `<button class="acct-back" type="button" data-acct-cancel>‹ Back</button>
+  return `<button class="acct-back" type="button" data-acct-cancel>${icn("back")}Back</button>
     <div class="settings-title">Change ${esc(first)}'s team or brands</div>
     <div class="pf-label acct-first-label">Team</div>
     <div class="pf-opts">
@@ -14627,7 +14676,7 @@ function acctReviewHtml(a) {
     if (added.length) effects.push(`${first} will see ${names(added)} shows.`);
     if (removed.length) effects.push(`${first} stops seeing ${names(removed)} shows. Nothing of theirs is deleted.`);
   }
-  return `<button class="acct-back" type="button" data-acct-back-edit>‹ Back</button>
+  return `<button class="acct-back" type="button" data-acct-back-edit>${icn("back")}Back</button>
     <div class="settings-title">Confirm changes for ${esc(a.name || first)}</div>
     <div class="acct-review">${lines.join("")}</div>
     <ul class="acct-effects">${effects.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
@@ -14934,7 +14983,7 @@ function renderShowSheet() {
   };
   const onHome = document.body.classList.contains("ah-mode");
   let h = isMaster() ? `<div class="show-group"><button class="show-row home${onHome ? " current" : ""}" type="button" data-pick-home>
-        <span class="show-row-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+        <span class="show-row-dot">${icn("homed")}</span>
         <span class="show-row-name">Home</span>
         <span class="show-row-status">All shows and admin tools</span>
       </button></div>` : "", past = [];
