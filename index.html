@@ -2845,6 +2845,30 @@ html:not([data-btn="a"]) body.has-nav .bn-btn:not(.bn-add) { background: var(--b
 body.has-nav .bn-btn.active { color: var(--blue); background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16); }
 html:not([data-btn="a"]) body.has-nav .bn-btn.active:not(.bn-add) { background: var(--bar-frost), linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34)); }
+/* The selector (v269, Nate, Dec. 29, 2026): the current tab's glass bubble is
+   one object that belongs to the bar. It glides to the tab that is tapped,
+   lifts and follows a finger dragged along the bar, and settles on the tab
+   under the finger when it lifts. It is drawn only once the script has
+   placed it (.sel-on); until then, and in button style A, the current tab
+   draws its own bubble as before. It moves by transform alone, so nothing
+   is laid out again while it travels. Under Reduce Motion the app-wide rule
+   takes the glide away and it simply appears on the new tab. */
+.bn-sel { display: none; }
+html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-sel { display: block; position: absolute; left: 0; top: 5px; width: var(--sel-w, 74px); height: calc(100% - 10px); border-radius: 27px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.34));
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.5), 0 3px 10px rgba(21,24,29,0.16);
+  transform: translate3d(var(--sel-x, 0px), 0, 0) scale(var(--sel-s, 1)); }
+html:not([data-btn="a"]) body.has-nav #bottomNav.sel-live .bn-sel { transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease; }
+html:not([data-btn="a"]) body.has-nav #bottomNav.sel-on .bn-btn.active:not(.bn-add) { background: var(--bar-frost); box-shadow: none; }
+/* while a finger has it: a touch larger with a deeper shadow, close behind
+   the finger, and the tab it is over takes the brand color */
+html:not([data-btn="a"]) body.has-nav #bottomNav.sel-drag .bn-sel { --sel-s: 1.07; transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.2s ease;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.55), 0 8px 20px rgba(21,24,29,0.24); }
+#bottomNav.sel-drag .bn-btn:active { opacity: 1; }
+#bottomNav.sel-drag .bn-btn.active:not(.bn-hot) { color: var(--ink); }
+#bottomNav.sel-drag .bn-btn.bn-hot { color: var(--blue); }
+/* a sideways drag on the bar is the selector's; an up-and-down one still scrolls the page */
+body.has-nav .bottom-nav { touch-action: pan-y; }
 body.has-nav .bn-add { flex: 0 0 60px; padding: 0; }
 body.has-nav .bn-add .bn-add-i { width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 10px rgba(21,24,29,0.22); }
@@ -3536,6 +3560,7 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
 <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none">
 <input type="file" id="testFileInput" multiple style="display:none">
 <nav class="bottom-nav" id="bottomNav" style="display:none">
+  <span class="bn-sel" id="bnSel" aria-hidden="true"></span>
   <button class="bn-btn active" type="button" data-v="today">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>
     <span>Today</span>
@@ -3626,7 +3651,7 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide · v268</div>
+      <div class="pf-ver">NCM Events Guide · v269</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -10875,6 +10900,7 @@ function render() {
   // focusout, which left the bottom bar hidden; recheck once it's done.
   queueMicrotask(releaseKbIfNoField);
   queueMicrotask(fitOpenNotes);
+  navSelQueue();                                   // the bar's selector follows whatever this draw leaves current
   if (_prePending) setTimeout(flushPreload, 0);   // a schedule update waiting on a form or upload
   if (resetList.length) applyResets();             // a cleanup for the show just switched to
   // Always first: the Settings card is a real DOM node living in #content
@@ -12203,24 +12229,114 @@ function startFresh() {
   scrollAppTo(0);
 }
 // Bottom nav: every button is a tab (Schedule, Booths, Photos, Profile).
+// Go to a screen in the bottom bar, coming back to where that screen was last
+// scrolled. dir (1 or -1) slides it in from that side, for a swipe or a drag
+// of the selector; a tap passes none and gets the plain fade.
+function nxTab(v, dir) {
+  tabScroll[activeView] = nxStop ? nxStopY : window.scrollY;
+  setBottomTab(v);
+  if (dir) nxSlide(dir);
+  render();
+  scrollAppTo(tabScroll[v] || 0);
+}
+var _navDragAt = 0;   // when a drag of the selector last ended: a tap that some phones add after it is dropped
 document.getElementById("bottomNav").addEventListener("click", e => {
   const tab = e.target.closest("[data-v]");
   if (tab) {
+    if (performance.now() - _navDragAt < 350) return;
     const v = tab.dataset.v;
     if (v === activeView && !nxStop && !nxTestOpen) { scrollAppTo(0, true); return; }
-    tabScroll[activeView] = nxStop ? nxStopY : window.scrollY;
-    setBottomTab(v);
-    render();
-    scrollAppTo(tabScroll[v] || 0);
+    nxTab(v, 0);
     return;
   }
 });
+
+// ── The bar's selector (v269) ──
+// One glass bubble that sits under the current tab (see .bn-sel in the
+// stylesheet). navSelSync() puts it there. It runs after every change of tab
+// and every redraw, one frame later so it reads the bar as it ends up, and it
+// does nothing when the bar is hidden or the screen in view is not in the bar.
+function nxBarTabs() { return [...document.querySelectorAll("#bottomNav .bn-btn[data-v]")].filter(b => b.offsetWidth > 0); }
+var _navSelRaf = 0, _navSelT = 0;
+function navSelQueue() {
+  if (!_navSelRaf) _navSelRaf = requestAnimationFrame(() => { _navSelRaf = 0; navSelSync(); });
+  clearTimeout(_navSelT); _navSelT = setTimeout(navSelSync, 160);   // in case the phone is holding frames back; a second call changes nothing
+}
+function navSelSync(jump) {
+  const nav = document.getElementById("bottomNav"), sel = document.getElementById("bnSel");
+  if (!nav || !sel || !nav.offsetWidth || nav.classList.contains("sel-drag")) return;
+  const on = nav.querySelector(".bn-btn.active[data-v]");
+  if (!on || !on.offsetWidth) { nav.classList.remove("sel-on", "sel-live"); return; }   // Profile and the like: no tab of the bar is current
+  const x = on.offsetLeft + "px", w = on.offsetWidth + "px", shown = nav.classList.contains("sel-on");
+  if (shown && sel.style.getPropertyValue("--sel-x") === x && sel.style.getPropertyValue("--sel-w") === w) return;
+  // It glides only from one tab to another of the same bar. Appearing, a
+  // turned phone and a bar whose tabs changed size all place it at once.
+  if (jump || !shown || sel.style.getPropertyValue("--sel-w") !== w) nav.classList.remove("sel-live");
+  sel.style.setProperty("--sel-x", x); sel.style.setProperty("--sel-w", w);
+  nav.classList.add("sel-on");
+  if (!nav.classList.contains("sel-live")) { void sel.offsetWidth; nav.classList.add("sel-live"); }
+}
+window.addEventListener("resize", () => navSelSync(true));
+// Dragging it: a finger that moves sideways along the bar picks the bubble
+// up. It follows the finger, the tab it is over lights up, and lifting the
+// finger goes to that tab (the add button is not a place to land: the nearest
+// tab takes it). A finger that does not move sideways is an ordinary tap, and
+// one that moves up or down scrolls the page as before.
+(() => {
+  const nav = document.getElementById("bottomNav"), sel = document.getElementById("bnSel");
+  if (!nav || !sel) return;
+  let g = null;
+  const hot = b => { if (g.hot === b) return; if (g.hot) g.hot.classList.remove("bn-hot"); g.hot = b; if (b) b.classList.add("bn-hot"); };
+  const place = x => {
+    const w = sel.offsetWidth, cx = x - g.left;
+    sel.style.setProperty("--sel-x", Math.max(5, Math.min(g.width - 5 - w, cx - w / 2)) + "px");
+    let best = null, bd = 1e9;
+    for (const b of g.tabs) { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - cx); if (d < bd) { bd = d; best = b; } }
+    hot(best);
+  };
+  const drop = () => { if (g && g.hot) g.hot.classList.remove("bn-hot"); nav.classList.remove("sel-drag"); g = null; };
+  nav.addEventListener("touchstart", e => {
+    if (g && g.on) drop();
+    g = null;
+    if (e.touches.length !== 1 || !nav.classList.contains("sel-on")) return;
+    g = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, hot: null };
+  }, { passive: true });
+  nav.addEventListener("touchmove", e => {
+    if (!g) return;
+    if (e.touches.length !== 1) { const was = g.on; drop(); if (was) navSelSync(); return; }
+    const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+    if (!g.on) {
+      if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; return; }   // going up or down: the page's scroll
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      const r = nav.getBoundingClientRect();
+      g.on = true; g.left = r.left; g.width = r.width; g.tabs = nxBarTabs();
+      if (g.tabs.length < 2) { g = null; return; }
+      nav.classList.add("sel-drag");
+    }
+    if (e.cancelable) e.preventDefault();
+    place(t.clientX);
+  }, { passive: false });
+  nav.addEventListener("touchend", e => {
+    if (!g || !g.on) { g = null; return; }
+    const to = g.hot, tabs = g.tabs;
+    drop();
+    _navDragAt = performance.now();
+    const v = to && to.dataset.v;
+    if (v && (v !== activeView || nxStop || nxTestOpen)) {
+      const cur = tabs.findIndex(b => b.dataset.v === activeView);
+      nxTab(v, cur < 0 ? 0 : (tabs.indexOf(to) > cur ? 1 : -1));
+    }
+    navSelSync();   // settles on the tab now current (the same one, if the finger lifted where it began)
+  });
+  nav.addEventListener("touchcancel", () => { const was = g && g.on; drop(); if (was) navSelSync(); });
+})();
 function setBottomTab(v) {
   if (v === "booths" && (resolveEvent(currentEventCode()) || {}).noBooths) v = "schedule";   // v221
   if ((v === "today" || v === "schedule" || v === "booths") && (resolveEvent(currentEventCode()) || {}).uploadsOnly) v = "photos";   // v263
   nxStop = null; nxTestOpen = false;
   activeView = v;
   document.querySelectorAll("#bottomNav [data-v]").forEach(t => t.classList.toggle("active", t.dataset.v === v));
+  navSelQueue();
   // Admin Home stands apart from every show (v208): NCM colors and logo, no
   // show pill, and only Home + Profile in the bar. Profile opened from Home
   // stays in that mode; opening a show brings the show's look back.
@@ -12327,13 +12443,22 @@ function nxSwipe(from, dir) {            // dir: 1 = swiped left (next), -1 = sw
     if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
   }
   if (nxStop) { if (dir < 0) nxCloseStop(); return; }
-  if (activeView !== "schedule" || nxTestOpen || schedAllView) return;
-  if (mealFormOpen || offFormOpen || sessPickOpen || schedAddBooth || schedSearchQ) return;
-  const d = schedDay + dir;
-  if (d < 1 || d > showDayCount(currentEventCode())) return;
-  schedDay = d;
-  nxSlide(dir);
-  render();
+  if (nxTestOpen) return;
+  if (activeView === "schedule") {
+    // A form or the add-booth search is open: a swipe changes nothing, so no typing is lost.
+    if (mealFormOpen || offFormOpen || sessPickOpen || schedAddBooth || schedSearchQ) return;
+    if (!schedAllView) {
+      const d = schedDay + dir;
+      if (d >= 1 && d <= showDayCount(currentEventCode())) { schedDay = d; nxSlide(dir); render(); return; }
+    }
+  }
+  // Past the first or last day, and on every other screen, a swipe goes to
+  // the next screen in the bottom bar (v269, Nate, Dec. 29, 2026: "dragging
+  // your finger can switch between screens"; on Schedule, days first). A
+  // screen that is not in the bar, such as Profile, has no neighbor.
+  const tabs = nxBarTabs().map(b => b.dataset.v), i = tabs.indexOf(activeView);
+  if (i < 0 || !tabs[i + dir]) return;
+  nxTab(tabs[i + dir], dir);
 }
 (() => {
   let g = null;
