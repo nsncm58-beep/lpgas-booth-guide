@@ -2469,6 +2469,7 @@ body.has-nav.hdr-fix #content > .nx:first-child > .nx-band.tall.inhdr { padding-
 .show-row.current { border-color: var(--blue); background: var(--blue-light); }
 .show-row-dot { width: 12px; color: var(--blue); font-size: 0.7rem; flex-shrink: 0; }
 .show-row-name { font-weight: 600; font-size: 0.86rem; flex: 1; min-width: 0; }
+.show-row-name small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--text-2); margin-top: 1px; }
 .show-row-status, .het-status { font-size: 0.66rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .show-row-status.live, .het-status.live { color: #2D7140; }
 .show-row-status.upcoming, .het-status.upcoming { color: #23639C; }
@@ -3684,7 +3685,7 @@ html:not([data-btn="a"]):not([data-btn="b"]) :is(.nx-btn.sec, .nx-btn.out, .hb-b
     <button class="pf-signout" id="settingsSignOut" type="button">Sign out</button>
 
     <div class="pf-foot" id="settingsAbout">
-      <div class="pf-ver">NCM Events Guide v271</div>
+      <div class="pf-ver">NCM Events Guide v272</div>
       <p>Your schedule is visible to teammates on your show. Editorial/Digital and Events notes, schedules and video uploads are shared with the bullpen and admins automatically. Everyone's notes, including Sales, are also backed up for admins; the bullpen never sees Sales notes. Show data collected in this app belongs to North Coast Media.</p>
       <p>Questions or problems: <a href="mailto:nstoltman@northcoastmedia.net">Nate Stoltman</a></p>
     </div>
@@ -14973,12 +14974,13 @@ function setupShowPicker() {
 let _showSheetPast = false;
 function renderShowSheet() {
   const cur = currentEventCode();
-  const row = c => {
+  const row = (c, withBrand) => {
     const s = showStatus(c);
     const here = c === cur && !document.body.classList.contains("ah-mode");
+    const brand = withBrand === true ? (BRANDS[brandOfCode(c)] || {}).name : "";
     return `<button class="show-row${here ? " current" : ""}" type="button" data-pick-show="${esc(c)}">
         <span class="show-row-dot">${here ? "●" : ""}</span>
-        <span class="show-row-name">${esc(isPlaceholderShow(c) ? "No show loaded yet" : showLabelOf(c))}</span>
+        <span class="show-row-name">${esc(isPlaceholderShow(c) ? "No show loaded yet" : showLabelOf(c))}${brand ? `<small>${esc(brand)}</small>` : ""}</span>
         <span class="show-row-status ${s.k}">${esc(showStatusText(c))}</span>
       </button>`;
   };
@@ -14988,18 +14990,32 @@ function renderShowSheet() {
         <span class="show-row-name">Home</span>
         <span class="show-row-status">All shows and admin tools</span>
       </button></div>` : "", past = [];
+  // Admins cover every brand, so their sheet leads with what is happening
+  // (v272, Nate, Dec. 30, 2026): live shows, the next three by date across
+  // brands, then the ones that just wrapped, the order the admin Home page
+  // uses. Each of these rows names its brand. The brand groups below stay
+  // complete, so a show is still where it always was.
+  if (isMaster()) {
+    const S = showStatus, all = pickerShows().filter(c => !isPlaceholderShow(c));
+    const live = all.filter(c => S(c).k === "live").sort((x, y) => S(x).start - S(y).start);
+    const next = all.filter(c => S(c).k === "upcoming").sort((x, y) => S(x).start - S(y).start).slice(0, 3);
+    const wrapd = all.filter(c => S(c).k === "wrapped" && recentlyWrapped(c)).sort((x, y) => S(y).end - S(x).end);
+    const top = live.concat(next, wrapd);
+    if (top.length && top.length < all.filter(c => S(c).k !== "past").length)
+      h += `<div class="show-group"><div class="show-group-head">Now and next</div>${top.map(c => row(c, true)).join("")}</div>`;
+  }
   pickerBrands().forEach(b => {
     const codes = sortShowsByDate(showsForBrand(b));
     const active = codes.filter(c => showStatus(c).k !== "past");
     past = past.concat(codes.filter(c => showStatus(c).k === "past"));
     if (!active.length) return;
     const B = BRANDS[b] || BRANDS.ncm;
-    h += `<div class="show-group"><div class="show-group-head"><span class="show-group-dot" style="background:${B.p.blue}"></span>${esc(B.name)}</div>${active.map(row).join("")}</div>`;
+    h += `<div class="show-group"><div class="show-group-head"><span class="show-group-dot" style="background:${B.p.blue}"></span>${esc(B.name)}</div>${active.map(c => row(c)).join("")}</div>`;
   });
   if (past.length) {
     const open = _showSheetPast || past.includes(cur);
     h += `<button class="show-past-toggle" type="button" data-show-past-toggle>Past shows (${past.length})${nxi("chevr")}</button>`;
-    if (open) h += `<div class="show-group">${sortShows(past).map(row).join("")}</div>`;
+    if (open) h += `<div class="show-group">${sortShows(past).map(c => row(c)).join("")}</div>`;
   }
   document.getElementById("showList").innerHTML = h;
 }
